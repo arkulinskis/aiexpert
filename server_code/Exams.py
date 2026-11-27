@@ -16,6 +16,7 @@ import anvil.tables as tables
 from . import common as C
 from . import Curriculum as K
 from . import Learning as L
+from . import Lifetime
 
 RETAKE_MINUTES = 30
 EXAM_XP = 200
@@ -92,6 +93,8 @@ def get_exam(track_id):
 @anvil.server.callable(require_user=True)
 def submit_exam(exam_id, ratings, answer, points, honour, client_day=None):
     me = C.require_user()
+    if not Lifetime.unlocked(me):   # the final exam and certificate are the paid part (free while the gate is off)
+        return C.fail(Lifetime.LOCKED_MESSAGE)
     ex = C.row_by_id(app_tables.exams, exam_id)
     if ex is None or ex["user"] != me:
         return C.fail("That examination isn't yours.")

@@ -3,7 +3,7 @@ import anvil.server
 from anvil import *
 
 from ._anvil_designer import ExamTemplate
-from ... import ax, state
+from ... import ax, lifetime, state
 
 PARTS = ["intro_part", "part1", "part2", "result_part", "other_part", "hist_part", "missing_part"]
 
@@ -60,6 +60,8 @@ class Exam(ExamTemplate):
 
     @handle("begin_button", "click")
     def begin_button_click(self, **event_args):
+        if not lifetime.gate("The final exam and certificate"):
+            return
         self._head("Part I of II: recall")
         self._show("part1")
         anvil.js.window.scrollTo(0, 0)

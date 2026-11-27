@@ -77,6 +77,16 @@ components, RepeatingPanels).
 revoke/reinstate), feedback inbox (older messages), users, demo data (six fictional AI engineers with progress and
 certificates, marked as sample records).
 
+## Lifetime access ($34)
+
+One $34 payment unlocks the paid extras for good (branch `lifetime-34`, not deployed yet).
+
+- **Free:** All training stays free: every program, module, lab, incident file, daily drill and the Library.
+- **Paid:** **The final exam and the certificate**: `server_code/Exams.py` `submit_exam` refuses without lifetime access (so no credential is issued); `Pages/Exam` `begin_button_click` shows the offer. Certificates already issued stay valid and verifiable.
+- **Off until** the App Secret `stripe_secret_key` is set: until then the app looks and behaves exactly as before (no prices, no locks). Setup: `APP_MAKER/money/lifetime/STRIPE_SETUP.md`.
+- Buying: Profile -> "Lifetime access ($34)" (shown only once the gate is on). Admin -> Overview -> "Lifetime sales ($34)" lists purchases (capture, cancel, refund, give free).
+- Code: `server_code/Lifetime.py`, `client_code/lifetime.py`, `Dialogs/LifetimeOffer`, `Dialogs/LifetimeSales` (shared, from APP_MAKER/template-forms: don't edit here), `server_code/lifetime_config.py` (this app's free and paid lists), tables `lifetime_purchases` + `app_settings`.
+
 ## Setting it up in Anvil (once)
 
 1. Anvil editor: **Create app → Clone from GitHub**, paste `https://github.com/arkulinskis/aiexpert`.

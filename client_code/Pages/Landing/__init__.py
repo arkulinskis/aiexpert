@@ -11,6 +11,10 @@ SAMPLE = {"holder": "Priya Raman", "credential": "Certificate in Production RAG"
 SHOWN_CASES = ["replit", "echoleak", "aircanada"]
 
 
+# The app's video on the Addanapp YouTube channel (APP_MAKER/youtube/manifest.json), shown in the Watch section.
+YT_VIDEO = "bZcM4sIz4kQ"
+
+
 class Landing(LandingTemplate):
     """#landing (Persuade): the front door. The hero is the demo-vs-production pipeline (Components/Pipeline, a drag
     handle over two diagrams), then the reel's contrasts as a table, how learning works, the programs (get_catalog),
@@ -19,6 +23,7 @@ class Landing(LandingTemplate):
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
+        self.dom_nodes["yt_cover"].addEventListener("click", self._play)
         me = state.me()
         self.guest_cta.visible, self.member_cta.visible = not me, bool(me)
         self.band_guest.visible, self.band_member.visible = not me, bool(me)
@@ -39,6 +44,13 @@ class Landing(LandingTemplate):
         self.honour_panel.items = honour
         self.no_honour.visible = not honour
         self.honour_panel.visible = bool(honour)
+
+    def _play(self, event):
+        """Swap the video's cover for YouTube's player (privacy-enhanced); nothing loads from YouTube before this click."""
+        self.dom_nodes["yt_frame"].innerHTML = (
+            '<iframe src="https://www.youtube-nocookie.com/embed/' + YT_VIDEO + '?autoplay=1&rel=0&playsinline=1" '
+            'title="AI Expert video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen '
+            'referrerpolicy="strict-origin-when-cross-origin"></iframe>')
 
     @handle("code_box", "pressed_enter")
     def code_box_pressed_enter(self, **event_args):

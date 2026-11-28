@@ -1,7 +1,8 @@
 """The curriculum: programs (tracks) -> modules -> drill items (cards + advice calls) and challenges.
 
 Content lives in content_core.py (LLM Foundations) and content_<program>.py, the incident files in content_cases.py
-and the Library in content_library.py.
+and the Library in content_library.py. content_practice.py adds worked examples and extra recall cards to the first
+28 modules (the two programs added 2026-11-28, content_data.py and content_product.py, carry theirs inline).
 This module assembles it into lookups and serves the public catalogue pages (no sign-in needed to browse).
 
 Ids: track "rag"; module "rag-hybrid"; drill item "rag-hybrid:c3" (recall card) / "rag-hybrid:a1" ("Demo or production?"
@@ -12,6 +13,8 @@ from anvil.tables import app_tables
 
 from . import common as C
 from . import content_core, content_context, content_rag, content_agents, content_evals, content_security, content_ops
+from . import content_data, content_product
+from .content_practice import WORKED, MORE_CARDS
 from . import content_library as LIB
 from .content_cases import CASES, CASE_BY_ID
 
@@ -40,6 +43,11 @@ def _add_track(track, modules, capstone):
     CHALLENGES[t["capstone"]["id"]] = t["capstone"]
     for n, m in enumerate(modules, 1):
         m: dict = dict(m, track=t["id"], n=n)
+        # worked examples and extra cards for the first 28 modules live in content_practice.py (new cards append: c7, c8)
+        if m["id"] in WORKED and not m.get("example"):
+            m["example"] = WORKED[m["id"]]
+        if m["id"] in MORE_CARDS:
+            m["cards"] = list(m["cards"]) + list(MORE_CARDS[m["id"]])
         MODULES[m["id"]] = m
         for i, (q, a, note) in enumerate(m["cards"], 1):
             ITEMS["%s:c%d" % (m["id"], i)] = {"id": "%s:c%d" % (m["id"], i), "kind": "card", "module": m["id"], "track": t["id"],
@@ -53,7 +61,7 @@ def _add_track(track, modules, capstone):
 
 _add_track(content_core.TRACK, content_core.MODULES, content_core.CAPSTONE)
 for _pack in [content_context.PACK, content_rag.PACK, content_agents.PACK, content_evals.PACK, content_security.PACK,
-              content_ops.PACK]:
+              content_ops.PACK, content_data.PACK, content_product.PACK]:
     _add_track(_pack["track"], _pack["modules"], _pack["capstone"])
 TRACKS.sort(key=lambda t: t["order"])
 
@@ -110,6 +118,13 @@ def track_brief(t):
             "items": sum(len(module_items(m["id"])) for m in mods), "challenges": len(mods) + 1}
 
 
+def _example(ex):
+    """A module's worked example for the page: {title, steps[], code, lang} or None."""
+    if not ex:
+        return None
+    return {"title": ex["title"], "steps": list(ex["steps"]), "code": ex.get("code") or "", "lang": ex.get("lang") or ""}
+
+
 def module_full(m):
     t = TRACK_BY_ID[m["track"]]
     idx = t["modules"].index(m["id"])
@@ -120,6 +135,7 @@ def module_full(m):
             "track": {"id": t["id"], "title": t["title"], "code": t["code"], "count": len(t["modules"])},
             "next": {"id": nxt, "title": MODULES[nxt]["title"]} if nxt else None,
             "items": len(module_items(m["id"])), "cards": len(m["cards"]), "advice": len(m["calls"]), "lab": m.get("lab"),
+            "example": _example(m.get("example")),
             "reading": [LIB.public(r) for r in LIB.RESOURCES if m["track"] in r[6]][:6],
             "challenge": {"id": m["challenge"]["id"], "title": m["challenge"]["title"]}}
 

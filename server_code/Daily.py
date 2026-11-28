@@ -1,6 +1,6 @@
 """Daily 5: the public "Demo or production?" game. Everyone gets the same five calls each day (no account needed).
 
-pick(day): a fixed shuffle of every "Demo or production?" call (kind "advice", 84 of them), five consecutive ones per
+pick(day): a fixed shuffle of every "Demo or production?" call (kind "advice", 108 of them since 2026-11-28), five consecutive ones per
 day (wrapping), so every call comes round once in about 17 days. Puzzle number = days since EPOCH + 1.
 The crowd figure ("64% of players called it") is only shown once at least CROWD_MIN people played that call that day.
 Members' plays are kept in daily_runs (one per day, +DAILY_XP once, which also keeps their study streak); guests keep

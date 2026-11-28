@@ -754,6 +754,16 @@ a.tr-mod:hover { border-color: var(--c-brand); }
 .ui .md-sec > h2 { font-size: 1.45rem; display: flex; gap: 12px; align-items: center; margin: 0 0 14px; }
 .md-sec > h2::after { content: ""; flex: 1; height: 1px; background: var(--c-line); }
 .anvil-role-md-cases > div { display: grid; gap: 12px; }
+/* worked example: numbered steps + a code block (added 2026-11-28) */
+.ui .md-ex-title { font-size: 1.1rem; margin: 0 0 12px; }
+.anvil-role-md-ex-steps > div { counter-reset: exstep; display: grid; gap: 10px; }
+.anvil-role-md-ex-steps .ax-para { margin: 0; padding-left: 38px; position: relative; line-height: 1.6; max-width: 68ch; }
+.anvil-role-md-ex-steps .ax-para::before { counter-increment: exstep; content: counter(exstep); position: absolute; left: 0; top: 1px;
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--c-brand-soft); color: var(--c-brand-text);
+  font: 700 .78rem/1 var(--font-mono); }
+.md-code { margin: 16px 0 0; padding: 14px 16px; background: var(--c-surface-2); border: 1px solid var(--c-line); border-radius: var(--radius-sm);
+  overflow-x: auto; font: .82rem/1.55 var(--font-mono); color: var(--c-ink); white-space: pre; tab-size: 4; }
+.md-code:focus-visible { outline: 2px solid var(--c-brand); outline-offset: 2px; }
 .md-note { margin-top: 10px; }
 .md-steps { position: sticky; top: calc(var(--header-h) + 16px); display: grid; gap: 12px; }
 .md-steps.md-guest { display: block; }

@@ -1,6 +1,6 @@
 ---
 name: aiexpert
-description: Context, workflow and recipes for AI Expert (folder aiexpert), the user's Anvil app built as native Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPanels). AI Expert is a free AI-engineering training and certification site (7 programs, drills, labs, incident files, exams, verifiable certificates, study plans). Load this before any feature request, bug fix, restyle, content change or deploy for this app.
+description: Context, workflow and recipes for AI Expert (folder aiexpert), the user's Anvil app built as native Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPanels). AI Expert is a free AI-engineering training and certification site (9 programs, worked examples, drills, labs, incident files, exams, verifiable certificates, study plans). Load this before any feature request, bug fix, restyle, content change or deploy for this app.
 ---
 
 # AI Expert: working on the app
@@ -10,7 +10,7 @@ liked: the gap between a *demo* (chunk-embed-vector DB RAG, "LLM in a loop" agen
 (hybrid search + rerank + retrieval evals, scoped tools + explicit state, context + data + evaluation). Core loop per
 module: read a sourced briefing -> drill (recall cards + "Demo or production?" calls, Leitner boxes) -> production
 challenge with a rubric -> module complete; a program's final exam issues an `AIX-...` certificate; Foundations + 3
-specialist certificates = AI Architect. Around it: Daily 5 (#daily, public), 5 in-browser labs, the Library (79 resources), 18 incident files,
+specialist certificates = AI Architect. Around it: Daily 5 (#daily, public), 5 in-browser labs, the Library (93 resources), 21 incident files,
 week-by-week study plans. The engine (Learning/Exams/Credentials, Drill/Rubric components) was ported from C-Suite Coach
 (csuitecoach-forms); the content, look, labs, Library and plans are new.
 
@@ -125,10 +125,15 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
 
 ## App recipes
 
-- **Content** lives in server_code/content_*.py (one file per program; content_core.py = track id "core"). Module shape:
+- **Content** lives in server_code/content_*.py (one file per program; content_core.py = track id "core"; programs 8-9
+  added 2026-11-28: content_data.py = "adt", content_product.py = "prd"). Module shape:
   id, title, minutes, fig, lab (optional), summary, briefing[], do[], dont[], cases[], cards[(q, a, note)],
-  calls[(statement, is_production, why)] (exactly 3), challenge{id, title, fig, situation, ask, model, rubric[]}, sources[].
-  test_server.py checks counts (28 modules x 9 items), case ids, lab ids and sources. Never quote vendor prices.
+  calls[(statement, is_production, why)] (exactly 3), example{title, steps[], code, lang} (worked example, shown on
+  #module), challenge{id, title, fig, situation, ask, model, rubric[]}, sources[]. The first 28 modules get their worked
+  examples and 2 extra cards each from content_practice.py (WORKED, MORE_CARDS; merged in Curriculum._add_track, new cards
+  append as c7/c8 so progress ids never shift). test_server.py checks counts (36 modules x 11 items, >= 8 cards, a worked
+  example with >= 4 steps), case ids, lab ids and sources. Never quote vendor prices. A new program: content file + import
+  and PACK list in Curriculum.py, Plan.ORDER, a fig in ax-kit.js FIGS + ax.TRACK_FIG, counts in tests/flow.js/landing/SEO.
 - **Incident files**: content_cases.py (role = engineering area tag; tone exemplary/cautionary/mixed). Keep claims modest.
 - **Library**: content_library.py tuples (id, title, by, kind, cost, url, tracks incl. "start", why). Link originals only.
 - **Labs** (5: cost, chunk, retrieval, judge, traces): Labs.LABS (server list) + theme/assets/ax-labs.js (`AX.lab(el, id, onDone)`); test the maths in Node with

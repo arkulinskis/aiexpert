@@ -11,7 +11,7 @@ class Plan(PlanTemplate):
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
         self.hero.set(fig="architect", title="Your study plan",
-                      lead="A week-by-week route through all seven programs, ordered for your goal and paced to the hours you actually have.",
+                      lead="A week-by-week route through all nine programs, ordered for your goal and paced to the hours you actually have.",
                       crumbs=[["#home", "Home"], [None, "Plan"]])
         self._opts = None
         r = state.call("get_plan")

@@ -48,7 +48,7 @@
     await until(() => hd.getAttribute('aria-valuenow') === '0', 'handle moves with the keyboard');
     ok(true, 'landing: the before/after handle works from the keyboard');
     ok($('.lp-cert-img [data-cert] .holder') && $('.lp-cert-img [data-cert] .holder').textContent === 'Priya Raman', 'landing: the sample certificate is drawn');
-    ok($$('.ax-pcard').length === 7 && $$('.lp .ax-case').length === 3 && $$('.lp .lb-card').length === 4, 'landing: 7 programs, 4 labs and 3 incident files from the server');
+    ok($$('.ax-pcard').length === 9 && $$('.lp .ax-case').length === 3 && $$('.lp .lb-card').length === 4, 'landing: 9 programs, 4 labs and 3 incident files from the server');
     ok($$('.lp-vs-row').length === 5 && $('[data-lk-open]'), 'landing: demo vs production table and Privacy & Terms link');
     ok($$('.ui-nav a').map((a) => a.getAttribute('href')).join(',') === '#tracks,#labs,#library,#cases', 'header: visitors get Programs, Labs, Library, Incidents');
 
@@ -76,7 +76,7 @@
     // ---- dashboard
     await page('#home', () => $$('.hm-track').length >= 7, 'home');
     ok(/Test/.test($('.hm-top h1').textContent), 'dashboard greets the new member by first name');
-    ok($$('.hm-track').length === 7, 'dashboard lists the 7 programs');
+    ok($$('.hm-track').length === 9, 'dashboard lists the 9 programs');
     ok($('.hm-next a[href="#module/core-tokens"]'), 'dashboard suggests the first module');
     ok($$('.ui-nav a').length === 6 && $$('.anvil-role-hm-week .wd').length === 7, 'members get 6 header links; the week strip has 7 days');
     ok(vis($('.hm-noplan')) && !vis($('.hm-plan')), 'dashboard invites a new member to make a plan');
@@ -132,7 +132,7 @@
     await page('#study/review', () => vis($('.ui-empty')) || vis($('.ax-card')), 'review');
     ok(/Nothing due/.test(text()), 'nothing due right after learning');
     await page('#tracks', () => $$('.ax-pcard').length >= 7, 'programs');
-    ok($$('.ax-pcard').length === 7 && $('.tr-fellow'), 'programs catalogue shows 7 programs and AI Architect');
+    ok($$('.ax-pcard').length === 9 && $('.tr-fellow'), 'programs catalogue shows 9 programs and AI Architect');
     await page('#tracks/core', () => $$('.tr-mod').length >= 5, 'one program');
     ok($$('.tr-mod').length === 5 && /Complete/.test($('.tr-mods').textContent), 'program page lists 4 modules + the examination, with progress');
     await page('#exam/core', () => $$('.ex-paper').some(vis), 'examination');

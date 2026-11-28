@@ -114,6 +114,14 @@
       ['r', 10, 100, 80, 'request', 'g'], ['c', 110, 40, 80, 'cache', ''], ['o', 110, 160, 80, 'router', 'b'],
       ['s', 220, 120, 80, 'small model', ''], ['l', 220, 190, 80, 'large model', ''], ['f', 320, 150, 75, 'fallback', 'a'], ['t', 220, 40, 175, 'tracing + budgets', 'b']],
       e: [['r', 'c'], ['r', 'o'], ['o', 's'], ['o', 'l'], ['l', 'f', 1], ['c', 't', 1]] },
+    data: { cap: 'Clean, split, version: then adapt and measure', n: [
+      ['l', 10, 30, 105, 'logs + docs', 'g'], ['c', 10, 110, 105, 'scrub + dedupe', 'b'], ['s', 140, 70, 105, 'split + version', ''],
+      ['y', 140, 170, 105, 'synthetic', 'g'], ['t', 270, 70, 75, 'SFT / DPO', ''], ['e', 355, 70, 40, 'eval', 'a']],
+      e: [['l', 'c'], ['c', 's'], ['y', 's', 1], ['s', 't'], ['t', 'e'], ['s', 'e', 1]] },
+    product: { cap: 'Honest UX, real review, every input checked', n: [
+      ['v', 10, 30, 90, 'voice', 'g'], ['d', 10, 100, 100, 'docs + images', 'g'], ['u', 10, 170, 90, 'chat UI', 'g'],
+      ['m', 135, 100, 105, 'model + checks', ''], ['r', 260, 40, 135, 'human review', 'a'], ['f', 260, 160, 135, 'feedback to evals', 'b']],
+      e: [['v', 'm'], ['d', 'm'], ['u', 'm'], ['m', 'r'], ['r', 'f'], ['f', 'm', 1]] },
     architect: { cap: 'The whole system, measured end to end', n: [
       ['i', 10, 30, 90, 'ingest', 'g'], ['x', 10, 110, 90, 'index', ''], ['r', 125, 70, 90, 'retrieve', 'b'], ['a', 240, 70, 80, 'agent', ''],
       ['g', 340, 70, 55, 'guard', 'a'], ['e', 125, 170, 270, 'evals · traces · cost', 'b']],

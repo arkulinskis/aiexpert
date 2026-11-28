@@ -7,6 +7,14 @@
           <article>
             <h2 class="md-h">The briefing</h2>
             <anvil-component type="RepeatingPanel" name="brief_panel" prop:item_template="AI_Expert.Items.Para" prop:role='["md-brief"]'></anvil-component>
+            <section class="md-sec" anvil:name="example_sec">
+              <h2>Worked example</h2>
+              <div class="ui-card md-ex">
+                <h3 class="md-ex-title" anvil:dom-node="ex_title"></h3>
+                <anvil-component type="RepeatingPanel" name="example_panel" prop:item_template="AI_Expert.Items.Para" prop:role='["md-ex-steps"]'></anvil-component>
+                <pre class="md-code" anvil:name="code_box" tabindex="0" aria-label="Example code"><code anvil:dom-node="ex_code"></code></pre>
+              </div>
+            </section>
             <section class="md-sec">
               <h2>Production practice, and demo traps</h2>
               <div class="ax-dd">

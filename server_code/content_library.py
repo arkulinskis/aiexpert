@@ -2,7 +2,7 @@
 
 (id, title, by, kind, cost, url, tracks, why)
 kind: guide | paper | course | book | video | tool | standard        cost: free | paid
-tracks: program ids this resource supports (core, ctx, rag, agt, evl, sec, ops); "start" marks the start-here picks.
+tracks: program ids this resource supports (core, ctx, rag, agt, evl, sec, ops, adt, prd); "start" marks the start-here picks.
 Only link to official pages (publisher, author, arXiv, docs). Never host or link copies of paid books.
 """
 
@@ -182,6 +182,34 @@ RESOURCES = [
      "https://fullstackdeeplearning.com/llm-bootcamp/", ["ops", "core"], "Recorded lectures on building and deploying LLM apps end to end."),
     ("latent", "Latent Space (podcast and newsletter)", "swyx & Alessio", "video", "free",
      "https://www.latent.space/", ["core", "agt", "ops"], "Where the 'AI engineer' role was named. Interviews with people shipping."),
+    # ---- Data and Model Adaptation (added 2026-11-28)
+    ("lima", "LIMA: Less Is More for Alignment", "Zhou et al. (NeurIPS 2023)", "paper", "free",
+     "https://arxiv.org/abs/2305.11206", ["adt"], "1,000 curated examples taught a 65B model a strong response style: the case for quality over quantity in SFT."),
+    ("finetune-safety", "Fine-tuning Aligned Language Models Compromises Safety", "Qi et al. (ICLR 2024)", "paper", "free",
+     "https://arxiv.org/abs/2310.03693", ["adt", "sec"], "Ten adversarial examples undid a model's guardrails. Why every fine-tune needs a safety regression check."),
+    ("dpo", "Direct Preference Optimization", "Rafailov et al. (2023)", "paper", "free",
+     "https://arxiv.org/abs/2305.18290", ["adt"], "Preference tuning without a reward model or RL loop. The method most teams use for chosen/rejected pairs."),
+    ("instructgpt", "Training language models to follow instructions with human feedback", "Ouyang et al. (2022)", "paper", "free",
+     "https://arxiv.org/abs/2203.02155", ["adt"], "The InstructGPT paper: SFT, reward model, RLHF. The template behind modern assistants."),
+    ("model-collapse", "AI models collapse when trained on recursively generated data", "Shumailov et al. (Nature, 2024)", "paper", "free",
+     "https://www.nature.com/articles/s41586-024-07566-y", ["adt"], "What happens when models train on their own output, and why human data stays essential."),
+    ("datasheets", "Datasheets for Datasets", "Gebru et al.", "paper", "free",
+     "https://arxiv.org/abs/1803.09010", ["adt", "sec"], "The questions every dataset should answer before anyone trains on it."),
+    ("hf-peft", "PEFT: parameter-efficient fine-tuning", "Hugging Face", "tool", "free",
+     "https://huggingface.co/docs/peft/index", ["adt", "ops"], "The standard open-source library for LoRA and other adapter methods, with guides."),
+    # ---- AI Product Systems (added 2026-11-28)
+    ("hax-guidelines", "Guidelines for Human-AI Interaction", "Amershi et al. (Microsoft Research, CHI 2019)", "paper", "free",
+     "https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/", ["prd"], "18 validated design guidelines, grouped by moment: initially, during, when wrong, over time."),
+    ("pair-guidebook", "People + AI Guidebook", "Google PAIR", "guide", "free",
+     "https://pair.withgoogle.com/guidebook/", ["prd"], "Practical patterns for explaining AI, calibrating trust, feedback and handling errors."),
+    ("colpali", "ColPali: Efficient Document Retrieval with Vision Language Models", "Faysse et al. (ICLR 2025)", "paper", "free",
+     "https://arxiv.org/abs/2407.01449", ["prd", "rag"], "Retrieve pages by their images, not OCR text. Read it before indexing slide decks or scans."),
+    ("whisper", "Robust Speech Recognition via Large-Scale Weak Supervision", "Radford et al. (OpenAI, 2022)", "paper", "free",
+     "https://arxiv.org/abs/2212.04356", ["prd"], "The Whisper paper: why large, varied training audio makes speech recognition robust, and where it still errs."),
+    ("oai-voice", "Voice agents guide", "OpenAI docs", "guide", "free",
+     "https://developers.openai.com/api/docs/guides/voice-agents", ["prd"], "Speech-to-speech vs chained voice architectures, and when to choose each."),
+    ("eu-ai-act-14", "AI Act Article 14: Human oversight", "European Commission AI Act Service Desk", "standard", "free",
+     "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14", ["prd", "sec"], "The legal bar for human oversight of high-risk AI, including the automation-bias clause."),
     ("willison-blog", "Simon Willison's Weblog", "Simon Willison", "guide", "free",
      "https://simonwillison.net/", ["core", "sec", "agt"], "Daily, hands-on notes on new models, tools and security issues."),
 ]

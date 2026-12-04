@@ -146,27 +146,31 @@ assert len(T.credentials.search()) == n_creds, "reloading replaces the demo inst
 assert call("get_credential", M["DemoData"].FELLOW_CODE)["title"] == "AI Architect"
 
 # ---------------------------------------------------------------------------------- curriculum (public)
-assert len(K.TRACKS) == 7 and len(K.MODULES) == 28
+assert len(K.TRACKS) == 9 and len(K.MODULES) == 36
 for mid, m in K.MODULES.items():
-    assert len(m["cards"]) >= 5 and len(m["calls"]) == 3 and len(m["challenge"]["rubric"]) >= 4, mid
+    assert len(m["cards"]) >= 8 and len(m["calls"]) == 3 and len(m["challenge"]["rubric"]) >= 4, mid
+    ex = m.get("example")
+    assert ex and ex["title"] and len(ex["steps"]) >= 4, mid      # every module has a worked example (2026-11-28)
     assert all(c in M["content_cases"].CASE_BY_ID for c in m["cases"]), mid
     assert m["fig"] and m["challenge"]["fig"] and len(m["sources"]) >= 2, mid
     assert not m.get("lab") or m["lab"] in M["Labs"].LAB_BY_ID, mid
 for t in K.TRACKS:
     assert len(t["capstone"]["rubric"]) >= 4 and t["fig"]
-assert len(set(K.CHALLENGES)) == 28 + 7
-assert len(K.ITEMS) == 28 * 9
+assert len(set(K.CHALLENGES)) == 36 + 9
+assert len(K.ITEMS) == 36 * 11
 as_user(None)
 cat = call("get_catalog")
-assert len(cat["tracks"]) == 7 and "status" not in cat["tracks"][0] and cat["totals"]["items"] == len(K.ITEMS)
+assert len(cat["tracks"]) == 9 and "status" not in cat["tracks"][0] and cat["totals"]["items"] == len(K.ITEMS)
 tr = ok(call("get_track", "rag"))["track"]
 assert tr["code"] == "RAG" and len(tr["modules"]) == 4 and "status" not in tr
 bad(call("get_track", "nope"))
 mod = ok(call("get_module", "core-tokens"))["module"]
 assert mod["briefing"] and mod["sources"] and mod["next"]["id"] == "core-output" and mod["lab"] == "cost" and mod["reading"] and "status" not in mod
+assert mod["example"]["steps"] and mod["example"]["code"] and mod["cards"] == 8
+assert ok(call("get_module", "prd-voice"))["module"]["track"]["code"] == "PRD"
 bad(call("get_module", "nope"))
 cs = call("get_cases")["cases"]
-assert len(cs) >= 18 and any(c["modules"] for c in cs)
+assert len(cs) >= 21 and any(c["modules"] for c in cs)
 assert all(c["sources"] for c in M["content_cases"].CASES)
 case = ok(call("get_case", "aircanada"))["case"]
 assert case["story"] and case["sources"] and case["next"]
@@ -184,7 +188,7 @@ assert nf["found"] is False
 as_user(ana)
 today = dt.date.today().isoformat()
 d = call("get_dashboard", today)
-assert d["due"] == 0 and d["next"]["id"] == "core-tokens" and d["me"]["rank"]["rank"] == "Prompt Tinkerer" and len(d["tracks"]) == 7
+assert d["due"] == 0 and d["next"]["id"] == "core-tokens" and d["me"]["rank"]["rank"] == "Prompt Tinkerer" and len(d["tracks"]) == 9
 assert len(d["honour"]) >= 1 and d["case"]["id"]
 st = ok(call("get_study", "core-tokens", today))
 assert len(st["items"]) == len(K.module_items("core-tokens")) and all(i["box"] is None for i in st["items"])
@@ -304,7 +308,7 @@ for t in K.TRACKS:
     assert any(t["id"] in r[6] for r in LIB.RESOURCES), "every program has reading: " + t["id"]
 as_user(None)
 lib = call("get_library")
-assert lib["items"] and lib["saved"] == [] and not lib["signed_in"] and len(lib["tracks"]) == 7
+assert lib["items"] and lib["saved"] == [] and not lib["signed_in"] and len(lib["tracks"]) == 9
 as_user(ana)
 assert ok(call("toggle_bookmark", "huyen-aie"))["saved"] is True
 assert call("get_library")["saved"] == ["huyen-aie"]
@@ -337,7 +341,7 @@ bad(call("save_plan", "software", 7, "job"))
 bad(call("save_plan", "software", 5, "fame"))
 pl = ok(call("save_plan", "software", 5, "job", today))
 sch = pl["schedule"]
-assert pl["plan"]["goal"] == "job" and sch["total_steps"] == 28 + 7 and sch["done_steps"] == 0 and sch["weeks"][0]["current"]
+assert pl["plan"]["goal"] == "job" and sch["total_steps"] == 36 + 9 and sch["done_steps"] == 0 and sch["weeks"][0]["current"]
 assert sch["weeks"][0]["steps"][0]["id"] == "core-tokens" and sch["next"]["id"] == "core-tokens"
 assert all(w["minutes"] <= 5 * 60 or len(w["steps"]) == 1 for w in sch["weeks"]), "weeks fit the hours"
 assert sch["warmup"], "warm-up resources for the background"

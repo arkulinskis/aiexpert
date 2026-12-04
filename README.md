@@ -1,10 +1,10 @@
 # AI Expert
 
 **AI Expert** is a free training and certification site for AI engineers who want to build AI products that hold up in
-production, not just in a demo. Seven programs (LLM Foundations, Context Engineering, Production RAG, Agents, Evaluation,
-Security, LLMOps) teach through short sourced briefings, spaced-repetition drills, "demo or production?" judgement calls,
-written production scenarios, in-browser labs, real incident files and self-assessed final exams with verifiable
-certificates. Built on [Anvil](https://anvil.works) as native Anvil Forms (Python + HTML templates, a layout, custom
+production, not just in a demo. Nine programs (LLM Foundations, Context Engineering, Production RAG, Agents, Evaluation,
+Security, LLMOps, Data and Model Adaptation, AI Product Systems) teach through short sourced briefings, step-by-step worked
+examples (often with code), spaced-repetition drills, "demo or production?" judgement calls, written production scenarios,
+in-browser labs, real incident files and self-assessed final exams with verifiable certificates. Built on [Anvil](https://anvil.works) as native Anvil Forms (Python + HTML templates, a layout, custom
 components, RepeatingPanels).
 
 - **App repo:** github.com/arkulinskis/aiexpert (branch `master`). Anvil pulls `master`.
@@ -17,19 +17,24 @@ components, RepeatingPanels).
 
 **For everyone (no account needed):**
 - **Daily 5** (`#daily`, landing hero link, dashboard card, member menu): the same five "Demo or production?" calls for
-  everyone each day (a fixed shuffle of all 84, five a day, so each comes round every ~17 days; server_code/Daily.py).
+  everyone each day (a fixed shuffle of all 108, five a day, so each comes round every ~22 days; server_code/Daily.py).
   One card at a time: Production practice / Demo trap, then the verdict, the why, "N% of today's players called it right"
   (shown from 5 plays) and "Learn it: <module>". End screen: score, marks, streak, Copy result
   (`AI Expert Daily #12 · 4/5 ✓✓✗✓✓ aiexpert.anvil.app/#daily`, LinkBox fallback), LinkedIn share, time to the next five,
   and the five explained. Members: +10 XP once a day (keeps the streak; daily_runs). Guests: streak in localStorage.
 - **Landing page** (`#landing`): the hero is a before/after diagram (drag handle, keyboard too): a demo-grade RAG pipeline
   vs the production pipeline (rewrite, BM25 + vectors, RRF, rerank, eval gate, cited answer, tracing). Then the
-  "what the demo says / what production needs" table, how learning works, the 7 programs, the 5 labs, 3 incident files,
+  "what the demo says / what production needs" table, how learning works, the 9 programs, the 5 labs, 3 incident files,
   the sample certificate with a credential lookup, the Honour Roll and an honest FAQ (free, not accredited, no job promise).
-- **Programs** (`#tracks`, `#tracks/<id>`): 7 programs x 4 modules + a capstone each. Foundations + any three specialist
-  certificates earns the **AI Architect** credential.
-- **Module briefings** (`#module/<id>`): the briefing, Do / Avoid, incident files, sources, further reading from the
-  Library, and a link to the module's lab where there is one.
+- **Programs** (`#tracks`, `#tracks/<id>`): 9 programs x 4 modules + a capstone each (36 modules, 396 drills: 288 recall
+  cards + 108 "demo or production?" calls, 45 challenges). Foundations + any three specialist certificates earns the
+  **AI Architect** credential. Programs 8 and 9 (added 2026-11-28): **Data and Model Adaptation** (`adt`: data pipelines,
+  synthetic data and distillation, SFT with LoRA, preference and reinforcement fine-tuning) and **AI Product Systems**
+  (`prd`: UX for a fallible model, human in the loop, documents/images/audio as input, voice agents).
+- **Module briefings** (`#module/<id>`): the briefing, a **worked example** (numbered steps, plus code where it fits:
+  Pydantic validation, tool schemas, an MCP server, RRF, recall/MRR, idempotency keys, OpenTelemetry GenAI spans,
+  KV-cache memory, retries with backoff, LoRA training data, DPO pairs...), Do / Avoid, incident files, sources,
+  further reading from the Library, and a link to the module's lab where there is one.
 - **Labs** (`#labs`, `#labs/<id>`), all in the browser (theme/assets/ax-labs.js):
   - *Token and cost calculator*: a support-summary feature at $27,720/month; get it under a $9,000 budget with shorter
     output, prompt caching, batch and routing (editable example prices).
@@ -44,12 +49,13 @@ components, RepeatingPanels).
     retrieved context, tool calls, final answer on one screen); jot a note, tag the first failure (ignored constraint ·
     wrong tool arguments · invented policy · stale facts · too long · no problem); after all 20: your Pareto next to the
     expert's (6/4/3/2/1/4), agreement and the expert's reasoning where you differ; then pick the first two evals from six.
-- **The Library** (`#library`, `#library/<program>`): 79 hand-picked resources (papers, guides, courses, books, videos,
+- **The Library** (`#library`, `#library/<program>`): 93 hand-picked resources (papers, guides, courses, books, videos,
   tools, standards), each linking to the original, filterable by program, kind, free only, and searchable.
-- **Incident files** (`#cases`, `#cases/<id>`): 18 real, sourced cases (Air Canada's chatbot ruling, Mata v. Avianca,
+- **Incident files** (`#cases`, `#cases/<id>`): 21 real, sourced cases (Air Canada's chatbot ruling, Mata v. Avianca,
   Deloitte Australia's report, NYC MyCity, Google AI Overviews, DPD, Cursor's support bot, Replit's deleted database,
   EchoLeak, the GitHub MCP leak, Slack AI, Amazon Q's wiper prompt, McHire's 123456, OpenAI's sycophancy rollback,
-  Klarna, Anthropic's Contextual Retrieval and multi-agent research system, Project Vend), filterable by kind.
+  Klarna, Anthropic's Contextual Retrieval and multi-agent research system, Project Vend, the $1 Chevy Tahoe chatbot,
+  McDonald's IBM drive-thru test, Taco Bell's 18,000 water cups), filterable by kind.
 - **Verify a credential** (`#verify/<code>`, shows how many pieces of evidence the holder chose) and **certificate pages**
   (`#certificate/<code>`), plus the Honour Roll. **Evidence** (opt-in): the holder ticks their capstone answer, best
   challenge answers and a self-reported https project link (Choose evidence to show, `#certificate/<code>/evidence`,

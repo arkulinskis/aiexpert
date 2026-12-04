@@ -19,7 +19,7 @@ APP_NAME = "AI Expert"
 INSTITUTE = "AI Expert"
 
 TRACK_FIG = {"core": "tokens", "ctx": "context", "rag": "rag", "agt": "agents", "evl": "evals", "sec": "security",
-             "ops": "ops", "fellow": "architect"}
+             "ops": "ops", "adt": "data", "prd": "product", "fellow": "architect"}
 
 
 def today():

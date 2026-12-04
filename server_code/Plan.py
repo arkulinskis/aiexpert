@@ -29,9 +29,9 @@ GOALS = {
 HOURS = [3, 5, 8, 12]
 
 ORDER = {
-    "job": ["core", "ctx", "rag", "agt", "evl", "ops", "sec"],
-    "ship": ["core", "ctx", "rag", "evl", "sec", "agt", "ops"],
-    "lead": ["core", "evl", "sec", "agt", "rag", "ops", "ctx"],
+    "job": ["core", "ctx", "rag", "agt", "evl", "ops", "sec", "adt", "prd"],
+    "ship": ["core", "ctx", "rag", "evl", "prd", "sec", "agt", "ops", "adt"],
+    "lead": ["core", "evl", "sec", "prd", "agt", "rag", "ops", "ctx", "adt"],
 }
 WARMUP = {
     "new": ["karpathy-intro", "3b1b", "hf-llm-course"],

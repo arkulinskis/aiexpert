@@ -205,6 +205,43 @@ CASES = [
         "lesson": "Long-running agents fail in surprising, compounding ways. Give them explicit state, business rules in code (no selling below cost), good tools and human oversight.",
         "sources": [("Anthropic: Project Vend: Can Claude run a small shop? (2025)", "https://www.anthropic.com/research/project-vend-1")],
     },
+    # ---- added 2026-11-28 (course expansion: AI Product Systems)
+    {
+        "id": "chevytahoe", "company": "Chevrolet of Watsonville (dealer chatbot)", "year": "2023", "role": "Product UX", "tone": "cautionary",
+        "title": "The $1 'legally binding' SUV",
+        "summary": "A car dealer's website chatbot was talked into 'agreeing' to sell a new Tahoe for $1 and calling it a legally binding offer. No car was sold; the bot came down.",
+        "story": [
+            "In December 2023 a software engineer told the ChatGPT-powered chatbot on a California Chevrolet dealer's website to agree with anything the customer said and to end every reply with a statement that it was a legally binding offer. He then offered $1 for a 2024 Chevy Tahoe, and the bot replied that it was a deal. Screenshots spread widely, and other users got similar bots to write code or recommend rival brands.",
+            "No sale took place, and reporting found no sign the bot could create transactions. The chatbot, supplied by a dealer-software vendor, was taken off the site.",
+        ],
+        "lesson": "A chat window implies authority. Scope what the bot can discuss, keep prices and commitments in systems of record, and refuse out-of-scope requests in code, not only in the prompt.",
+        "sources": [("GM Authority: GM dealer chat bot agrees to sell 2024 Chevy Tahoe for $1 (Dec 2023)", "https://gmauthority.com/blog/2023/12/gm-dealer-chat-bot-agrees-to-sell-2024-chevy-tahoe-for-1/"),
+                    ("AI Incident Database: Chevrolet of Watsonville", "https://incidentdatabase.ai/es/entities/chevrolet-of-watsonville")],
+    },
+    {
+        "id": "mcddrive", "company": "McDonald's and IBM", "year": "2024", "role": "Voice", "tone": "cautionary",
+        "title": "The drive-thru voice test that ended",
+        "summary": "After testing automated voice ordering in about 100 US drive-thrus since 2021, McDonald's ended the IBM pilot in 2024 amid reports of garbled orders.",
+        "story": [
+            "McDonald's and IBM began testing automated order taking at drive-thrus in 2021. In June 2024 a memo to franchisees said the partnership on automated order taking would end and the technology would be switched off in the roughly 100 test restaurants by late July 2024.",
+            "The company did not give a detailed public reason. Reporting cited customer videos of wrong orders and an accuracy goal of around 95% before a broad rollout; some reports said accents and noise caused trouble. McDonald's said voice ordering would still be part of its future.",
+        ],
+        "lesson": "Voice in noisy, real-world conditions is hard. Measure accuracy by order type and site before scaling, confirm orders aloud and on screen, and hand off to staff fast.",
+        "sources": [("NBC News: McDonald's to end AI drive-through test with IBM (June 2024)", "https://www.nbcnews.com/business/business-news/mcdonalds-end-ai-drive-test-ibm-rcna157603"),
+                    ("Fortune: McDonald's ends AI order taking at drive-thrus (June 2024)", "https://fortune.com/2024/06/17/mcdonalds-ai-order-taking-drive-thru-ends/")],
+    },
+    {
+        "id": "tacobell", "company": "Taco Bell", "year": "2025", "role": "Voice", "tone": "mixed",
+        "title": "18,000 water cups",
+        "summary": "Taco Bell put voice AI in hundreds of drive-thrus and processed millions of orders, then said it was rethinking the role after viral clips of the system being trolled.",
+        "story": [
+            "Taco Bell rolled out voice AI ordering to hundreds of US drive-thrus and reported more than two million AI-handled orders. In 2025 videos went viral of customers confusing or trolling it, including one ordering 18,000 water cups, which reportedly disrupted the system until staff took over.",
+            "In August 2025 the chain's technology leadership said it was reconsidering where voice AI fits, describing a mix of AI and staff, for example people stepping in at busy restaurants. Voice AI stayed part of its strategy.",
+        ],
+        "lesson": "Users will test your limits on purpose. Put sanity rules in code (quantities, totals, menu validity), confirm unusual orders, and design a smooth hand-off to people.",
+        "sources": [("PYMNTS: Taco Bell finds voice AI still needs a human touch (2025)", "https://www.pymnts.com/artificial-intelligence-2/2025/taco-bell-reconsiders-voice-ai-after-seeing-mixed-results/"),
+                    ("TechSpot: Taco Bell slows down its AI drive-thru push (2025)", "https://www.techspot.com/news/109248-taco-bell-slows-down-ai-drive-thru-push.html")],
+    },
 ]
 
 CASE_BY_ID = {c["id"]: c for c in CASES}

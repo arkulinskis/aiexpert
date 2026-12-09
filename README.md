@@ -20,7 +20,7 @@ components, RepeatingPanels).
   everyone each day (a fixed shuffle of all 108, five a day, so each comes round every ~22 days; server_code/Daily.py).
   One card at a time: Production practice / Demo trap, then the verdict, the why, "N% of today's players called it right"
   (shown from 5 plays) and "Learn it: <module>". End screen: score, marks, streak, Copy result
-  (`AI Expert Daily #12 · 4/5 ✓✓✗✓✓ aiexpert.anvil.app/#daily`, LinkBox fallback), LinkedIn share, time to the next five,
+  (`AI Expert Daily #12 · 4/5 ✓✓✗✓✓ aiexpert.yourupskill.com/#daily`, LinkBox fallback), LinkedIn share, time to the next five,
   and the five explained. Members: +10 XP once a day (keeps the streak; daily_runs). Guests: streak in localStorage.
 - **Landing page** (`#landing`): the hero is a before/after diagram (drag handle, keyboard too): a demo-grade RAG pipeline
   vs the production pipeline (rewrite, BM25 + vectors, RRF, rerank, eval gate, cited answer, tracing). Then the

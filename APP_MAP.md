@@ -6,7 +6,7 @@
 around them with an offset instead of whole files.
 
 **What it is:** Free AI engineering training and certificates: RAG, agents, evals, security, LLMOps, fine-tuning and AI product systems, with drills, labs and incident files.
-**Live:** https://aiexpert.anvil.app · **Repo:** github.com/arkulinskis/aiexpert · **Layout:** native Anvil Forms · **Deploy:** master
+**Live:** https://aiexpert.yourupskill.com · **Repo:** github.com/arkulinskis/aiexpert · **Layout:** native Anvil Forms · **Deploy:** master
 **Guide** (workflow, design rules, product knowledge): `.claude/skills/aiexpert/SKILL.md`
 
 ## How to change it

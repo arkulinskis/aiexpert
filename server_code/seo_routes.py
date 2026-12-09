@@ -66,7 +66,7 @@ SEO = {
    "Yes. Programs, briefings, labs, incident files and the Library are open to everyone."
   ]
  ],
- "site": "https://aiexpert.anvil.app",
+ "site": "https://aiexpert.yourupskill.com",
  "updated": "2026-11-28",
  "icon": "icon-512.png",
  "colors": {

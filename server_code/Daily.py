@@ -68,7 +68,10 @@ def _streak(me, day):
 def _run(me, day):
     try:
         return app_tables.daily_runs.get(user=me, day=day)
-    except Exception:
+    except AttributeError:  # daily_runs table not created yet
+        return None
+    except Exception as e:  # a missing column differs by runtime; anything else must be visible
+        print("daily_runs read failed: %r" % (e,))
         return None
 
 

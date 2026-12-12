@@ -92,7 +92,10 @@ URL_MAX, NOTE_MAX, MAX_ATTEMPTS = 300, 140, 12
 def _evidence_row(cred):
     try:
         return app_tables.cert_evidence.get(credential=cred)
-    except Exception:
+    except AttributeError:  # cert_evidence table not created yet
+        return None
+    except Exception as e:
+        print("cert_evidence read failed: %r" % (e,))
         return None
 
 

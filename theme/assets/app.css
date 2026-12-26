@@ -1656,3 +1656,5 @@ anvil-dropzone { display: contents; }
 .lb-goal { border: 0; border-radius: 0; background: none; padding: 0 0 4px; }
 .lab-brief { background: none; border-radius: 0; padding: 0; }
 .lb-card, .lb-card:hover { align-items: start; }
+.fr .ax-para { max-width: 68ch; }
+.hm-caselink { display: inline-block; padding: 6px 0; }

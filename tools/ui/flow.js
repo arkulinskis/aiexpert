@@ -99,7 +99,7 @@
       await until(() => vis($('.st-done')) || ($('.ax-drill .count').textContent !== before && vis($('.ax-card .anvil-role-btn-lg button'))), 'next card', 15000);
     }
     await until(() => vis($('.st-done')), 'session summary');
-    ok(rated === 9, 'drilled all 9 items of the module (' + rated + ')');
+    ok(rated === 11, 'drilled all 11 items of the module (' + rated + ')');
     ok(/100%/.test($('.st-done').textContent), 'session summary shows the score');
 
     // ---- keyboard: Space reveals, 2 rates (a second module, one card)

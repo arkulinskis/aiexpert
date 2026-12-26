@@ -55,7 +55,7 @@ class Interview(InterviewTemplate):
             state.toast("Sign in or create a free account to start: your interview is saved as you go.")
             router.go("auth", "signup")
             return
-        if not room["open"] and not room.get("resume") and not lifetime.gate("This interview room"):
+        if not room["open"] and not room.get("resume") and not lifetime.gate("This interview room", was_free=True):
             return
         r = state.call("start_interview", room["id"])
         if r:

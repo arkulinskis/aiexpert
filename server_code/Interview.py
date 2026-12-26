@@ -9,8 +9,8 @@
     done      the self-rating is saved
 
 The sample answer, the criteria and the reasons are sent only from the debrief on, after both answers are written.
-Times come from the server. Rooms in FREE_ROOMS are free; the others need Lifetime.unlocked(user) (open to everyone
-until payments are switched on). Nothing here is read by a person or by a model.
+Times come from the server. Rooms in FREE_ROOMS are free; the others need lifetime access (open to everyone
+until payments are switched on; accounts from before that day keep them). Nothing here is read by a person or by a model.
 """
 import datetime as dt
 import re
@@ -46,7 +46,7 @@ def match_topics(question):
 
 
 def _open(room, user):
-    return room["free"] or Lifetime.unlocked(user)
+    return room["free"] or Lifetime.unlocked(user, was_free=True)
 
 
 def _brief(room, user):

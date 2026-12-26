@@ -51,7 +51,7 @@ class Shell(ShellTemplate):
             self.menu_rank.text = "%s · %d XP" % (me.get("rank"), me.get("xp") or 0) if me.get("rank") else ""
             self.menu_rank.visible = bool(me.get("rank"))
             self.admin_link.visible = bool(me.get("is_admin"))
-            self.lifetime_link.visible = lifetime.gate_on()
+            self.lifetime_link.visible = lifetime.gate_on() and not lifetime.status().get("early")   # early accounts have it all
         self._show_theme()
 
     # ---- account menu

@@ -534,6 +534,14 @@ try:
     ok(call("start_interview", "contracts"))
     ok(call("save_system", "Free one", {}))
     bad(call("save_system", "Second", {}), "one is free")
+    keep_early, Lt.early = Lt.early, lambda user: True      # an account from before payments keeps everything
+    try:
+        assert sum(r["open"] for r in call("get_interviews")["rooms"]) == 8
+        ok(call("start_interview", "clinic"))
+        ok(call("save_system", "Second", {}))
+        assert ok(call("my_systems"))["limit"] == 30
+    finally:
+        Lt.early = keep_early
 finally:
     Lt.gate_on = keep_gate
 

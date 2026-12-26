@@ -2,7 +2,7 @@
 
 The page does the arithmetic (AX.sys in theme/assets/ax-nd.js). This file repeats it, so a saved result is worked out
 here and never taken from the browser, and the tests compare the two. Formula and assumptions: header of ax-nd.js.
-FREE_KEEP system is free; Lifetime.unlocked(user) keeps up to KEEP (open to everyone until payments are switched on).
+FREE_KEEP system is free; lifetime access and accounts from before payments keep up to KEEP.
 """
 import anvil.server
 import anvil.tables as tables
@@ -57,7 +57,7 @@ def _public(r):
 def my_systems():
     me = C.require_user()
     rows = app_tables.system_designs.search(tables.order_by("updated", ascending=False), user=me)
-    return C.ok(items=[_public(r) for r in rows], limit=KEEP if Lifetime.unlocked(me) else FREE_KEEP, most=KEEP)
+    return C.ok(items=[_public(r) for r in rows], limit=KEEP if Lifetime.unlocked(me, was_free=True) else FREE_KEEP, most=KEEP)
 
 
 @anvil.server.callable(require_user=True)
@@ -77,7 +77,7 @@ def save_system(name, spec, row_id=None):
         r.update(name=name, spec=s, updated=C.now())
         return C.ok(item=_public(r))
     have = len(app_tables.system_designs.search(user=me))
-    full = Lifetime.unlocked(me)
+    full = Lifetime.unlocked(me, was_free=True)
     if have >= (KEEP if full else FREE_KEEP):
         return C.fail("You have %d saved systems. Delete one first." % KEEP if full else
                       "One saved system is free. Update it, or keep up to %d with lifetime access." % KEEP)

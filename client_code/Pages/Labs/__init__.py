@@ -73,7 +73,7 @@ class Labs(LabsTemplate):
 
     @handle("keep_button", "click")
     def keep_button_click(self, **event_args):
-        if len(self.kept) >= self.limit and self.limit < 2 and not lifetime.gate("Saving more than one system"):
+        if len(self.kept) >= self.limit and self.limit < 2 and not lifetime.gate("Saving more than one system", was_free=True):
             return
         r = state.call("save_system", self.system_name.text or "", self.stage.system())
         if r:

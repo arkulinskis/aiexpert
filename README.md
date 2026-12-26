@@ -22,8 +22,8 @@ components, RepeatingPanels).
   (shown from 5 plays) and "Learn it: <module>". End screen: score, marks, streak, Copy result
   (`AI Expert Daily #12 · 4/5 ✓✓✗✓✓ aiexpert.yourupskill.com/#daily`, LinkBox fallback), LinkedIn share, time to the next five,
   and the five explained. Members: +10 XP once a day (keeps the streak; daily_runs). Guests: streak in localStorage.
-- **Landing page** (`#landing`): the hero is **The Line**, a whole AI system drawn in 3D (search, reranker, model, checks, a
-  person). Switch a part off and see how many of 100 answers now come out right, wrong or refused, from the same formula as
+- **Landing page** (`#landing`): the hero is **The Line**, a whole AI system drawn in 3D (search, reranker, model, lookup,
+  check). Switch a part off and see how many of 100 answers now come out right, wrong or refused, from the same formula as
   the "Build it, break it" lab. Guests get a labelled example. Then the demo-vs-production pipeline slider, the "what the demo
   says / what production needs" table, how learning works, the 9 programs, the labs, incident files, the sample certificate
   with a credential lookup, the Honour Roll and an honest FAQ (self-assessed, not accredited, no job or salary promise).
@@ -40,7 +40,7 @@ components, RepeatingPanels).
   further reading from the Library, and a link to the module's lab where there is one.
 - **Labs** (`#labs`, `#labs/<id>`): eight, all worked out in the browser from your inputs (theme/assets/ax-labs.js, ax-nd.js):
   - *Build it, break it* (`#labs/system`): The Line with every number editable: how often the model is wrong, which searches
-    run, the reranker, checks, a person. Goal: at most 2 wrong and at least 85 right in 100. A simplified model, and it says so.
+    run, the reranker, the lookup, the check. Goal: at most 2 wrong and at least 85 right in 100. A simplified model, and it says so.
   - *Agent reliability lab* (`#labs/agent`): steps x success per step, retries, checks and a person; right, wrong and noticed,
     wrong and unnoticed.
   - *Agent permissions lab* (`#labs/perms`): private data + untrusted text + a way out; take one away and keep the jobs
@@ -105,6 +105,7 @@ Off until the App Secret `stripe_secret_key` is set (steps: APP_MAKER/money/life
 - **Free for good:** all nine programs, drills, exams, certificates and verify links, all eight labs, Daily 5, the Library,
   incident files, two interview rooms and one saved system.
 - **Lifetime access:** the six other interview rooms, and up to 30 saved systems compared side by side.
+- Accounts made before payments were switched on keep everything (`was_free=True`).
 - Settings and texts: `server_code/lifetime_config.py`. Certificates and saved progress never depend on it.
 
 ## Setting it up in Anvil (once)

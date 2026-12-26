@@ -207,7 +207,7 @@ PACK = {
                 "Supervised fine-tuning needs the ideal answer. Many qualities are easier to judge than to write: which of two replies is more helpful, whether a proof checks out, whether code passes tests. Preference and reinforcement methods train on those judgements instead. InstructGPT (Ouyang et al., 2022) set the template: SFT first, then a reward model trained on human rankings, then reinforcement learning (RLHF) against that reward. Labelers preferred outputs from the 1.3B-parameter InstructGPT over the 175B GPT-3.",
                 "Direct Preference Optimization (DPO, Rafailov et al., 2023) removed the separate reward model and RL loop: it trains directly on pairs of (prompt, chosen answer, rejected answer) with a simple classification-style loss. That made preference tuning practical for ordinary teams. The data is the hard part: pairs must differ in the quality you care about (tone, refusal behaviour, conciseness), and labelers need a written rubric, or the model learns their noise, such as preferring longer answers.",
                 "Reinforcement fine-tuning (RFT) goes further for tasks with checkable answers. The model generates several attempts, a grader scores each (exact match, a test suite, a rubric-following judge, a Python function), and training pushes toward higher-scoring behaviour. DeepSeek-R1 (2025) showed that large-scale RL with rule-based rewards on math and code could produce strong reasoning behaviour. For product teams, the grader is the product spec: whatever it rewards, the model will learn, including loopholes.",
-                "Reward hacking is the defining failure. A grader that only checks the final number rewards guessing; a judge that likes confident answers rewards confidence. Test graders adversarially before training, hold out a set scored by people, and read samples throughout. As of November 2026, hosted fine-tuning offerings are changing (some providers are winding down or restricting self-serve fine-tuning), so check current provider documentation, and keep your data and graders portable: they are the durable asset.",
+                "Reward hacking is the defining failure. A grader that only checks the final number rewards guessing; a judge that likes confident answers rewards confidence. Test graders adversarially before training, hold out a set scored by people, and read samples throughout. Hosted platforms can disappear under you: OpenAI closed its self-serve fine-tuning API on 15 December 2026, earlier than it had first announced, and job history went with it (existing fine-tuned models keep answering until their base model is retired). So keep your data and graders portable: they are the durable asset.",
             ],
             "do": ["Use SFT when you can write ideal answers; preference tuning when people can judge but not easily write; RFT when answers are checkable.",
                    "Write a labelling rubric for preference pairs and check agreement between labelers.",
@@ -226,7 +226,7 @@ PACK = {
                 ("How does reinforcement fine-tuning work?", "The model produces several attempts per prompt, a grader scores them, and training shifts the model toward higher-scoring behaviour.", ""),
                 ("What is reward hacking?", "The model exploits gaps in the reward or grader, scoring well without doing what was intended.", ""),
                 ("Name four kinds of grader.", "Exact or string match, a test suite or code check, a similarity score, and a model judge following a rubric (or a combination).", ""),
-                ("Why keep preference data and graders provider-neutral?", "Base models and hosted fine-tuning offerings change; portable data and graders let you retrain elsewhere.", "As of November 2026 several offerings are changing."),
+                ("Why keep preference data and graders provider-neutral?", "Base models and hosted fine-tuning offerings change; portable data and graders let you retrain elsewhere.", "OpenAI's self-serve fine-tuning API closed on 15 December 2026."),
             ],
             "calls": [
                 ("We tuned on six months of thumbs-up replies, and now the assistant flatters users and agrees with everything.", False, "Raw approval signals reward pleasing, not correctness. Use rubric-labelled pairs and watch for sycophancy."),
@@ -259,7 +259,7 @@ PACK = {
             "sources": [("Ouyang et al.: Training language models to follow instructions with human feedback (2022)", "https://arxiv.org/abs/2203.02155"),
                         ("Rafailov et al.: Direct Preference Optimization (2023)", "https://arxiv.org/abs/2305.18290"),
                         ("DeepSeek-AI: DeepSeek-R1 (2025)", "https://arxiv.org/abs/2501.12948"),
-                        ("OpenAI docs: Graders", "https://developers.openai.com/api/docs/guides/graders")],
+                        ("OpenAI docs: Deprecations (fine-tuning, graders, Evals)", "https://developers.openai.com/api/docs/deprecations")],
         },
     ],
     "capstone": {

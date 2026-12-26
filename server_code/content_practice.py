@@ -233,9 +233,9 @@ def mrr(runs):
             "Authenticate with a read-only token scoped to tickets; never expose a generic HTTP or SQL tool.",
             "Test the tool with real questions and read the traces: does the model pick it at the right time and pass the right email?",
         ],
-        "code": '''from mcp.server.fastmcp import FastMCP
+        "code": '''from mcp.server import MCPServer   # MCP Python SDK v2
 
-mcp = FastMCP("support-tickets")
+mcp = MCPServer("support-tickets")
 
 @mcp.tool()
 def open_tickets(customer_email: str, limit: int = 10) -> str:
@@ -384,7 +384,7 @@ with tracer.start_as_current_span("chat answer") as span:
             "Retention: how long prompts, outputs and logs are kept, and how deletion requests reach them.",
             "Access: who in the company can read conversations, and how that access is logged.",
             "Risk controls: evals, red-team results, human review points, incident process.",
-            "Regulation: whether the use case could count as high-risk under the EU AI Act and which obligations follow (as of November 2026, check the current timeline), plus GDPR basics.",
+            "Regulation: whether the use case could count as high-risk under the EU AI Act and which obligations follow (Annex III duties start on 2 December 2027 after the 2026 Digital Omnibus), plus GDPR basics.",
             "Keep the answers in one maintained document so the next questionnaire takes an hour, not a week.",
         ],
     },

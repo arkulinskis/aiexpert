@@ -141,8 +141,8 @@ RESOURCES = [
     ("phoenix", "Arize Phoenix", "Open source", "tool", "free",
      "https://phoenix.arize.com/", ["evl"], "Open-source tracing and evaluation built on OpenTelemetry."),
     # ---- security
-    ("owasp-llm", "OWASP Top 10 for LLM Applications 2025", "OWASP GenAI Security Project", "standard", "free",
-     "https://genai.owasp.org/llm-top-10/", ["sec"], "The shared checklist of LLM application risks."),
+    ("owasp-llm", "OWASP Top 10 for LLM Applications 2026", "OWASP GenAI Security Project", "standard", "free",
+     "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10", ["sec"], "The shared checklist of LLM application risks."),
     ("greshake", "Not what you've signed up for: Indirect Prompt Injection", "Greshake et al. (2023)", "paper", "free",
      "https://arxiv.org/abs/2302.12173", ["sec"], "The paper that showed injections hidden in retrieved content."),
     ("patterns-sec", "Design Patterns for Securing LLM Agents against Prompt Injections", "Beurer-Kellner et al. (2025)", "paper", "free",

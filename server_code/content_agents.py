@@ -63,7 +63,7 @@ PACK = {
             "briefing": [
                 "Anthropic calls this the agent-computer interface, and argues it deserves as much design effort as a human interface. In 'Writing effective tools for agents' (2025) the lessons are concrete: build a few thoughtful tools for high-value workflows rather than wrapping every API endpoint; consolidate (one schedule_event tool instead of list_users + list_events + create_event); namespace related tools; return meaningful context, not raw ids; paginate and truncate large results with sensible defaults; and write descriptions as you would for a new teammate.",
                 "Evaluate tools like you evaluate prompts: run realistic tasks, read the transcripts, and look for wrong tool choices, wasted calls and confusion between similar tools. Anthropic even had Claude analyse transcripts and propose improvements to its own tool descriptions.",
-                "The Model Context Protocol (MCP), introduced by Anthropic in November 2024, standardises how applications expose tools, resources and prompts to models: an MCP server offers capabilities, an MCP client inside the AI application connects to it, over a local (stdio) or remote (HTTP) transport. It was adopted by most major AI platforms and in December 2025 was donated to the Agentic AI Foundation under the Linux Foundation.",
+                "The Model Context Protocol (MCP), introduced by Anthropic in November 2024, standardises how applications expose tools, resources and prompts to models: an MCP server offers capabilities, an MCP client inside the AI application connects to it, over a local (stdio) or remote (HTTP) transport. It was adopted by most major AI platforms and in December 2025 was donated to the Agentic AI Foundation under the Linux Foundation. The 2026-07-28 version of the specification made the protocol stateless: the opening handshake and protocol sessions are gone, every request carries its own version and capabilities, and a server that must remember something between calls hands out an explicit handle that the client passes back as a normal argument. Any server instance can answer any request, which makes remote servers much easier to scale. Check which version your client and server speak before you debug anything else.",
                 "MCP solves connection, not trust. Every server you connect adds tools whose descriptions enter your context and whose actions run with real credentials. Review servers like dependencies, give them least-privilege tokens, and remember that tool output can carry prompt injections.",
             ],
             "do": ["Build a few task-shaped tools for high-value workflows instead of wrapping every endpoint.",
@@ -79,7 +79,7 @@ PACK = {
                 ("What does 'agent-computer interface' mean?", "The design of tools and their descriptions, results and errors as the interface an agent uses, deserving as much care as a UI.", "Anthropic, Building effective agents."),
                 ("Why consolidate tools (e.g. one schedule_event instead of three calls)?", "Fewer, task-shaped tools mean fewer wrong choices, fewer calls and less context.", "Writing effective tools for agents, 2025."),
                 ("What are the three kinds of capability an MCP server can expose?", "Tools, resources and prompts.", ""),
-                ("What are MCP's two common transports?", "Local stdio, and remote HTTP (streamable HTTP).", ""),
+                ("What are MCP's two standard transports?", "Local stdio, and remote Streamable HTTP.", "The older HTTP+SSE transport is deprecated. Since the 2026-07-28 specification there are no protocol-level sessions."),
                 ("Where is MCP governed since December 2025?", "The Agentic AI Foundation, a directed fund under the Linux Foundation.", ""),
                 ("Why doesn't MCP make tools safe?", "It standardises connection, not trust: servers run real actions with real credentials and their outputs can carry prompt injection.", ""),
             ],
@@ -101,6 +101,7 @@ PACK = {
             },
             "sources": [("Anthropic: Writing effective tools for agents (2025)", "https://www.anthropic.com/engineering/writing-tools-for-agents"),
                         ("Model Context Protocol: specification and docs", "https://modelcontextprotocol.io"),
+                        ("MCP specification 2026-07-28: key changes", "https://modelcontextprotocol.io/specification/2026-07-28/changelog"),
                         ("Anthropic: Donating MCP and establishing the Agentic AI Foundation (2025)", "https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation")],
         },
         {

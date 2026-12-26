@@ -154,7 +154,7 @@ PACK = {
             "id": "evl-observe", "title": "Tracing and production monitoring", "minutes": 13, "fig": "ops",
             "summary": "Offline evals predict; production tells the truth. Trace every step, sample for review, and watch quality, cost and latency together.",
             "briefing": [
-                "A trace records everything that happened for one request: the assembled prompt, retrieved documents, each model call (model, tokens, latency), each tool call with arguments and results, and the final output. Without traces you can't debug, do error analysis or build eval sets from real traffic. OpenTelemetry's GenAI semantic conventions standardise the attributes (model, token usage, operation) so traces work across tools; LLM observability platforms such as Langfuse, Arize Phoenix, LangSmith and Braintrust build on them.",
+                "A trace records everything that happened for one request: the assembled prompt, retrieved documents, each model call (model, tokens, latency), each tool call with arguments and results, and the final output. Without traces you can't debug, do error analysis or build eval sets from real traffic. OpenTelemetry's GenAI semantic conventions (now kept in their own repository) standardise the attributes (model, token usage, operation) so traces work across tools; LLM observability platforms such as Langfuse, Arize Phoenix, LangSmith and Braintrust build on them.",
                 "Monitor three things together. Quality: online evals (code checks and calibrated judges run on a sample of live traffic), user signals (thumbs, edits, escalations, retries), and failure-mode counts. Cost: tokens and spend per request and per feature. Latency: time to first token and total time at p50 and p95. A change that improves quality but doubles p95 latency may still be a regression.",
                 "Ship changes like experiments. Offline evals catch known failures; they can't capture everything users do. Roll out gradually (to a small percentage, or as an A/B test) and compare live metrics before going to 100%. OpenAI's April 2025 rollback of a sycophantic model update is the cautionary tale: offline evaluations and A/B tests looked fine while expert testers felt something was off.",
                 "Close the loop: production traces feed error analysis, error analysis feeds evals, evals gate the next release. Handle traces as user data: they contain personal information, so apply retention limits, access control and redaction.",
@@ -192,7 +192,7 @@ PACK = {
                            "Changes one variable at a time and gates releases with evals",
                            "Uses gradual rollouts with live quality/cost/latency comparison and rollback"],
             },
-            "sources": [("OpenTelemetry: Semantic conventions for generative AI", "https://opentelemetry.io/docs/specs/semconv/gen-ai/"),
+            "sources": [("OpenTelemetry: Semantic conventions for generative AI", "https://github.com/open-telemetry/semantic-conventions-genai"),
                         ("OpenAI: Sycophancy in GPT-4o (2025)", "https://openai.com/index/sycophancy-in-gpt-4o/"),
                         ("Langfuse documentation (open-source LLM observability)", "https://langfuse.com/docs")],
         },

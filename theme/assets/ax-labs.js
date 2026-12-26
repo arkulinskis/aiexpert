@@ -736,7 +736,7 @@
     if (!el || !f) return function () {};
     return f(el, function (score, detail) { if (onDone) { try { onDone(score, detail); } catch (e) { console.error(e); } } }) || function () {};
   };
-  AX.labTest = { bm25: bm25, dense: dense, rrf: rrf, rerank: rerank, metrics: metrics, retrieve: retrieve, chunker: chunker,
+  AX.labTest = { CORPUS: CORPUS, bm25: bm25, dense: dense, rrf: rrf, rerank: rerank, metrics: metrics, retrieve: retrieve, chunker: chunker,
                  chunkCheck: chunkCheck, confusion: confusion, costModel: costModel, COST0: COST0, ANSWERS: ANSWERS,
                  TRACES: TRACES, TRACE_CODES: TRACE_CODES, TRACE_EVALS: TRACE_EVALS, traceCounts: traceCounts };
 })();

@@ -420,13 +420,13 @@
       var deck = k.mat('--c-surface', '#fff'), ink = k.mat('--nd-metal', '#3a434e', { roughness: 0.42, metalness: 0.25 }), green = k.mat('--c-brand', '#0b6e5b'), mid = k.mat('--nd-mid', '#8fc7b8'), ghost = k.mat('--nd-ghost', '#cfd5dc', { roughness: 0.9 }), verm = k.mat('--c-accent', '#e4572e');
       var small = ctx.el.clientWidth < 560, cols = small ? 5 : tr.length, pts = [], plate = k.rbox(1.18, 0.3, 1.18, 0.2), towers = [];
       tr.forEach(function (t, i) {
-        var row = Math.floor(i / cols), inRow = Math.min(cols, tr.length - row * cols), x = (i % cols - (inRow - 1) / 2) * 1.72, z = small ? row * 3.5 - 1.9 : 0, g = new T.Group();
+        var row = Math.floor(i / cols), inRow = Math.min(cols, tr.length - row * cols), x = (i % cols - (inRow - 1) / 2) * 1.72, z = small ? row * 4.6 - 2.4 : 0, g = new T.Group();
         g.position.set(x, 0.3, z); g.userData.id = t.id; root.add(g); towers.push(g);
         t.mods.forEach(function (m, j) { var o = k.mesh(plate, m >= 100 ? green : m > 0 ? mid : ghost, 0, 0.04 + j * 0.37, 0, g); o.rotation.y = (j % 2 ? 1 : -1) * 0.03; });
         if (t.cert) { k.mesh(new T.CylinderGeometry(0.035, 0.035, 0.72, 12), ink, 0, 0.04 + t.mods.length * 0.37 + 0.34, 0, g); k.mesh(k.rbox(0.5, 0.3, 0.04, 0.05), verm, 0.27, 0.04 + t.mods.length * 0.37 + 0.38, 0, g); }
         pts.push(new T.Vector3(x, 0.05, z + 1.25));
       });
-      var W = cols * 1.72 + 0.6, D = small ? 7 : 2.7; k.mesh(k.rbox(W, 0.3, D, 0.4), deck, 0, 0, small ? 0.2 : 0.25, root);
+      var W = cols * 1.72 + 0.6, D = small ? 8.4 : 2.7; k.mesh(k.rbox(W, 0.3, D, 0.4), deck, 0, 0, small ? 0.2 : 0.25, root);
       ctx.pickables = towers; var over = null;
       var unwatch = k.watch(function () { k.tint(relight); if (el.__nd) el.__nd.redraw(); }); k.tint(relight);
       return {

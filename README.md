@@ -22,10 +22,13 @@ components, RepeatingPanels).
   (shown from 5 plays) and "Learn it: <module>". End screen: score, marks, streak, Copy result
   (`AI Expert Daily #12 · 4/5 ✓✓✗✓✓ aiexpert.yourupskill.com/#daily`, LinkBox fallback), LinkedIn share, time to the next five,
   and the five explained. Members: +10 XP once a day (keeps the streak; daily_runs). Guests: streak in localStorage.
-- **Landing page** (`#landing`): the hero is a before/after diagram (drag handle, keyboard too): a demo-grade RAG pipeline
-  vs the production pipeline (rewrite, BM25 + vectors, RRF, rerank, eval gate, cited answer, tracing). Then the
-  "what the demo says / what production needs" table, how learning works, the 9 programs, the 5 labs, 3 incident files,
-  the sample certificate with a credential lookup, the Honour Roll and an honest FAQ (free, not accredited, no job promise).
+- **Landing page** (`#landing`): the hero is **The Line**, a whole AI system drawn in 3D (search, reranker, model, checks, a
+  person). Switch a part off and see how many of 100 answers now come out right, wrong or refused, from the same formula as
+  the "Build it, break it" lab. Guests get a labelled example. Then the demo-vs-production pipeline slider, the "what the demo
+  says / what production needs" table, how learning works, the 9 programs, the labs, incident files, the sample certificate
+  with a credential lookup, the Honour Roll and an honest FAQ (self-assessed, not accredited, no job or salary promise).
+- **How fresh is this?** (`#fresh`, and a box on every module): per module, the day its facts were last read against the
+  sources, the day every link was opened, what goes out of date first, and a list of what changed (content_freshness.py).
 - **Programs** (`#tracks`, `#tracks/<id>`): 9 programs x 4 modules + a capstone each (36 modules, 396 drills: 288 recall
   cards + 108 "demo or production?" calls, 45 challenges). Foundations + any three specialist certificates earns the
   **AI Architect** credential. Programs 8 and 9 (added 2026-11-28): **Data and Model Adaptation** (`adt`: data pipelines,
@@ -35,7 +38,13 @@ components, RepeatingPanels).
   Pydantic validation, tool schemas, an MCP server, RRF, recall/MRR, idempotency keys, OpenTelemetry GenAI spans,
   KV-cache memory, retries with backoff, LoRA training data, DPO pairs...), Do / Avoid, incident files, sources,
   further reading from the Library, and a link to the module's lab where there is one.
-- **Labs** (`#labs`, `#labs/<id>`), all in the browser (theme/assets/ax-labs.js):
+- **Labs** (`#labs`, `#labs/<id>`): eight, all worked out in the browser from your inputs (theme/assets/ax-labs.js, ax-nd.js):
+  - *Build it, break it* (`#labs/system`): The Line with every number editable: how often the model is wrong, which searches
+    run, the reranker, checks, a person. Goal: at most 2 wrong and at least 85 right in 100. A simplified model, and it says so.
+  - *Agent reliability lab* (`#labs/agent`): steps x success per step, retries, checks and a person; right, wrong and noticed,
+    wrong and unnoticed.
+  - *Agent permissions lab* (`#labs/perms`): private data + untrusted text + a way out; take one away and keep the jobs
+    working. Defensive only, no attack text.
   - *Token and cost calculator*: a support-summary feature at $27,720/month; get it under a $9,000 budget with shorter
     output, prompt caching, batch and routing (editable example prices).
   - *Chunking workbench*: fixed vs structure-aware chunks, overlap, section headers; four test questions must land whole
@@ -63,18 +72,24 @@ components, RepeatingPanels).
   ticks and the model answer folded. AI Architect shows its component certificates. Table cert_evidence.
 
 **For members:**
-- **Dashboard** (`#home`): rank (Prompt Tinkerer → Distinguished Architect) and XP, streak, drills due, this week of the
-  study plan (or an invitation to make one), exams ready, continue where you left off, every program's progress,
-  credentials, incident of the day, Honour Roll.
+- **Interview practice** (`#interview`, server_code/Interview.py, content_interviews.py): eight invented companies with a vague
+  brief. Ask up to 10 questions, write your design, answer the twist that comes from the question you did *not* ask, then
+  rate yourself against the criteria and only then read the model answer. The interviewer matches words, it is not an AI,
+  and the page says so.
+- **Your own systems** (`#labs`, server_code/Systems.py): save the design from "Build it, break it" with your own measured
+  rates and compare them side by side.
+- **Dashboard** (`#home`): one next step first, then the nine programs as 3D towers that grow with your real progress, drills
+  due, this week of the study plan, exams ready, credentials, incident of the day, Honour Roll.
 - **Study plan** (`#plan`): choose background (software engineer, data/ML, new to programming, product/eng leader), goal
   (land a role, ship a feature, lead projects) and hours a week (3/5/8/12); get every module and final exam scheduled week
   by week with dates, ticks for what's done, "weeks behind" and a restart button; warm-up resources for the background.
 - **Drills** (`#study/review`, `#study/<module>`): recall cards and "Demo or production?" calls, Leitner boxes 0-6
   (due after 0/1/3/7/16/35/90 days); keys Space / 1 / 2.
-- **Challenges** (`#challenge/<id>`): a production scenario per module; write your design, compare with the model answer,
-  tick the rubric (70% to pass).
+- **Challenges** (`#challenge/<id>`): a production scenario per module; write your design, hand it in, then see the
+  model answer and tick the rubric (70% to pass). The server does not send the model answer or the rubric before that.
 - **Module completion** = briefing read + every drill learned + challenge ≥ 70%.
-- **Final examination** (`#exam/<program>`): honour code, 12 recall items (80%) + the capstone (70%); pass → certificate
+- **Final examination** (`#exam/<program>`): honour code, 12 recall items (80%) + the capstone (70%; the answer you
+  hand in first is the one that counts, and the model answer only comes after it); pass → certificate
   `AIX-<CODE>-<YEAR>-<6 chars>`; AI Architect is issued automatically with Foundations + 3 specialist certificates.
 - **Labs** record a member's first completion (+15 XP). **Reading list**: Save any Library resource.
 - **Credentials** (`#credentials`), **Profile** (name on certificates, job title, Honour Roll opt-in, theme, password).
@@ -82,6 +97,15 @@ components, RepeatingPanels).
 **For admins** (`#admin`; your admin email (App Secret `admin_emails`) becomes admin on first sign-in): overview, credentials (search,
 revoke/reinstate), feedback inbox (older messages), users, demo data (six fictional AI engineers with progress and
 certificates, marked as sample records).
+
+## Lifetime access ($39 once)
+
+Off until the App Secret `stripe_secret_key` is set (steps: APP_MAKER/money/lifetime/STRIPE_SETUP.md). While it is off, everything is open.
+
+- **Free for good:** all nine programs, drills, exams, certificates and verify links, all eight labs, Daily 5, the Library,
+  incident files, two interview rooms and one saved system.
+- **Lifetime access:** the six other interview rooms, and up to 30 saved systems compared side by side.
+- Settings and texts: `server_code/lifetime_config.py`. Certificates and saved progress never depend on it.
 
 ## Setting it up in Anvil (once)
 
@@ -123,19 +147,22 @@ git push origin master                   # deploy
 ```
 client_code/    startup.py, router.py, state.py, auth.py, legal.py, ax.py (helpers over the JS engines)
                 Layouts/Shell; Pages: Landing, Auth, Home, Tracks, Module, Study, Challenge, Exam, Credentials, Certificate,
-                Verify, Cases, Library, Labs, Plan, Profile, Admin; Components: Hero, Pipeline, LabStage, Drill, Rubric,
+                Verify, Cases, Library, Labs, Interview, Fresh, Daily, Plan, Profile, Admin; Components: Hero, Line (3D system),
+                Stack (3D towers), Pipeline, LabStage, Drill, Rubric,
                 Certificate, Seal, Ring, Bar; Items/* (cards and rows); Dialogs/LinkBox
 server_code/    content_core.py (LLM Foundations), content_context/rag/agents/evals/security/ops.py (the programs),
                 content_cases.py (incident files), content_library.py (the Library), Curriculum.py, Learning.py, Exams.py,
-                Credentials.py, Labs.py, Plan.py, Accounts.py, Admin.py, DemoData.py, Feedback.py, common.py, SchemaCheck.py
+                Credentials.py, Labs.py, Interview.py + content_interviews.py, Systems.py, content_freshness.py,
+                lifetime_config.py, Plan.py, Accounts.py, Admin.py, DemoData.py, Feedback.py, common.py, SchemaCheck.py
 theme/assets/   app.css (tokens + pages + role layer), ax-kit.js (schematics, pipeline hero, stamp, certificate, ring,
-                confetti), ax-labs.js (the five labs), app-kit.js, icons.css (generated), theme.css (spinner), icon.svg + PNGs
+                confetti), ax-labs.js (the first five labs), ax-nd.js (The Line, towers, the three newer labs), app-kit.js, icons.css (generated), theme.css (spinner), icon.svg + PNGs
 tools/          check.py, assets.py, build_icons.py, make_icons.py, ui_test.py + ui/ (flow, phone, admin, exam, a11y, design, seed)
 ```
 
 ## Content rules
 
-- Every factual claim is tied to a source listed in the module or incident file (checked Nov 2026). Where reports
+- Every factual claim is tied to a source listed in the module or incident file (written Nov 2026; `#fresh` shows the last
+  check per module, links opened 2026-12-26). Where reports
   disagree, the text says "about" or "reported", or leaves the number out.
 - No vendor prices in the content (they change); the cost lab uses clearly labelled, editable example prices.
 - The Library links only to originals (authors, publishers, arXiv, official docs). Paid books are marked Paid and

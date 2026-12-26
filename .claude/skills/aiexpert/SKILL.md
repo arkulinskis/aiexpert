@@ -10,7 +10,7 @@ liked: the gap between a *demo* (chunk-embed-vector DB RAG, "LLM in a loop" agen
 (hybrid search + rerank + retrieval evals, scoped tools + explicit state, context + data + evaluation). Core loop per
 module: read a sourced briefing -> drill (recall cards + "Demo or production?" calls, Leitner boxes) -> production
 challenge with a rubric -> module complete; a program's final exam issues an `AIX-...` certificate; Foundations + 3
-specialist certificates = AI Architect. Around it: Daily 5 (#daily, public), 5 in-browser labs, the Library (93 resources), 21 incident files,
+specialist certificates = AI Architect. Around it: Daily 5 (#daily, public), 8 in-browser labs, interview rooms (#interview), a freshness ledger (#fresh), the Library (93 resources), 21 incident files,
 week-by-week study plans. The engine (Learning/Exams/Credentials, Drill/Rubric components) was ported from C-Suite Coach
 (csuitecoach-forms); the content, look, labs, Library and plans are new.
 
@@ -26,7 +26,7 @@ week-by-week study plans. The engine (Learning/Exams/Credentials, Drill/Rubric c
 #F6F7F9, ink #12161C, deep signal green #0B6E5B (actions/progress), vermilion #E4572E (risk/gates, the one accent); dark
 #0F1317 with green #3DBE9C. Schibsted Grotesk headings, Hanken Grotesk body, JetBrains Mono only for codes and numbers.
 10px radius, hairlines, soft offset shadows, line schematics (AX.fig) instead of photos. The landing's one authored moment
-is the demo-vs-production pipeline slider. Free for now. Facts must be source-checked (same rule as Marguru). Claude assumes
+is The Line (a 3D AI system you can break; the pipeline slider sits further down). The course stays free; $39 once for extras. Facts must be source-checked (same rule as Marguru). Claude assumes
 details and builds; Claude deploys. Mobile-first: every page must fit 390 px. Light and dark.
 
 ## Workflow for any change
@@ -136,8 +136,20 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   and PACK list in Curriculum.py, Plan.ORDER, a fig in ax-kit.js FIGS + ax.TRACK_FIG, counts in tests/flow.js/landing/SEO.
 - **Incident files**: content_cases.py (role = engineering area tag; tone exemplary/cautionary/mixed). Keep claims modest.
 - **Library**: content_library.py tuples (id, title, by, kind, cost, url, tracks incl. "start", why). Link originals only.
-- **Labs** (5: cost, chunk, retrieval, judge, traces): Labs.LABS (server list) + theme/assets/ax-labs.js (`AX.lab(el, id, onDone)`); test the maths in Node with
+- **Labs** (8: system, cost, chunk, retrieval, judge, traces, agent, perms): Labs.LABS (server list) + theme/assets/ax-labs.js
+  and ax-nd.js (system, agent, perms) (`AX.lab(el, id, onDone)`); test the maths in Node with
   `AX.labTest` (see the retrieval numbers in README). A new lab: add both, a module `lab` field, and flow/a11y entries.
+- **The Line / system formula** exists twice: `AX.sys` in ax-nd.js and its twin in Systems.py. Change both; test_server.py compares
+  them on 200 random designs through Node. Choosing a ready-made preset never counts as reaching the goal.
+- **Interview rooms**: content_interviews.py (topics with words to match, `critical` ones carry why/twist/look). Broad words
+  lose ties (`TIES` in Interview.py). The model answer leaves the server only at the debrief.
+- **Nothing is revealed before the learner writes**: `K.challenge_public` has no model or rubric; `reveal_challenge` / `reveal_exam`
+  store the answer and return `K.marking`. Keep that for anything new.
+- **Names**: anything another person can see uses `C.typed_name(user) or C.NO_NAME`, never `C.name_of` (it can use the email).
+- **Freshness** (content_freshness.py): change a fact -> open the source that day, update FACTS + CHANGES. LINKS_OPENED only
+  after opening every link. Never move a date because a file was edited.
+- **Lifetime access**: gates live on the server through the lifetime kit; settings in lifetime_config.py. Off without the
+  Stripe secret. Never gate programs, exams, certificates, verify links or labs.
 - **Schematics**: `AX.fig(name)` specs in ax-kit.js FIGS (nodes on a 400x225 grid, kinds b/a/g); the Hero component and
   cards call `ax.fig(name)`.
 - **Daily 5**: server_code/Daily.py (`pick(day)` = fixed LCG shuffle of every advice item, 5 a day from EPOCH

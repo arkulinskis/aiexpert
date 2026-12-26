@@ -1567,12 +1567,12 @@ anvil-dropzone { display: contents; }
 .sk-still { display: grid; place-items: end center; padding-bottom: 60px; } .sk-still > div { display: flex; gap: 14px; align-items: end; }
 .sk-still span { display: flex; flex-direction: column-reverse; gap: 4px; } .sk-still i { width: 34px; height: 16px; border-radius: 4px; background: var(--nd-ghost); }
 .sk-still i.on { background: var(--c-brand); } .sk-still i.mid { background: var(--nd-mid); }
-@media (max-width: 560px) { .sk { height: 330px; } .sk-still i { width: 24px; } .sk-still > div { gap: 7px; } }
+@media (max-width: 560px) { .sk { height: 380px; } .sk-still i { width: 24px; } .sk-still > div { gap: 7px; } }
 
 /* landing: headline, then the whole line across the page; lists instead of cards */
 .lp-hero { background: var(--c-bg); border-bottom: 0; }
 .lp-hero-in { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 56px; align-items: end; padding-top: 48px; padding-bottom: 8px; }
-.ui .lp-hero h1 { margin: 0; font-size: clamp(2.2rem, 5.2vw, 3.9rem); line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
+.ui .lp-hero h1 { margin: 0; font-size: clamp(2.1rem, 4.6vw, 3.5rem); line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
 .lp-pitch .lead { margin-bottom: 20px; }
 .lp-line { padding-top: 12px; padding-bottom: 48px; }
 .ui .lp-line .lp-drag { margin: 0; font-size: .95rem; }
@@ -1655,3 +1655,4 @@ anvil-dropzone { display: contents; }
 .lb-after .ui-btn { white-space: normal; max-width: 100%; height: auto; }
 .lb-goal { border: 0; border-radius: 0; background: none; padding: 0 0 4px; }
 .lab-brief { background: none; border-radius: 0; padding: 0; }
+.lb-card, .lb-card:hover { align-items: start; }

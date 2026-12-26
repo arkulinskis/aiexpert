@@ -5,7 +5,7 @@
       <div class="ui-wrap lb-body">
         <div anvil:name="list_box">
           <anvil-component type="RepeatingPanel" name="labs_panel" prop:item_template="AI_Expert.Items.LabCard" prop:role='["lb-grid"]'></anvil-component>
-          <p class="small muted lb-note">Labs run in your browser and send nothing anywhere. Members get their completed labs recorded, with XP the first time.</p>
+          <p class="small muted lb-note">Labs run in your browser. Members get completed labs recorded, with XP the first time; a system is sent to us only when you save it.</p>
         </div>
         <div anvil:name="lab_box">
           <div class="lb-goal">
@@ -14,6 +14,20 @@
             <anvil-component type="Label" name="best_label" prop:role='["badge", "badge-good", "ic-check"]'></anvil-component>
           </div>
           <anvil-component type="AI_Expert.Components.LabStage" name="stage"></anvil-component>
+          <section class="ss" anvil:name="keep_box">
+            <h2>Your own systems</h2>
+            <p class="muted">Put in rates you measured, save them, and compare what a change would do. Numbers are answers in 100.</p>
+            <div anvil:name="keep_form">
+              <div class="ss-form">
+                <label class="ui-field"><span>Name</span><anvil-component type="TextBox" name="system_name" prop:placeholder="e.g. Help desk, March"></anvil-component></label>
+                <anvil-component type="Button" name="keep_button" prop:text="Save these numbers" prop:role='["btn", "btn-primary"]'></anvil-component>
+                <span class="small muted" anvil:dom-node="kept"></span>
+              </div>
+              <anvil-component type="RepeatingPanel" name="saved_panel" prop:item_template="AI_Expert.Items.SavedSystem"></anvil-component>
+              <p class="muted" anvil:name="none_saved">Nothing saved yet. The numbers above are an example.</p>
+            </div>
+            <p anvil:name="keep_guest"><a href="#auth/signup">Create a free account</a> to save a system. The lab itself works without one.</p>
+          </section>
           <div class="ui-row lb-after">
             <a class="ui-btn" anvil:dom-node="module_link"><i class="ic ic-book"></i><span anvil:dom-node="module_text"></span></a>
             <a class="ui-btn ghost" href="#labs"><i class="ic ic-columns"></i>All labs</a>

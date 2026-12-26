@@ -20,8 +20,8 @@ class Profile(ProfileTemplate):
 
     def _show_me(self):
         me = state.me()
-        self.initials.text = state.initials(me.get("name"))
-        self.name_title.text = me.get("name") or ""
+        self.initials.text = state.initials(me.get("name") or me.get("email"))
+        self.name_title.text = me.get("name") or "Your profile"
         self.rank_line.text = "%s · %d XP" % (me.get("rank") or "", me.get("xp") or 0)
         joined = state.month_year(me.get("joined"))
         self.email_line.text = (me.get("email") or "") + (" · member since " + joined if joined else "")

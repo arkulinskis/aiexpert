@@ -1,0 +1,16 @@
+---
+custom_component: true
+properties:
+  - name: tracks
+    type: object
+    default_value: []
+    description: "The programs: a list of {id, code, title, mods, cert}"
+toolbox_item:
+  title: Program towers
+  group: AI Expert
+help_text: |
+  A member's nine programs as towers of module plates: solid when complete, half-lit when started, a flag when certified.
+---
+<div class="ax-stack-host">
+  <div anvil:dom-node="box"></div>
+</div>

@@ -12,7 +12,7 @@ PACK = {
     },
     "modules": [
         {
-            "id": "ops-reliability", "title": "Reliability: timeouts, retries and fallbacks", "minutes": 14, "fig": "ops",
+            "id": "ops-reliability", "title": "Reliability: timeouts, retries and fallbacks", "minutes": 14, "fig": "ops", "lab": "system",
             "summary": "Model APIs are slow, rate-limited and sometimes down. Production systems expect it.",
             "briefing": [
                 "LLM calls fail more often than ordinary API calls: rate limits (HTTP 429), overloaded servers, timeouts on long generations, and occasional malformed output. A demo ignores this; a product handles each case deliberately.",

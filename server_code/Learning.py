@@ -85,7 +85,9 @@ def get_dashboard(client_day=None):
     nxt = None
     for t in K.TRACKS:
         s = K.track_status(t["id"], states, prog, creds)
-        tracks.append(dict(K.track_brief(t), status=s))
+        row: dict = dict(K.track_brief(t), status=s)
+        row["mods"] = [K.module_status(mid, states, prog)["pct"] for mid in t["modules"]]
+        tracks.append(row)
     # "Continue": the first unfinished module of a started program, else the first module of Foundations.
     started = [t for t in tracks if t["status"]["started"] and not t["status"]["certified"]] or tracks[:1]
     for t in started:
@@ -123,6 +125,18 @@ def _plan(me):
     return Plan.plan_brief(me)
 
 
+def holder_name(cred):
+    """The name on a credential. Older ones could carry the start of an email address when no name was typed: those show
+    the name typed since, or a neutral one."""
+    u = C.live_user(cred["user"])
+    typed = C.typed_name(u)
+    if u is not None and u["email"] and cred["holder"] != typed and cred["holder"] == u["email"].split("@")[0].capitalize():
+        return typed or C.NO_NAME
+    if cred["holder"] == C.NO_NAME:
+        return typed or C.NO_NAME
+    return cred["holder"]
+
+
 def _honour(limit):
     out, seen = [], set()
     for r in app_tables.credentials.search(tables.order_by("issued", ascending=False)):
@@ -130,7 +144,7 @@ def _honour(limit):
         if r["revoked"] or u is None or not u["honour_roll"] or u.get_id() in seen:
             continue
         seen.add(u.get_id())  # one line per person: their latest credential
-        out.append({"name": r["holder"], "title": u["job_title"] or "", "credential": K.credential_name(r["track"]),
+        out.append({"name": holder_name(r), "title": u["job_title"] or "", "credential": K.credential_name(r["track"]),
                     "track": r["track"], "code": r["code"], "issued": C.iso(r["issued"]), "demo": bool(r["is_demo"])})
         if len(out) >= limit:
             break
@@ -245,6 +259,17 @@ def get_challenge(challenge_id):
                                                           "track": K.TRACK_BY_ID[m["track"]]["title"], "track_id": m["track"]},
                 attempts=[_attempt(r) for r in rows[:10]], best=max([int(r["score"] or 0) for r in rows] or [0]),
                 pass_mark=K.PASS_CHALLENGE)
+
+
+@anvil.server.callable(require_user=True)
+def reveal_challenge(challenge_id, answer):
+    """The sample answer and the criteria, once an answer is written."""
+    ch = K.CHALLENGES.get(challenge_id)
+    if ch is None or not ch.get("module"):
+        return C.fail("That challenge doesn't exist.")
+    if len(C.text(answer, 6000, multiline=True)) < 40:
+        return C.fail("Write your decision first: at least a few sentences (40 characters).")
+    return C.ok(**K.marking(ch))
 
 
 def score_points(points, n):

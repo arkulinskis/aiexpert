@@ -10,14 +10,15 @@ Written by tools/lifetime_rollout.py from APP_MAKER/money/lifetime/plan.json; ed
 """
 APP_NAME = "AI Expert"
 FREE = [
-    "All 7 programs",
-    "Labs",
-    "The Library",
+    "All 9 programs, every exam and certificate",
+    "All 8 labs, the Daily 5 and the Library",
+    "Two interview rooms, as often as you like",
+    "One saved system of your own",
 ]
 PAID = [
-    "The final exam",
-    "The certificate",
+    "Six more interview rooms, with curveballs and debriefs",
+    "Up to 30 saved systems, compared side by side",
 ]
-PRICE = 34
+PRICE = 39
 CAPS = {}
 FREE_CAPS = {}

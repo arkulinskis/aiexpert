@@ -52,6 +52,7 @@ class Exam(ExamTemplate):
         ax.set_text(n["r2"], "Part II: the capstone case \u201c%s\u201d. %d%% of the rubric to pass." % (d["capstone"]["title"], d["pass_scenario"]))
         ax.set_text(n["r3n"], "%d\u2032" % d["retake_minutes"])
         ax.set_text(n["r3"], "If you don't pass, you can sit it again after %d minutes." % d["retake_minutes"])
+        self.name_field.visible = not (state.me() or {}).get("name")
         n["not_now"].setAttribute("href", "#tracks/" + d["track"]["id"])
         self._show("intro_part", *(["hist_part"] if d["history"] else []))
 
@@ -60,6 +61,11 @@ class Exam(ExamTemplate):
 
     @handle("begin_button", "click")
     def begin_button_click(self, **event_args):
+        if self.name_field.visible and (self.name_box.text or "").strip():
+            r = state.call("update_profile", self.name_box.text)
+            if not r:
+                return
+            state.set_me(r["me"])
         self._head("Part I of II: recall")
         self._show("part1")
         anvil.js.window.scrollTo(0, 0)
@@ -78,6 +84,8 @@ class Exam(ExamTemplate):
         self.answer_box.text = self.answer
         self.write_part.visible, self.mark_part.visible = True, False
         self._show("part2")
+        if self.d.get("written"):   # handed in before the page was reloaded: that answer counts
+            self._marking(dict(self.d["marking"], answer=self.d["written"]))
         anvil.js.window.scrollTo(0, 0)
 
     @handle("write_button", "click")
@@ -86,7 +94,14 @@ class Exam(ExamTemplate):
         if len(self.answer) < 80:
             state.toast("Write at least a short paragraph (80 characters).", "error")
             return
-        c, n = self.d["capstone"], self.dom_nodes
+        r = state.call("reveal_exam", self.d["exam_id"], self.answer)
+        if r:
+            self._marking(r)
+
+    def _marking(self, c):
+        """The sample answer and the criteria: they come from the server only once an answer is handed in."""
+        n = self.dom_nodes
+        self.answer = c["answer"]
         ax.set_text(n["mine"], self.answer)
         ax.set_text(n["model"], c["model"])
         self.rubric.items = c["rubric"]
@@ -105,7 +120,7 @@ class Exam(ExamTemplate):
     def _result(self, r):
         d, n = self.d, self.dom_nodes
         self._head("Congratulations." if r["passed"] else "Not passed this time.")
-        ax.set_text(n["res_head"], "The Board of Examiners has issued your credential" if r["passed"] else "Result")
+        ax.set_text(n["res_head"], "Passed. Your certificate is issued" if r["passed"] else "Result")
         ax.set_text(n["res_drill"], "%d%%" % r["drill"])
         n["res_drill"].className = "good" if r["drill"] >= d["pass_drill"] else "bad"
         ax.set_text(n["res_drill_l"], "Recall (%d%% to pass)" % d["pass_drill"])

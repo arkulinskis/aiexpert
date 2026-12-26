@@ -7,7 +7,8 @@ from ... import ax, state
 
 class Challenge(ChallengeTemplate):
     """#challenge/<id>: a module's production scenario. Write a decision, then the examiners' model answer and rubric
-    appear; tick what the answer covered (self-assessed, 70% to pass). get_challenge, submit_challenge."""
+    appear; tick what the answer covered (self-assessed, 70% to pass). get_challenge, reveal_challenge (the model answer
+    and the criteria reach the page only then), submit_challenge."""
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
@@ -33,8 +34,8 @@ class Challenge(ChallengeTemplate):
         n = self.dom_nodes
         ax.set_text(n["situation"], c["situation"])
         ax.set_text(n["ask"], c["ask"])
-        ax.set_text(n["how"], "After you submit, you'll see the examiners' model answer and %d criteria. Tick each one your "
-                    "answer genuinely covered. Be strict: the drill is for you." % len(c["rubric"]))
+        ax.set_text(n["how"], "After you submit, you'll see a sample answer and %d criteria. Tick each one your "
+                    "answer genuinely covered. Be strict: the drill is for you." % c["criteria"])
         self.attempts_panel.items = [dict(a, pass_mark=r["pass_mark"]) for a in r["attempts"]]
         self.no_attempts.visible = not r["attempts"]
         self.attempts_panel.visible = bool(r["attempts"])
@@ -48,7 +49,9 @@ class Challenge(ChallengeTemplate):
         if len(self.answer) < 40:
             state.toast("Write a few sentences first (at least 40 characters).", "error")
             return
-        c = self.d["challenge"]
+        c = state.call("reveal_challenge", self.id, self.answer)
+        if not c:
+            return
         ax.set_text(self.dom_nodes["mine"], self.answer)
         ax.set_text(self.dom_nodes["model"], c["model"])
         self.rubric.items = c["rubric"]

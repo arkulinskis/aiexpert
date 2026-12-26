@@ -41,16 +41,16 @@
     // ---- landing (visitors)
     await page('#landing', () => $('.lp-hero h1') && $$('.ax-pcard').length >= 7, 'landing');
     ok($('.lp-hero a[href="#auth/signup"]'), 'landing: hero with a Start free link');
-    await until(() => $('.lp-hero .pl-handle') && $('.lp-hero .pl-prod svg'), 'pipeline hero');
-    ok($$('.lp-hero .ax-fig').length === 2, 'landing: the demo and production pipelines are drawn');
-    const hd = $('.lp-hero .pl-handle');
+    await until(() => $('.lp-hero .ln-count b').textContent && $('.lp .pl-handle') && $('.lp .pl-prod svg'), 'the line and the pipeline');
+    ok($$('.lp-diagram .ax-fig').length === 2, 'landing: the demo and production pipelines are drawn');
+    const hd = $('.lp .pl-handle');
     hd.focus(); hd.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
     await until(() => hd.getAttribute('aria-valuenow') === '0', 'handle moves with the keyboard');
     ok(true, 'landing: the before/after handle works from the keyboard');
     ok($('.lp-cert-img [data-cert] .holder') && $('.lp-cert-img [data-cert] .holder').textContent === 'Priya Raman', 'landing: the sample certificate is drawn');
-    ok($$('.ax-pcard').length === 9 && $$('.lp .ax-case').length === 3 && $$('.lp .lb-card').length === 4, 'landing: 9 programs, 4 labs and 3 incident files from the server');
+    ok($$('.ax-pcard').length === 9 && $$('.lp .ax-case').length === 3 && $$('.lp .lb-card').length === 8, 'landing: 9 programs, 8 labs and 3 incident files from the server');
     ok($$('.lp-vs-row').length === 5 && $('[data-lk-open]'), 'landing: demo vs production table and Privacy & Terms link');
-    ok($$('.ui-nav a').map((a) => a.getAttribute('href')).join(',') === '#tracks,#labs,#library,#cases', 'header: visitors get Programs, Labs, Library, Incidents');
+    ok($$('.ui-nav a').map((a) => a.getAttribute('href')).join(',') === '#tracks,#labs,#interview,#library,#cases', 'header: visitors get Programs, Labs, Interviews, Library, Incidents');
 
     // ---- members-only page sends visitors to sign in, then back
     await page('#credentials', () => true);
@@ -77,8 +77,8 @@
     await page('#home', () => $$('.hm-track').length >= 7, 'home');
     ok(/Test/.test($('.hm-top h1').textContent), 'dashboard greets the new member by first name');
     ok($$('.hm-track').length === 9, 'dashboard lists the 9 programs');
-    ok($('.hm-next a[href="#module/core-tokens"]'), 'dashboard suggests the first module');
-    ok($$('.ui-nav a').length === 6 && $$('.anvil-role-hm-week .wd').length === 7, 'members get 6 header links; the week strip has 7 days');
+    ok($('.hm-go[href="#module/core-tokens"]'), 'dashboard suggests the first module');
+    ok($$('.ui-nav a').length === 7 && $$('.anvil-role-hm-week .wd').length === 7, 'members get 7 header links; the week strip has 7 days');
     ok(vis($('.hm-noplan')) && !vis($('.hm-plan')), 'dashboard invites a new member to make a plan');
 
     // ---- module: read the briefing, then drill
@@ -117,7 +117,7 @@
     type($('.ch-form textarea'), 'About 168M input and 28M output tokens a day. Shorten the summary to 150 tokens, cache the system prompt, batch it overnight, and test a smaller model.');
     await click('.ch-form .anvil-role-btn button', 'Submit and compare');
     await until(() => vis($('.ch-model')) && $$('.ax-rub input').length >= 4, 'model answer');
-    ok(/model answer/.test($('.ch-model').textContent), 'submitting shows the model answer and the rubric');
+    ok(/sample answer/i.test($('.ch-model').textContent), 'submitting shows the model answer and the rubric');
     $$('.ax-rub input').forEach((b) => b.click());
     ok($$('.ax-rub.on').length === $$('.ax-rub').length, 'ticked criteria turn green');
     await click('.ch-model .anvil-role-btn button', 'Record my score');
@@ -125,8 +125,8 @@
     ok($('.ch-result.pass') && /100%/.test($('.ch-result').textContent), 'challenge passed at 100%');
     ok(/Module complete/.test($('.ch-result').textContent), 'briefing + drills + challenge completes the module');
     ok($$('.ax-rub input').every((b) => b.disabled), 'the rubric is locked once the score is recorded');
-    await page('#home', () => $('.hm-next a[href]'), 'home again');
-    ok($('.hm-next a[href="#module/core-output"]'), 'dashboard moves on to module 2');
+    await page('#home', () => $('.hm-go[href]'), 'home again');
+    ok($('.hm-go[href="#module/core-output"]'), 'dashboard moves on to module 2');
 
     // ---- review, programs, examination, casebook
     await page('#study/review', () => vis($('.ui-empty')) || vis($('.ax-card')), 'review');
@@ -162,8 +162,8 @@
     ok(true, 'library: Save puts a resource on the reading list');
 
     // ---- labs: list, then reach the retrieval lab's goal
-    await page('#labs', () => $$('.lb-card').length === 4, 'labs');
-    ok(true, 'labs: four labs listed');
+    await page('#labs', () => $$('.lb-card').length === 8, 'labs');
+    ok(true, 'labs: eight labs listed');
     await page('#labs/retrieval', () => $('.lab-ret [data-r=rec]') && $('.lab-ret [data-r=rec]').textContent, 'retrieval lab');
     ok($('.lab-ret [data-r=rec]').textContent === '50%', 'retrieval lab starts with keyword search only: recall@3 50%');
     $$('.lab-ret input[type=checkbox]')[1].click();

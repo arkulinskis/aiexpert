@@ -5,10 +5,10 @@ import anvil.js
 from anvil.js import window
 
 from ._anvil_designer import ShellTemplate
-from ... import auth, router, state
+from ... import auth, lifetime, router, state
 
 THEMES = ["auto", "light", "dark"]
-LEGAL_LINE = ("© %d AI Expert. A free, independent training program: its credentials are issued on its own authority and "
+LEGAL_LINE = ("© %d AI Expert. An independent training program. The app itself issues its certificates, the exams are self-assessed, and they "
               "are not accredited academic qualifications or vendor certifications. Incident files are drawn from public "
               "reporting; product names belong to their owners.")
 
@@ -45,12 +45,13 @@ class Shell(ShellTemplate):
         self.ft_mine.visible = bool(me)
         self.ft_how.visible = not me
         if me:
-            self.avatar_button.text = state.initials(me.get("name"))
-            self.menu_name.text = me.get("name") or ""
+            self.avatar_button.text = state.initials(me.get("name") or me.get("email"))
+            self.menu_name.text = me.get("name") or "Add your name in your profile"
             self.menu_email.text = me.get("email") or ""
             self.menu_rank.text = "%s · %d XP" % (me.get("rank"), me.get("xp") or 0) if me.get("rank") else ""
             self.menu_rank.visible = bool(me.get("rank"))
             self.admin_link.visible = bool(me.get("is_admin"))
+            self.lifetime_link.visible = lifetime.gate_on()
         self._show_theme()
 
     # ---- account menu
@@ -87,6 +88,10 @@ class Shell(ShellTemplate):
         t = state.theme()
         for name, el in zip(THEMES, [self.theme_auto, self.theme_light, self.theme_dark]):
             el.classes["on"] = name == t
+
+    def lifetime_click(self, event):
+        self.menu.visible = False
+        lifetime.offer()
 
     def feedback_click(self, event):
         self.menu.visible = False

@@ -4,7 +4,7 @@ properties:
   - name: lab
     type: string
     default_value: ""
-    description: "Which lab to mount: cost, chunk, retrieval, judge or traces"
+    description: "Which lab to mount: cost, chunk, retrieval, judge, traces, system, agent or perms"
 events:
   - name: lab_done
     description: "The learner reached the lab's goal"
@@ -17,7 +17,7 @@ toolbox_item:
   title: Lab stage
   group: AI Expert
 help_text: |
-  Mounts one of the in-browser labs from theme/assets/ax-labs.js (AX.lab) when shown and removes it when hidden.
+  Mounts one of the in-browser labs from theme/assets/ax-labs.js and ax-nd.js (AX.lab) when shown and removes it when hidden.
   Raises lab_done(score, detail) once when the learner reaches the goal.
 ---
 <div class="ax-labstage-host">

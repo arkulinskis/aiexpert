@@ -451,6 +451,58 @@ db_schema:
     indexes: []
     server: full
     title: Feedback
+  interviews:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: room
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: stage
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: started
+      type: datetime
+    - admin_ui:
+        order: 4
+        width: 200
+      name: finished
+      type: datetime
+    - admin_ui:
+        order: 5
+        width: 200
+      name: score
+      type: number
+    - admin_ui:
+        order: 6
+        width: 200
+      name: asked_well
+      type: number
+    - admin_ui:
+        order: 7
+        width: 200
+      name: data
+      type: simpleObject
+    - admin_ui:
+        order: 8
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Interviews
   lab_runs:
     client: none
     columns:
@@ -582,6 +634,43 @@ db_schema:
     indexes: []
     server: full
     title: Module progress
+  system_designs:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: name
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: spec
+      type: simpleObject
+    - admin_ui:
+        order: 3
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 4
+        width: 200
+      name: updated
+      type: datetime
+    - admin_ui:
+        order: 5
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Saved systems
   users:
     client: none
     columns:
@@ -781,10 +870,11 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="5kjceg8" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=2f48104c97">
-    <link rel="stylesheet" href="_/theme/app.css?v=1699cc4727">
+    <link rel="stylesheet" href="_/theme/app.css?v=db8388f726">
     <script src="_/theme/app-kit.js?v=59b3051c04"></script>
     <script src="_/theme/ax-kit.js?v=c2dd4c8092"></script>
-    <script src="_/theme/ax-labs.js?v=bfe6652333"></script>
+    <script src="_/theme/ax-labs.js?v=51f1ffe4b0"></script>
+    <script defer src="_/theme/ax-nd.js?v=dd7b68fef3"></script>
 package_name: AI_Expert
 runtime_options:
   client_version: '3'

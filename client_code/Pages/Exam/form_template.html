@@ -12,7 +12,9 @@
               <div><b>1</b><span anvil:dom-node="r2"></span></div>
               <div><b anvil:dom-node="r3n"></b><span anvil:dom-node="r3"></span></div>
             </div>
-            <label class="ui-check ex-honour"><input type="checkbox" anvil:dom-node="honour"><span><b>Honour code.</b> I will answer from memory without notes or help, and score myself strictly against the criteria. I understand my credential will carry my name and a public verification code.</span></label>
+            <label class="ui-field ex-name" anvil:name="name_field"><span>Name for your certificate <em>(without one it says &ldquo;AI Expert member&rdquo;)</em></span>
+              <anvil-component type="TextBox" name="name_box"></anvil-component></label>
+            <label class="ui-check ex-honour"><input type="checkbox" anvil:dom-node="honour"><span><b>Honour code.</b> I will answer from memory without notes or help, and score myself strictly against the criteria. I understand that this exam is self-assessed and that my certificate will carry my name and a public verification code.</span></label>
             <div class="ui-row end">
               <a class="ui-btn ghost" anvil:dom-node="not_now">Not now</a>
               <anvil-component type="Button" name="begin_button" prop:text="Begin the examination" prop:enabled="false" prop:role='["btn", "btn-primary", "btn-lg", "ic-pen"]'></anvil-component>
@@ -40,9 +42,9 @@
               </div>
             </div>
             <div anvil:name="mark_part">
-              <h3>Your answer</h3>
+              <h3>Your answer, as handed in</h3>
               <div class="ex-mine" anvil:dom-node="mine"></div>
-              <h3>The examiners&rsquo; model answer</h3>
+              <h3>A sample answer</h3>
               <p class="ex-model" anvil:dom-node="model"></p>
               <h3>Tick each criterion your answer met</h3>
               <anvil-component type="AI_Expert.Components.Rubric" name="rubric"></anvil-component>

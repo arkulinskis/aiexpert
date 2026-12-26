@@ -135,7 +135,7 @@ RESOURCES = [
     ("inspect", "Inspect", "UK AI Security Institute", "tool", "free",
      "https://inspect.aisi.org.uk/", ["evl"], "A serious open-source framework for LLM and agent evaluations."),
     ("otel-genai", "Semantic conventions for generative AI", "OpenTelemetry", "standard", "free",
-     "https://opentelemetry.io/docs/specs/semconv/gen-ai/", ["evl", "ops"], "Standard trace attributes for model calls, tokens and agents."),
+     "https://github.com/open-telemetry/semantic-conventions-genai", ["evl", "ops"], "Standard trace attributes for model calls, tokens and agents."),
     ("langfuse", "Langfuse", "Open source", "tool", "free",
      "https://langfuse.com/docs", ["evl", "ops"], "Self-hostable tracing, prompt management and evaluations."),
     ("phoenix", "Arize Phoenix", "Open source", "tool", "free",

@@ -16,6 +16,7 @@ from . import content_core, content_context, content_rag, content_agents, conten
 from . import content_data, content_product
 from .content_practice import WORKED, MORE_CARDS
 from . import content_library as LIB
+from . import content_freshness as FR
 from .content_cases import CASES, CASE_BY_ID
 
 PASS_CHALLENGE = 70        # % of the rubric to pass a module challenge or the exam scenario
@@ -100,8 +101,13 @@ def item_public(item_id):
 
 def challenge_public(ch):
     return {"id": ch["id"], "title": ch["title"], "fig": ch.get("fig") or "architect", "situation": ch["situation"],
-            "ask": ch["ask"], "model": ch["model"], "rubric": list(ch["rubric"]), "module": ch.get("module"),
+            "ask": ch["ask"], "criteria": len(ch["rubric"]), "module": ch.get("module"),
             "capstone_of": ch.get("capstone_of")}
+
+
+def marking(ch):
+    """The sample answer and the criteria. Send these only after the learner has written an answer."""
+    return {"model": ch["model"], "rubric": list(ch["rubric"])}
 
 
 def case_brief(c):
@@ -125,6 +131,11 @@ def _example(ex):
     return {"title": ex["title"], "steps": list(ex["steps"]), "code": ex.get("code") or "", "lang": ex.get("lang") or ""}
 
 
+def _lab_title(lab):
+    from . import Labs
+    return Labs.LAB_BY_ID[lab]["title"] if lab else ""
+
+
 def module_full(m):
     t = TRACK_BY_ID[m["track"]]
     idx = t["modules"].index(m["id"])
@@ -135,7 +146,7 @@ def module_full(m):
             "track": {"id": t["id"], "title": t["title"], "code": t["code"], "count": len(t["modules"])},
             "next": {"id": nxt, "title": MODULES[nxt]["title"]} if nxt else None,
             "items": len(module_items(m["id"])), "cards": len(m["cards"]), "advice": len(m["calls"]), "lab": m.get("lab"),
-            "example": _example(m.get("example")),
+            "example": _example(m.get("example")), "fresh": FR.of(m["id"], m["sources"]), "lab_title": _lab_title(m.get("lab")),
             "reading": [LIB.public(r) for r in LIB.RESOURCES if m["track"] in r[6]][:6],
             "challenge": {"id": m["challenge"]["id"], "title": m["challenge"]["title"]}}
 
@@ -274,3 +285,21 @@ def toggle_bookmark(ref):
         return C.fail("Your reading list is full (300). Remove a few first.")
     app_tables.bookmarks.add_row(user=me, ref=ref, created=C.now(), is_demo=False)
     return C.ok(saved=True)
+
+
+# ------------------------------------------------------------------------------------------- the freshness ledger
+@anvil.server.callable
+def get_freshness():
+    """#fresh: every module with the day its facts were read, its links, what ages first, and recent changes."""
+    tracks, unreached, urls = [], [], set()
+    for t in TRACKS:
+        rows = []
+        for mid in t["modules"]:
+            m = MODULES[mid]
+            d = FR.of(mid, m["sources"])
+            urls.update(s[1] for s in m["sources"])
+            unreached += d["unreached"]
+            rows.append({"id": mid, "title": m["title"], "facts": d["facts"], "reread": d["reread"], "unreached": d["unreached"], "ages": d["ages"]})
+        tracks.append({"id": t["id"], "title": t["title"], "modules": rows})
+    return {"links": FR.LINKS_OPENED, "sources": len(urls), "opened": len(urls - set(FR.UNREACHED)), "tracks": tracks, "unreached": unreached,
+            "changes": [{"date": d, "module": m, "text": text} for d, m, text in FR.CHANGES]}

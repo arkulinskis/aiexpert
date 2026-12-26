@@ -12,7 +12,7 @@ PACK = {
     },
     "modules": [
         {
-            "id": "agt-workflows", "title": "Workflows before agents", "minutes": 15, "fig": "agents",
+            "id": "agt-workflows", "title": "Workflows before agents", "minutes": 15, "fig": "agents", "lab": "agent",
             "summary": "Most 'agent' problems are workflows. Use the simplest pattern that works, and add autonomy only where it pays for itself.",
             "briefing": [
                 "Anthropic's 'Building effective agents' (December 2024) draws the line clearly. Workflows are systems where LLMs and tools are orchestrated through predefined code paths. Agents are systems where the LLM dynamically directs its own process and tool use. Agents trade latency, cost and predictability for flexibility, so the advice is to find the simplest solution possible and only add complexity when it demonstrably improves outcomes.",

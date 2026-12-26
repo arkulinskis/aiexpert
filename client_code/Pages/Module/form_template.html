@@ -32,6 +32,12 @@
               <h2>Sources</h2>
               <anvil-component type="RepeatingPanel" name="sources_panel" prop:item_template="AI_Expert.Items.SourceLink" prop:role='["md-sources"]'></anvil-component>
               <p class="small muted md-note">Summaries are AI Expert&rsquo;s own. Read the originals for full detail.</p>
+              <div class="md-fresh">
+                <h3>How fresh is this?</h3>
+                <anvil-component type="RepeatingPanel" name="fresh_panel" prop:item_template="AI_Expert.Items.Para"></anvil-component>
+                <p><span anvil:dom-node="fresh_facts"></span> <span anvil:dom-node="fresh_links"></span> <span anvil:dom-node="fresh_ages"></span></p>
+                <a class="small" href="#fresh">All modules</a>
+              </div>
             </section>
             <section class="md-sec" anvil:name="reading_sec">
               <h2>Further reading</h2>

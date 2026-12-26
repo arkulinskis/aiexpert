@@ -11,18 +11,18 @@
               <p class="ask" anvil:dom-node="ask"></p>
             </div>
             <div class="ch-form ui-stack" anvil:name="write_part">
-              <label class="ui-field"><span>Your decision <em>(write it as you would brief your board)</em></span>
-                <anvil-component type="TextArea" name="answer_box" prop:placeholder="What do you decide, who do you involve, in what order, and why?" prop:role='["ch-answer"]'></anvil-component>
+              <label class="ui-field"><span>Your decision <em>(write it as you would explain it to your team)</em></span>
+                <anvil-component type="TextArea" name="answer_box" prop:placeholder="What do you build or change, in what order, how will you know it works, and what do you leave out?" prop:role='["ch-answer"]'></anvil-component>
               </label>
               <div class="ui-row between">
-                <span class="small muted">Commit to an answer before you see the examiners&rsquo; notes.</span>
+                <span class="small muted">Commit to an answer before you see the sample answer.</span>
                 <anvil-component type="Button" name="submit_button" prop:text="Submit and compare" prop:role='["btn", "btn-primary", "ic-arrow"]'></anvil-component>
               </div>
             </div>
             <div class="ch-model" anvil:name="model_part">
               <h3>Your answer</h3>
               <div class="mine" anvil:dom-node="mine"></div>
-              <h3>The examiners&rsquo; model answer</h3>
+              <h3>A sample answer</h3>
               <p class="model" anvil:dom-node="model"></p>
               <h3>Tick what your answer covered</h3>
               <anvil-component type="AI_Expert.Components.Rubric" name="rubric"></anvil-component>

@@ -1,3 +1,5 @@
+import json
+
 from anvil import *
 import anvil.js
 from anvil.js import window
@@ -48,3 +50,13 @@ class LabStage(LabStageTemplate):
 
     def _done(self, score, detail):
         self.raise_event("lab_done", score=score, detail=str(detail or "{}"))
+
+    def system(self):
+        """The numbers now on screen in the "system" lab, as a dict (None in other labs)."""
+        h = getattr(self.dom_nodes["box"], "__system", None)
+        return json.loads(str(h.spec())) if h else None
+
+    def set_system(self, spec):
+        h = getattr(self.dom_nodes["box"], "__system", None)
+        if h:
+            h.set(json.dumps(spec))

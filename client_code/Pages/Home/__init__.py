@@ -11,9 +11,9 @@ def _greeting():
 
 
 class Home(HomeTemplate):
-    """#home (Operate): the member's dashboard from get_dashboard: rank, XP and streak; today's review with the week
-    strip; this week's plan (or an invitation to make one); examinations ready; continue where you left off; programs;
-    credentials; incident of the day; Honour Roll."""
+    """#home (Operate): the member's dashboard from get_dashboard. One next step first (_lead), then the programs as towers
+    (Components/Stack, the member's own progress) with the same facts as a list, this week's plan or an invitation to
+    make one, the incident of the day, credentials and who was certified lately."""
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
@@ -37,33 +37,17 @@ class Home(HomeTemplate):
         self.rank_bar.pct = into
         ax.set_text(n["next_rank"], "%d XP to %s" % (r["next_at"] - me["xp"], r["next"]) if r["next"] else "The highest rank")
         ax.set_text(n["streak"], state.plural(me["streak"], "day"))
-        # today's review
-        due = d["due"]
-        ax.set_text(n["due"], due)
-        ax.set_text(n["due_title"], "Drills due for review today" if due else "You're up to date")
-        ax.set_text(n["due_text"], "A few minutes of recall keeps it for months." if due
-                    else "New drills come due as your memory needs them. Keep going with a module.")
         self.week_panel.items = d["week"]
-        self.review_link.visible, self.programs_link.visible = bool(due), not due
         self._plan(d.get("plan"))
         tracks = {t["id"]: t for t in d["tracks"]}
         self.exams_panel.items = [tracks[i] for i in d["ready_exam"] if i in tracks]
         self.exams_panel.visible = bool(d["ready_exam"])
-        # continue / up next
-        nx = d.get("next")
-        self.next_card.visible, self.all_done.visible = bool(nx), not nx
-        if nx:
-            st = nx["status"]
-            n["next_img"].innerHTML = ax.fig(nx.get("fig"))
-            ax.set_text(n["next_title"], nx["title"])
-            ax.set_text(n["next_where"], "%s · %s · Module %d" % ("Continue" if st["pct"] else "Up next", nx["track"], nx["n"]))
-            ax.set_text(n["next_summary"], nx["summary"])
-            self._step(n["st_read"], st["read"], "Briefing")
-            self._step(n["st_drill"], st["learned"] == st["total"], "Drills %d/%d" % (st["learned"], st["total"]))
-            self._step(n["st_ch"], st["challenge_passed"], "Challenge")
-            go = n["next_go"]
-            go.setAttribute("href", "#module/" + nx["id"])
-            go.innerHTML = '<i class="ic ic-arrow"></i>' + ("Continue" if st["pct"] else "Begin")
+        self._lead(d)
+        self.stack.tracks = [{"id": t["id"], "code": t["code"], "title": t["title"], "mods": t["mods"], "cert": t["status"]["certified"]}
+                             for t in d["tracks"]]
+        ax.set_text(n["map_text"], "Each tower is a program and each plate a module. Solid plates are complete, pale ones are started, a flag is a certificate."
+                    if d["modules_done"] or any(p for t in d["tracks"] for p in t["mods"])
+                    else "Nine programs, still empty. Each plate is a module and turns solid when you complete it.")
         self.tracks_panel.items = d["tracks"]
         self.creds_panel.items = d["credentials"]
         self.no_creds.visible = not d["credentials"]
@@ -77,6 +61,32 @@ class Home(HomeTemplate):
         self.honour_panel.items = [dict(h, compact=True) for h in d["honour"]]
         self.no_honour.visible = not d["honour"]
         self.honour_panel.visible = bool(d["honour"])
+
+    def _lead(self, d):
+        """One next step: what is due today, else an open exam, else the next module."""
+        n, due, nx = self.dom_nodes, d["due"], d.get("next")
+        exam = next((t for t in d["tracks"] if t["id"] in d["ready_exam"]), None)
+        self.lead_steps.visible = False
+        self.review_link.visible = bool(due)
+        ax.set_text(n["due"], "%s due for review" % state.plural(due, "drill"))
+        if due >= 10 or (due and not nx):
+            title, text, href, go = "%d drills are due" % due, "A few minutes of recall now keeps them for months.", "#study/review", "Start review"
+            self.review_link.visible = False
+        elif exam:
+            title, text, href, go = "Your exam is open: %s" % exam["title"], "Every module is complete. Allow about 30 minutes in one sitting.", "#exam/" + exam["id"], "Go to the exam"
+        elif nx:
+            st = nx["status"]
+            title, text, href, go = nx["title"], "%s, module %d. %s" % (nx["track"], nx["n"], nx["summary"]), "#module/" + nx["id"], "Continue" if st["pct"] else "Begin"
+            self.lead_steps.visible = True
+            self._step(n["st_read"], st["read"], "Briefing")
+            self._step(n["st_drill"], st["learned"] == st["total"], "Drills %d/%d" % (st["learned"], st["total"]))
+            self._step(n["st_ch"], st["challenge_passed"], "Challenge")
+        else:
+            title, text, href, go = "Every program you started is complete", "Choose the next one and keep building toward AI Architect.", "#tracks", "Browse programs"
+        ax.set_text(n["lead_title"], title)
+        ax.set_text(n["lead_text"], text)
+        ax.set_text(n["lead_go"], go)
+        n["lead_go"].setAttribute("href", href)
 
     def _plan(self, p):
         self.plan_card.visible, self.noplan_card.visible = bool(p), not p

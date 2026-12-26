@@ -16,7 +16,7 @@ def me_dict(user):
     if user is None:
         return None
     from .Learning import rank_for
-    return {"id": user.get_id(), "email": user["email"], "name": C.name_of(user),
+    return {"id": user.get_id(), "email": user["email"], "name": C.typed_name(user),
             "is_admin": C.is_admin(user), "joined": C.iso(user["signed_up"]),
             "xp": user["xp"] or 0, "rank": rank_for(user["xp"])["rank"], "title": user["job_title"] or "",
             "honour_roll": bool(user["honour_roll"])}

@@ -48,7 +48,7 @@ EVIDENCE_CHALLENGE = (
 EVIDENCE_PROJECT = ("https://example.com/sample/eval-harness", "Sample project link: an eval harness for a tutoring assistant")
 
 # Tables that hold demo rows (each has an is_demo column). Children before parents.
-DEMO_TABLES = ["bookmarks", "lab_runs", "daily_runs", "cert_evidence", "credentials", "exams", "attempts", "module_progress", "card_state"]
+DEMO_TABLES = ["interviews", "system_designs", "bookmarks", "lab_runs", "daily_runs", "cert_evidence", "credentials", "exams", "attempts", "module_progress", "card_state"]
 
 
 def state():

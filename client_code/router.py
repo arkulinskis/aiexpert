@@ -29,6 +29,8 @@ PAGES = {
     "cases": (None, "Incident files"),
     "library": (None, "The Library"),
     "labs": (None, "Labs"),
+    "interview": (None, "Interview practice"),
+    "fresh": (None, "How fresh is this?"),
     "daily": (None, "Daily 5: demo or production?"),
     "plan": ("user", "Your study plan"),
     "profile": ("user", "Your profile"),
@@ -36,9 +38,9 @@ PAGES = {
 }
 NAV = [("home", "Home", "home"), ("tracks", "Programs", "columns"), ("study", "Review", "cards"),
        ("plan", "Plan", "calendar")]
-NAV_MORE = [("daily", "Daily 5", "target"), ("labs", "Labs", "flask"), ("library", "Library", "book")]
-GUEST_NAV = [("tracks", "Programs", "columns"), ("labs", "Labs", "flask"), ("library", "Library", "book"),
-             ("cases", "Incidents", "alert")]
+NAV_MORE = [("labs", "Labs", "flask"), ("interview", "Interviews", "chat"), ("library", "Library", "book")]
+GUEST_NAV = [("tracks", "Programs", "columns"), ("labs", "Labs", "flask"), ("interview", "Interviews", "chat"),
+             ("library", "Library", "book"), ("cases", "Incidents", "alert")]
 APP_NAME = "AI Expert"
 _r: dict = {"after": "", "listening": False}
 
@@ -87,6 +89,12 @@ def _form(name):
     if name == "labs":
         from .Pages.Labs import Labs
         return Labs
+    if name == "interview":
+        from .Pages.Interview import Interview
+        return Interview
+    if name == "fresh":
+        from .Pages.Fresh import Fresh
+        return Fresh
     if name == "daily":
         from .Pages.Daily import Daily
         return Daily

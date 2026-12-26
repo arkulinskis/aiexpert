@@ -59,7 +59,7 @@ PACK = {
                         ("The Hacker News: EchoLeak zero-click vulnerability in Microsoft 365 Copilot (2025)", "https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html")],
         },
         {
-            "id": "sec-trifecta", "title": "The lethal trifecta and agent permissions", "minutes": 13, "fig": "security",
+            "id": "sec-trifecta", "title": "The lethal trifecta and agent permissions", "minutes": 13, "fig": "security", "lab": "perms",
             "summary": "Private data + untrusted content + a way to send data out = a system an attacker can drain. Remove one leg.",
             "briefing": [
                 "Simon Willison's 'lethal trifecta' (June 2025) is the most useful mental model in agent security. A system is exploitable when it combines three things: access to private data, exposure to untrusted content, and the ability to communicate externally. With all three, an attacker plants instructions in content the agent reads and the agent sends your data to them.",

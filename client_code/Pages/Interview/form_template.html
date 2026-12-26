@@ -1,0 +1,95 @@
+<anvil-form layout="AI_Expert.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="iv">
+      <anvil-component type="AI_Expert.Components.Hero" name="hero"></anvil-component>
+      <div class="ui-wrap" anvil:name="list_part">
+        <div class="iv-sample" anvil:name="sample_box">
+          <h2>What a debrief tells you</h2>
+          <p class="muted">Example, from a made-up interview about a broadband provider&rsquo;s support assistant.</p>
+          <div class="iv-crit">
+            <div><h3>Change over time</h3><span class="ui-badge bad">Never asked</span></div>
+            <div><p class="ask">How often does the information change, and how soon must answers follow?</p>
+              <p>Help articles and outages change at different speeds. An index refreshed each night can never answer &ldquo;is there an outage?&rdquo;</p>
+              <p class="small muted">So the curveball was: &ldquo;This morning there was an outage. The assistant spent an hour telling people to restart their routers.&rdquo;</p></div>
+          </div>
+        </div>
+        <div anvil:name="mine_box">
+          <h2>Your interviews</h2>
+          <anvil-component type="RepeatingPanel" name="mine_panel" prop:item_template="AI_Expert.Items.IvMine"></anvil-component>
+        </div>
+        <h2 class="iv-h">Choose a room</h2>
+        <anvil-component type="RepeatingPanel" name="rooms_panel" prop:item_template="AI_Expert.Items.IvRoom"></anvil-component>
+        <p class="small muted iv-note">The companies are invented. The interviewer&rsquo;s answers are written in advance and matched to your question by its words; no AI or person reads what you write. Practice helps, but no practice can promise a job.</p>
+      </div>
+
+      <div class="ui-wrap iv-one" anvil:name="room_part">
+        <ol class="iv-steps" anvil:dom-node="steps">
+          <li anvil:dom-node="s_ask">Ask</li><li anvil:dom-node="s_design">Design</li><li anvil:dom-node="s_twist">Curveball</li><li anvil:dom-node="s_debrief">Debrief</li>
+        </ol>
+        <div class="iv-talk">
+          <p class="them big" anvil:dom-node="opening"></p>
+          <anvil-component type="RepeatingPanel" name="log_panel" prop:item_template="AI_Expert.Items.IvLine"></anvil-component>
+        </div>
+        <p class="iv-clock" anvil:dom-node="clock" hidden></p>
+
+        <div class="iv-write" anvil:name="ask_part">
+          <label class="ui-field"><span>Your question</span>
+            <anvil-component type="TextBox" name="question_box" prop:placeholder="Ask what you need to know before you design"></anvil-component></label>
+          <div class="iv-pick" anvil:name="pick_part">
+            <p>I didn&rsquo;t follow that. What is your question about? It will count as asked with a hint. Or write it again in other words.</p>
+            <div class="ui-row" anvil:dom-node="picks"></div>
+          </div>
+          <div class="ui-row between">
+            <span class="small muted" anvil:dom-node="left"></span>
+            <div class="ui-row">
+              <anvil-component type="Button" name="end_button" prop:text="Start my design" prop:role='["btn"]'></anvil-component>
+              <anvil-component type="Button" name="ask_button" prop:text="Ask" prop:role='["btn", "btn-primary"]'></anvil-component>
+            </div>
+          </div>
+        </div>
+
+        <div class="iv-write" anvil:name="design_part">
+          <label class="ui-field"><span>Your design</span>
+            <anvil-component type="TextArea" name="design_box" prop:placeholder="Say what you would build, what you would leave out, how you would know it works, and what happens when it is wrong." prop:role='["ex-answer"]'></anvil-component></label>
+          <div class="ui-row between"><span class="small muted">Your draft stays in this browser until you hand it in.</span>
+            <anvil-component type="Button" name="design_button" prop:text="Hand in my design" prop:role='["btn", "btn-primary"]'></anvil-component></div>
+        </div>
+
+        <div class="iv-write" anvil:name="twist_part">
+          <p class="them big" anvil:dom-node="twist"></p>
+          <label class="ui-field"><span>Your reply</span>
+            <anvil-component type="TextArea" name="reply_box" prop:placeholder="What do you change, and why?" prop:role='["ch-answer"]'></anvil-component></label>
+          <div class="ui-row end"><anvil-component type="Button" name="reply_button" prop:text="Reply and see the debrief" prop:role='["btn", "btn-primary"]'></anvil-component></div>
+        </div>
+
+        <div class="iv-debrief" anvil:name="debrief_part">
+          <h2 anvil:dom-node="verdict"></h2>
+          <p class="muted" anvil:dom-node="times"></p>
+          <anvil-component type="RepeatingPanel" name="crit_panel" prop:item_template="AI_Expert.Items.IvCrit"></anvil-component>
+          <div class="iv-two">
+            <div><h3>Your design</h3><p class="iv-mine-text" anvil:dom-node="mine_design"></p></div>
+            <div><h3>One good answer</h3><anvil-component type="RepeatingPanel" name="model_panel" prop:item_template="AI_Expert.Items.Para"></anvil-component></div>
+          </div>
+          <div class="iv-two">
+            <div><h3>Your reply to the curveball</h3><p class="muted" anvil:dom-node="twist2"></p><p class="iv-mine-text" anvil:dom-node="mine_reply"></p></div>
+            <div><h3>What a good reply does</h3><p anvil:dom-node="look"></p></div>
+          </div>
+          <div class="iv-rate" anvil:name="rate_part">
+            <h3>Tick only what your design really said</h3>
+            <anvil-component type="AI_Expert.Components.Rubric" name="rubric"></anvil-component>
+            <div class="ui-row end"><anvil-component type="Button" name="rate_button" prop:text="Save my rating" prop:role='["btn", "btn-primary"]'></anvil-component></div>
+          </div>
+          <div class="iv-rate" anvil:name="done_part">
+            <h3>You rated your design <span anvil:dom-node="score"></span></h3>
+            <anvil-component type="RepeatingPanel" name="points_panel" prop:item_template="AI_Expert.Items.DoItem" prop:role='["ax-dd-list"]'></anvil-component>
+            <a class="ui-btn primary" href="#interview">All interview rooms</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ui-wrap ui-narrow" anvil:name="missing_part">
+        <div class="ui-empty"><i class="ic ic-alert"></i><h2>This interview isn&rsquo;t here</h2><p>It may have been deleted, or it belongs to another account.</p><a class="ui-btn primary" href="#interview">All interview rooms</a></div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

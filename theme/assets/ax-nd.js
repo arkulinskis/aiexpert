@@ -315,7 +315,7 @@
   }
   AX.line = function (el, opts) {
     opts = opts || {};
-    var lab = opts.mode === 'lab', s = clean(opts.spec || PRESETS[lab ? 'demo' : 'production']), r = compute(s), fired = false, focusQ = 4, live = null, dead = false;
+    var lab = opts.mode === 'lab', s = clean(opts.spec || PRESETS[lab ? 'demo' : 'production']), r = compute(s), fired = false, given = false, focusQ = 4, live = null, dead = false;
     AX.labTest.CORPUS && AX.labTest.CORPUS.forEach(function (d) { ARTICLES[d[0]] = d[1]; });
     function tog(k, label, hint) { return '<label class="ln-tog"><input type="checkbox" data-k="' + k + '"><span><b>' + label + '</b>' + (hint ? '<small>' + hint + '</small>' : '') + '</span></label>'; }
     function sl(k, label, max, step, hint) { var i = nid(k); return '<div class="ln-sl" data-row="' + k + '"><label for="' + i + '">' + label + (hint ? '<small>' + hint + '</small>' : '') + '</label><input type="range" id="' + i + '" min="0" max="' + max + '" step="' + step + '" data-k="' + k + '"><output for="' + i + '" data-o="' + k + '"></output></div>'; }
@@ -367,10 +367,10 @@
           return '<div><span>' + x[0] + '</span><b>' + one(x[1]) + ' in 100</b><i style="--w:' + (r.wrong > 0 ? x[1] / tot : 0) + '"></i></div>'; }).join('') +
           '<p class="small muted">Right passage in the top 3: <b>' + Math.round(r.recall * 100) + '%</b>. Held back: ' + one(r.idk) + ' said “I don’t know”, ' + one(r.stopped) + ' lookup failed, ' + one(r.caught) + ' caught by the check, ' + one(r.alarm) + ' stopped by mistake.</p>';
         var ok = r.wrong <= 0.02 && r.right >= 0.85 && s.m >= 0.0599 && !s.own, v = q('[data-r=verdict]');
-        v.className = 'lab-verdict' + (ok ? ' ok' : '');
-        v.textContent = 'About ' + num(r.wrongPerDay) + ' wrong answers a day at ' + num(s.volume) + ' requests. ' + (ok ? 'Goal reached with the same model: you fixed the system around it.' : s.own ? 'Your own number is in use. Switch it off to play for the goal.' : s.m < 0.0599 ? 'The goal keeps the model at 6% wrong or worse: fix the parts around it.' : 'Goal: at most 2 wrong and at least 85 right in 100, with the model left at 6%.');
+        v.className = 'lab-verdict' + (ok && !given ? ' ok' : '');
+        v.textContent = 'About ' + num(r.wrongPerDay) + ' wrong answers a day at ' + num(s.volume) + ' requests. ' + (ok && given ? 'This one was ready-made. Start from “The demo” and get here yourself to reach the goal.' : ok ? 'Goal reached with the same model: you fixed the system around it.' : s.own ? 'Your own number is in use. Switch it off to play for the goal.' : s.m < 0.0599 ? 'The goal keeps the model at 6% wrong or worse: fix the parts around it.' : 'Goal: at most 2 wrong and at least 85 right in 100, with the model left at 6%.');
         walk();
-        if (ok && !fired && opts.onDone) { fired = true; opts.onDone(100, JSON.stringify({ right: Math.round(r.right * 1000) / 10, wrong: Math.round(r.wrong * 1000) / 10, recall: Math.round(r.recall * 100), retries: s.retries })); }
+        if (ok && !given && !fired && opts.onDone) { fired = true; opts.onDone(100, JSON.stringify({ right: Math.round(r.right * 1000) / 10, wrong: Math.round(r.wrong * 1000) / 10, recall: Math.round(r.recall * 100), retries: s.retries })); }
       }
       var host = q('[data-r=stage]'); if (host.__line) host.__line();
       if (!quiet && opts.onChange) opts.onChange(JSON.stringify(s));
@@ -393,7 +393,7 @@
     function onClick(e) {
       var b = e.target.closest('button'); if (!b || !el.contains(b)) return;
       if (b.hasAttribute('data-st')) flip(+b.getAttribute('data-st'));
-      else if (b.hasAttribute('data-pre')) { var v = s.volume; s = clean(PRESETS[b.getAttribute('data-pre')]); s.volume = v; draw(); }
+      else if (b.hasAttribute('data-pre')) { var v = s.volume; given = b.getAttribute('data-pre') !== 'demo'; s = clean(PRESETS[b.getAttribute('data-pre')]); s.volume = v; draw(); }
     }
     function onInput(e) {
       var k = e.target.getAttribute('data-k');
@@ -405,7 +405,7 @@
     el.addEventListener('click', onClick); el.addEventListener('input', onInput);
     draw(true);
     live = lineScene(q('[data-r=stage]'), function () { return { spec: s, result: r }; }, tags, function (i) { if (i !== 2) flip(i); });
-    return { spec: function () { return JSON.stringify(s); }, set: function (j) { s = clean(typeof j === 'string' ? JSON.parse(j) : j); draw(true); },
+    return { spec: function () { return JSON.stringify(s); }, set: function (j) { given = true; s = clean(typeof j === 'string' ? JSON.parse(j) : j); draw(true); },
       destroy: function () { if (dead) return; dead = true; el.removeEventListener('click', onClick); el.removeEventListener('input', onInput); if (live) live.dispose(); el.innerHTML = ''; } };
   };
 

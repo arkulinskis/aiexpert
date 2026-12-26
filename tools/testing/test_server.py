@@ -80,7 +80,7 @@ me = call("get_me")
 assert me["name"] == "Ana" and me["is_admin"] is False
 assert ana["last_seen"] is not None
 as_user(bob)
-assert call("get_me")["name"] == "Bob", "a name comes from the email when none is set"
+assert call("get_me")["name"] == "", "a name is never made from the email address"
 bad(call("update_profile", " x "))
 assert ok(call("update_profile", "  Bob   Stone "))["me"]["name"] == "Bob Stone"
 
@@ -206,7 +206,7 @@ bad(call("mark_read", "nope"))
 assert ok(call("mark_read", "core-tokens", today))["first"] is True
 assert ok(call("mark_read", "core-tokens", today))["first"] is False
 ch = ok(call("get_challenge", "ch-core-tokens"))
-assert ch["challenge"]["rubric"] and ch["best"] == 0 and ch["module"]["id"] == "core-tokens"
+assert ch["challenge"]["criteria"] >= 4 and ch["best"] == 0 and ch["module"]["id"] == "core-tokens"
 bad(call("get_challenge", "cap-core"), "capstones are only in exams")
 bad(call("submit_challenge", "ch-core-tokens", "too short", [True]))
 low = ok(call("submit_challenge", "ch-core-tokens", "I would delegate the pricing test and slow down the acquisition.", [True, False, False, False, False], today))
@@ -239,7 +239,7 @@ for mid in K.TRACK_BY_ID["core"]["modules"]:
     for item in K.module_items(mid):
         ok(call("rate_item", item, True, today))
 ex = ok(call("get_exam", "core"))
-assert ex["state"] == "ready" and len(ex["items"]) == K.EXAM_ITEMS and ex["capstone"]["rubric"]
+assert ex["state"] == "ready" and len(ex["items"]) == K.EXAM_ITEMS and ex["capstone"]["criteria"] >= 4
 assert ok(call("get_exam", "core"))["exam_id"] == ex["exam_id"], "an open exam is reused"
 ratings = {i["id"]: True for i in ex["items"]}
 as_user(bob)
@@ -283,7 +283,8 @@ as_user(ana)
 assert all(i["name"] != "Ana" for i in call("get_honour_roll")["items"])
 me2 = ok(call("update_profile", "Ana Lima", "Backend engineer", True))["me"]
 assert me2["title"] == "Backend engineer" and me2["honour_roll"]
-assert any(i["name"] == "Ana" for i in call("get_honour_roll")["items"]), "holder name is kept as issued"
+# "Ana" could be the start of ana@example.com, so the name typed since is shown instead (Learning.holder_name)
+assert any(i["name"] == "Ana Lima" for i in call("get_honour_roll")["items"])
 # admin: list and revoke
 as_user(ana)
 assert denied("admin_credentials")
@@ -319,7 +320,7 @@ assert call("get_library")["saved"] == [], "reading lists are per person"
 
 as_user(None)
 labs = call("get_labs")
-assert len(labs["labs"]) == 5 and all(x["best"] is None and x["module_title"] for x in labs["labs"])
+assert len(labs["labs"]) == 8 and all(x["best"] is None and x["module_title"] for x in labs["labs"])
 assert ok(call("get_lab", "retrieval"))["lab"]["track"] == "rag"
 bad(call("get_lab", "nope"))
 as_user(ana)
@@ -371,10 +372,180 @@ if "legal_server" in M:
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
 PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
           "get_case", "get_honour_roll", "get_credential", "get_library", "get_labs", "get_lab",
-          "get_daily", "submit_daily", "lifetime_status", "lifetime_confirm",}
+          "get_daily", "submit_daily", "lifetime_status", "lifetime_confirm",
+          "get_interviews", "get_freshness"}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue
     assert need, "%s is callable by anyone: add require_user=True (or list it in PUBLIC in test_server.py)" % name
+
+# ---------------------------------------------------------------------------------- sample answers only after writing
+as_user(ana)
+ch_id = K.MODULES["rag-chunk"]["challenge"]["id"]
+got = ok(call("get_challenge", ch_id))
+assert "model" not in got["challenge"] and "rubric" not in got["challenge"], "nothing to peek at before writing"
+bad(call("reveal_challenge", ch_id, "too short"))
+bad(call("reveal_challenge", "cap-core", "x" * 100), "capstones are only in exams")
+assert ok(call("reveal_challenge", ch_id, "x" * 60))["rubric"] == K.CHALLENGES[ch_id]["rubric"]
+cy = T.users.add_row(email="cy.secret@example.com", enabled=True)
+as_user(cy)
+for mid in K.TRACK_BY_ID["core"]["modules"]:
+    ok(call("mark_read", mid, today))
+    ok(call("submit_challenge", K.MODULES[mid]["challenge"]["id"], "A considered answer that covers the main points well.", [True] * 6, today))
+    for item in K.module_items(mid):
+        ok(call("rate_item", item, True, today))
+ex = ok(call("get_exam", "core"))
+flat = json.dumps(ex)
+cap = K.TRACK_BY_ID["core"]["capstone"]
+assert cap["model"][:60] not in flat and cap["rubric"][0] not in flat and ex["marking"] is None, "the exam page can't show the answer early"
+bad(call("reveal_exam", ex["exam_id"], "short"))
+as_user(ana)
+bad(call("reveal_exam", ex["exam_id"], "x" * 100), "someone else's exam")
+as_user(cy)
+first_answer = "My first answer is the one that counts in this examination. " * 2
+seen = ok(call("reveal_exam", ex["exam_id"], first_answer))
+assert seen["model"] == cap["model"] and seen["answer"] == first_answer.strip()
+assert ok(call("reveal_exam", ex["exam_id"], "A copy of the sample answer " * 5))["answer"] == first_answer.strip(), "no second try after seeing it"
+again = ok(call("get_exam", "core"))
+assert again["written"] == first_answer.strip() and again["marking"]["rubric"], "a reload picks up where it was"
+res = ok(call("submit_exam", ex["exam_id"], {i["id"]: True for i in ex["items"]}, "A copy of the sample answer " * 5, [True] * 6, True, today))
+assert res["passed"] and T.exams.get(user=cy, track="core")["detail"]["answer"] == first_answer.strip()
+
+# ---------------------------------------------------------------------------------- names never come from an email address
+as_user(None)
+shown = call("get_credential", res["code"])
+assert shown["holder"] == "AI Expert member" and "Cy" not in json.dumps(shown)
+T.credentials.get(code=res["code"])["holder"] = "Cy.secret"      # what older certificates could carry
+cy["honour_roll"] = True
+assert call("get_credential", res["code"])["holder"] == "AI Expert member" and "Cy.secret" not in json.dumps(call("get_honour_roll"))
+as_user(cy)
+ok(call("update_profile", "Cyrille Example"))
+assert call("get_credential", res["code"])["holder"] == "Cyrille Example"
+T.credentials.get(code=res["code"])["holder"] = "Name At The Time"
+assert call("get_credential", res["code"])["holder"] == "Name At The Time", "typed names stay as issued"
+
+# ---------------------------------------------------------------------------------- interview rooms
+I, Iv = M["content_interviews"], M["Interview"]
+assert len(I.ROOMS) == 8 and len(I.FREE_ROOMS) == 2 and len(I.TOPICS) == 9
+for r in I.ROOMS:
+    assert set(r["facts"]) == set(I.TOPICS) and len(r["critical"]) == 4 and len(r["rubric"]) == 6 and len(r["model"]) >= 4, r["id"]
+    assert all(set(v) == {"why", "twist", "look"} for v in r["critical"].values()), r["id"]
+for t, (_n, question, _w) in I.TOPICS.items():
+    assert t in Iv.match_topics(question), (t, Iv.match_topics(question))
+for q, want in [("How many contracts are there?", "scale"), ("What happens if the answer is wrong?", "errors"), ("How often do the articles change?", "freshness"),
+                ("Is there personal data in the emails?", "privacy"), ("Can it approve things on its own?", "actions"), ("How fast does the reply need to be?", "latency"),
+                ("What's the budget?", "budget"), ("What format are the documents in?", "data"), ("What does success look like?", "goal")]:
+    assert Iv.match_topics(q)[0] == want, (q, Iv.match_topics(q))
+assert Iv.match_topics("Tell me about bananas") == []
+as_user(None)
+pub = call("get_interviews")
+assert len(pub["rooms"]) == 8 and pub["mine"] == [] and all(r["open"] for r in pub["rooms"]), "nothing says paid while payments are off"
+assert not any(r["model"][0][:50] in json.dumps(pub) for r in I.ROOMS)
+as_user(ana)
+bad(call("start_interview", "nope"))
+iv = ok(call("start_interview", "broadband"))["interview"]
+iid, room = iv["id"], I.ROOM_BY_ID["broadband"]
+
+
+def hidden(d, *keys):
+    """None of these parts of the room may be in what the page received."""
+    s = json.dumps(d)
+    parts = {"facts": [v for v in room["facts"].values()], "why": [c["why"] for c in room["critical"].values()],
+             "look": [c["look"] for c in room["critical"].values()], "model": room["model"], "rubric": room["rubric"],
+             "twist": [c["twist"] for c in room["critical"].values()]}
+    return all(json.dumps(p)[1:-1] not in s for k in keys for p in parts[k])
+
+
+assert iv["stage"] == "ask" and hidden(iv, "facts", "why", "look", "model", "rubric", "twist")
+assert ok(call("start_interview", "broadband"))["resumed"] is True
+unclear = ok(call("ask_interviewer", iid, "Tell me about bananas"))
+assert unclear["unclear"] and len(unclear["topics"]) == 9
+bad(call("ask_interviewer", iid, "Tell me about bananas", "nope"))
+iv = ok(call("ask_interviewer", iid, "Tell me about bananas", "scale"))["interview"]
+assert iv["log"][0]["hint"] and iv["log"][0]["a"] == [room["facts"]["scale"]] and iv["questions_left"] == 9
+iv = ok(call("ask_interviewer", iid, "What happens when it is wrong?"))["interview"]
+assert not iv["log"][1]["hint"] and room["facts"]["errors"] in iv["log"][1]["a"]
+bad(call("submit_design", iid, "x" * 200), "questions first")
+as_user(bob)
+for fn, args in [("get_interview", (iid,)), ("ask_interviewer", (iid, "What is the goal here?")), ("end_questions", (iid,)), ("submit_design", (iid, "x" * 200)),
+                 ("submit_reply", (iid, "x" * 200)), ("rate_interview", (iid, [True])), ("delete_interview", (iid,))]:
+    bad(call(fn, *args), fn + ": someone else's interview")
+as_user(ana)
+iv = ok(call("end_questions", iid))["interview"]
+assert iv["stage"] == "design" and hidden(iv, "why", "look", "model", "rubric", "twist")
+bad(call("ask_interviewer", iid, "What is the goal here?"), "too late")
+bad(call("submit_design", iid, "short"))
+iv = ok(call("submit_design", iid, "I would use search over the articles and a person for contracts. " * 4))["interview"]
+assert iv["stage"] == "twist" and iv["twist"] == room["critical"]["freshness"]["twist"], "the curveball is the first decisive topic nobody asked about"
+assert hidden(iv, "why", "look", "model", "rubric")
+bad(call("rate_interview", iid, [True] * 6), "reply first")
+iv = ok(call("submit_reply", iid, "I would look up the outage before anything else, live."))["interview"]
+assert iv["stage"] == "debrief" and iv["asked_well"] == 1 and iv["model"] == room["model"]
+assert {c["topic"]: c["how"] for c in iv["critical"]} == {"Scale": "hint", "Cost of a mistake": "asked", "Change over time": "missed", "Privacy and access": "missed"}
+done = ok(call("rate_interview", iid, [True, True, True, False, False, False], today))
+assert done["interview"]["score"] == 50 and done["xp_gained"] == Iv.XP_FIRST and done["interview"]["stage"] == "done"
+bad(call("rate_interview", iid, [True] * 6), "rated once")
+assert call("get_interviews")["mine"][0]["asked_well"] == 1
+for _ in range(10):
+    iid2 = ok(call("start_interview", "contracts"))["interview"]["id"]
+    ok(call("ask_interviewer", iid2, "What is the goal of this?"))
+bad(call("ask_interviewer", iid2, "What is the goal of this?"), "ten questions at most")
+ok(call("delete_interview", iid2))
+bad(call("get_interview", iid2))
+
+# ---------------------------------------------------------------------------------- saved systems: the server repeats the page's arithmetic
+S = M["Systems"]
+demo = S.compute({})
+assert abs(demo["right"] - 0.69184) < 1e-6 and abs(demo["wrong"] - 0.20976) < 1e-6, demo   # .8*.94*.92 and (.8*.06+.2*.9)*.92, worked by hand
+if shutil.which("node"):
+    import random
+    import subprocess
+    rnd = random.Random(7)
+    specs = [dict({k: rnd.random() < .5 for k in S.SWITCHES}, retries=rnd.randint(0, 5), volume=1000, **{k: round(rnd.random(), 3) for k in S.SHARES}) for _ in range(200)]
+    js = ("global.window=global;global.document={createElement(){return{}}};const A=process.argv[1];require(A+'/ax-labs.js');require(A+'/ax-nd.js');"
+          "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.stringify(JSON.parse(s).map(x=>AX.sys.compute(x)))))")
+    out = subprocess.run(["node", "-e", js, str(PROJECT / "theme" / "assets")], input=json.dumps(specs), capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    for sp, page in zip(specs, json.loads(out.stdout)):
+        mine_ = S.compute(sp)
+        assert all(abs(mine_[k] - page[k]) < 1e-5 for k in ("right", "wrong", "held", "recall")), (sp, mine_, page)
+as_user(ana)
+bad(call("save_system", "", {}))
+bad(call("save_system", "Mine", "not a spec"))
+one = ok(call("save_system", "Help desk", {"own": True, "recall": 0.7, "m": 9, "t": "x", "volume": -4, "extra": "<b>"}))["item"]
+assert one["spec"]["m"] == 1.0 and one["spec"]["t"] == 0.08 and one["spec"]["volume"] == 1 and "extra" not in one["spec"]
+ok(call("save_system", "Second", {}))
+as_user(bob)
+bad(call("save_system", "Steal", {}, one["id"]))
+bad(call("delete_system", one["id"]))
+as_user(ana)
+assert ok(call("save_system", "Help desk 2", {}, one["id"]))["item"]["name"] == "Help desk 2" and len(ok(call("my_systems"))["items"]) == 2
+ok(call("delete_system", one["id"]))
+
+# ---- with payments on: two rooms and one system stay free
+Lt = M["Lifetime"]
+keep_gate, Lt.gate_on = Lt.gate_on, lambda s=None: True
+try:
+    as_user(None)
+    assert sum(r["open"] for r in call("get_interviews")["rooms"]) == 2
+    as_user(bob)
+    assert sum(r["open"] for r in call("get_interviews")["rooms"]) == 2
+    bad(call("start_interview", "clinic"), "a paid room")
+    ok(call("start_interview", "contracts"))
+    ok(call("save_system", "Free one", {}))
+    bad(call("save_system", "Second", {}), "one is free")
+finally:
+    Lt.gate_on = keep_gate
+
+# ---------------------------------------------------------------------------------- labs and the freshness ledger
+assert len(call("get_labs")["labs"]) == 8 and all(x["module"] in K.MODULES for x in M["Labs"].LABS)
+assert ok(call("get_module", "ops-reliability"))["module"]["lab_title"] == "Build it, break it"
+fr = call("get_freshness")
+FR = M["content_freshness"]
+urls = {s[1] for m in K.MODULES.values() for s in m["sources"]}
+assert set(FR.UNREACHED) <= urls and set(FR.FACTS) | set(FR.AGES) | {c[1] for c in FR.CHANGES} <= set(K.MODULES)
+assert sum(len(t["modules"]) for t in fr["tracks"]) == 36 and fr["sources"] == len(urls) and fr["opened"] == len(urls) - len(FR.UNREACHED)
+for d in [FR.LINKS_OPENED] + list(FR.FACTS.values()) + [c[0] for c in FR.CHANGES]:
+    assert dt.date.fromisoformat(d) <= dt.date.today()
 
 print("ALL OK (%d server functions)" % len(anvil.server.CALLABLES))

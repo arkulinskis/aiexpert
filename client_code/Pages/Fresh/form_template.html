@@ -1,0 +1,25 @@
+<anvil-form layout="AI_Expert.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="fr">
+      <anvil-component type="AI_Expert.Components.Hero" name="hero"></anvil-component>
+      <div class="ui-wrap">
+        <section>
+          <h2>What changed lately</h2>
+          <anvil-component type="RepeatingPanel" name="changes_panel" prop:item_template="AI_Expert.Items.Para" prop:role='["fr-changes"]'></anvil-component>
+        </section>
+        <section>
+          <h2>Every module</h2>
+          <p class="muted fr-lead">&ldquo;As written&rdquo; means the facts were checked when the module was written and not since. A date means they were read against the sources again that day.</p>
+          <div class="fr-row fr-head" aria-hidden="true"><span>Module</span><span>Facts read</span><span>Source links</span><span>What ages first</span></div>
+          <anvil-component type="RepeatingPanel" name="tracks_panel" prop:item_template="AI_Expert.Items.FreshTrack"></anvil-component>
+        </section>
+        <section>
+          <h2>Links we could not open</h2>
+          <p class="muted fr-lead">These are still listed as sources. They may work in your browser.</p>
+          <anvil-component type="RepeatingPanel" name="unreached_panel" prop:item_template="AI_Expert.Items.Para"></anvil-component>
+        </section>
+        <p class="fr-lead">Found something out of date? <a href="https://prepsto.com/#f/5kjceg8" target="_blank" rel="noopener" data-prepsto-open>Tell us</a> and it goes on this page.</p>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

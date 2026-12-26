@@ -28,6 +28,15 @@ LABS = [
     {"id": "traces", "title": "Error analysis lab", "module": "evl-errors", "fig": "evals", "minutes": 12,
      "blurb": "Read 20 traces from a fictional rental-viewing assistant, tag the first failure in each, compare your counts with an expert's, then choose the first two evals to build.",
      "goal": "Tag the first failure in all 20 traces, then pick the two evals to build first."},
+    {"id": "system", "title": "Build it, break it", "module": "ops-reliability", "fig": "architect", "minutes": 12,
+     "blurb": "One question travels through search, ranking, the model, a lookup and a check. Switch parts off, raise the failure rates and see where wrong answers start.",
+     "goal": "At most 2 wrong and at least 85 right in 100, without making the model better than 6% wrong."},
+    {"id": "agent", "title": "Agent reliability lab", "module": "agt-workflows", "fig": "agents", "minutes": 10,
+     "blurb": "Many small steps, each nearly always right. Work out how often the whole task succeeds, then add checks, retries and a reviewer.",
+     "goal": "At least 95% right and at most 2% wrong and unnoticed, with a person reading no more than half."},
+    {"id": "perms", "title": "Agent permissions lab", "module": "sec-trifecta", "fig": "security", "minutes": 10,
+     "blurb": "Three jobs, seven tools, two sessions. Hand out the fewest rights that still get the work done, and keep private data away from strangers' text and a way out.",
+     "goal": "All three jobs work, no session is exposed, and nobody approves anything needlessly."},
 ]
 LAB_BY_ID = {x["id"]: x for x in LABS}
 

@@ -3,7 +3,7 @@ from anvil import *
 from anvil.js import window
 
 from ._anvil_designer import LandingTemplate
-from ... import router, state
+from ... import lifetime, router, state
 
 SAMPLE = {"holder": "Priya Raman", "credential": "Certificate in Production RAG", "code": "AIX-RAG-2026-T4WX9N",
           "track": "rag", "demo": True,
@@ -18,8 +18,8 @@ YT_HOWTO = "yl3Bhk1vunY"
 
 
 class Landing(LandingTemplate):
-    """#landing (Persuade): the front door. The hero is the demo-vs-production pipeline (Components/Pipeline, a drag
-    handle over two diagrams), then the reel's contrasts as a table, how learning works, the programs (get_catalog),
+    """#landing (Persuade): the front door. The hero is The Line (Components/Line): a working example system that
+    visitors can break. Then the demo-vs-production pipeline (Components/Pipeline) with the contrasts as a table, how learning works, the programs (get_catalog),
     the labs (get_labs), three incident files, the sample certificate with a credential lookup, the Honour Roll
     (get_honour_roll) and questions. Static copy lives in the template."""
 
@@ -36,10 +36,11 @@ class Landing(LandingTemplate):
         if cat:
             self.programs_panel.items = cat["tracks"]
             n = self.dom_nodes
-            n["n_tracks"].textContent = str(len(cat["tracks"]))
             n["n_modules"].textContent = str(cat["totals"]["modules"])
             n["n_cases"].textContent = str(cat["cases"])
             n["n_items"].textContent = str(cat["totals"]["items"])
+        if lifetime.gate_on():
+            self.dom_nodes["paid_line"].textContent = "Six more interview rooms and saving many systems of your own cost $%g once." % float(lifetime.status().get("price") or 0)
         self.labs_panel.items = anvil.server.call_s("get_labs")["labs"]
         cases = anvil.server.call_s("get_cases")
         self.cases_panel.items = [c for c in cases["cases"] if c["id"] in SHOWN_CASES]

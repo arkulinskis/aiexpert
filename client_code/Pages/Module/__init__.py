@@ -55,9 +55,8 @@ class Module(ModuleTemplate):
         self.lab_card.visible = bool(lab)
         if lab:
             self.dom_nodes["lab_link"].setAttribute("href", "#labs/" + lab)
-            ax.set_text(self.dom_nodes["lab_text"], {"cost": "Token and cost calculator", "chunk": "Chunking workbench",
-                                                     "retrieval": "Hybrid retrieval lab", "judge": "Judge calibration lab",
-                                                     "traces": "Error analysis lab"}.get(lab, "Open the lab"))
+            ax.set_text(self.dom_nodes["lab_text"], m.get("lab_title") or "Open the lab")
+        self._fresh(m["fresh"])
         st = m.get("status")
         self.read_box.visible = bool(st and not st["read"])
         self.guest_card.visible, self.steps_card.visible = not st, bool(st)
@@ -93,6 +92,16 @@ class Module(ModuleTemplate):
             nl.setAttribute("href", "#tracks/" + t["id"])
             ax.set_text(n["next_k"], "Last module")
             ax.set_text(n["next_t"], "Back to " + t["title"])
+
+    def _fresh(self, f):
+        """When this module was last checked, what changed, and what goes out of date first."""
+        n = self.dom_nodes
+        ax.set_text(n["fresh_facts"], ("Facts read against the sources on %s." if f["reread"] else "Facts checked when written, in %s.") % (
+            ax.date(f["facts"], "long" if f["reread"] else "month")))
+        ax.set_text(n["fresh_links"], "Source links opened on %s%s." % (ax.date(f["links"], "long"), "" if not f["unreached"] else ", except "
+                    + "; ".join("%s (%s)" % (u["label"], u["reason"]) for u in f["unreached"])))
+        ax.set_text(n["fresh_ages"], "Goes out of date first: " + f["ages"] if f["ages"] else "The ideas here change slowly.")
+        self.fresh_panel.items = ["Changed %s: %s" % (ax.date(c["date"], "long"), c["text"]) for c in f["changes"]]
 
     def _dot(self, step, dot, done, numeral):
         step.classes["done"] = bool(done)

@@ -26,7 +26,7 @@
   }
   try {
     for (const h of ['#landing', '#auth', '#auth/signup', '#tracks', '#tracks/rag', '#module/rag-hybrid', '#cases', '#cases/replit',
-                     '#verify/AIX-RAG-2026-T4WX9N', '#certificate/AIX-ARC-2026-D9RV3C', '#library', '#labs', '#labs/cost', '#labs/chunk', '#labs/retrieval', '#labs/judge', '#labs/traces', '#daily', '#certificate/AIX-EVL-2026-B6YV4M', '#certificate/NOPE',
+                     '#verify/AIX-RAG-2026-T4WX9N', '#certificate/AIX-ARC-2026-D9RV3C', '#library', '#labs', '#labs/cost', '#labs/chunk', '#labs/retrieval', '#labs/judge', '#labs/traces', '#labs/system', '#labs/agent', '#labs/perms', '#interview', '#fresh', '#daily', '#certificate/AIX-EVL-2026-B6YV4M', '#certificate/NOPE',
                      '#tracks/adt', '#tracks/prd', '#module/adt-sft', '#module/prd-voice', '#module/core-output', '#cases/tacobell']) await check(h);
     // sign up so the member pages can be checked too
     location.hash = '#auth/signup';

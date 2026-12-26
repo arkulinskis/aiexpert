@@ -71,7 +71,16 @@ def require_admin():
     return u
 
 
+def typed_name(user):
+    """The name the member typed in their profile, or "". Use this for anything other people can see."""
+    return ((user["display_name"] if user is not None else "") or "").strip()
+
+
+NO_NAME = "AI Expert member"
+
+
 def name_of(user):
+    """For admin screens only (it can fall back to the start of the email address). Never show it to other members."""
     if user is None:
         return "Someone"
     return user["display_name"] or (user["email"] or "Someone").split("@")[0].capitalize()

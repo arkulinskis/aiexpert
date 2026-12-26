@@ -36,7 +36,7 @@ def issue(user, track_id, score, is_demo=False, when=None):
     if old is not None:
         return old
     code_part = K.FELLOW["code"] if track_id == "fellow" else K.TRACK_BY_ID[track_id]["code"]
-    return app_tables.credentials.add_row(user=user, track=track_id, code=new_code(code_part, when), holder=C.name_of(user),
+    return app_tables.credentials.add_row(user=user, track=track_id, code=new_code(code_part, when), holder=C.typed_name(user) or C.NO_NAME,
                                           issued=when or C.now(), score=score, revoked=False, is_demo=is_demo)
 
 
@@ -85,8 +85,28 @@ def get_exam(track_id):
         ex = app_tables.exams.add_row(user=me, track=track_id, started=C.now(), finished=None, card_score=0, scenario_score=0,
                                       passed=False, detail={"items": pick}, is_demo=False)
     pick = (ex["detail"] or {}).get("items") or []
+    written = (ex["detail"] or {}).get("answer") or ""
     return C.ok(state="ready", exam_id=ex.get_id(), items=[K.item_public(i) for i in pick if i in K.ITEMS],
-                capstone=K.challenge_public(t["capstone"]), **out)
+                capstone=K.challenge_public(t["capstone"]), written=written, marking=K.marking(t["capstone"]) if written else None, **out)
+
+
+@anvil.server.callable(require_user=True)
+def reveal_exam(exam_id, answer):
+    """Hand in the capstone answer. Only then come the sample answer and the criteria; this answer is the one that counts."""
+    me = C.require_user()
+    ex = C.row_by_id(app_tables.exams, exam_id)
+    if ex is None or ex["user"] != me:
+        return C.fail("That examination isn't yours.")
+    if ex["finished"]:
+        return C.fail("This examination was already submitted.")
+    detail = dict(ex["detail"] or {})
+    if not detail.get("answer"):
+        answer = C.text(answer, 8000, multiline=True)
+        if len(answer) < 80:
+            return C.fail("Write your answer to the scenario: at least a short paragraph (80 characters).")
+        detail["answer"] = answer
+        ex["detail"] = detail
+    return C.ok(answer=detail["answer"], **K.marking(K.TRACK_BY_ID[ex["track"]]["capstone"]))
 
 
 @anvil.server.callable(require_user=True)
@@ -104,7 +124,7 @@ def submit_exam(exam_id, ratings, answer, points, honour, client_day=None):
     pick = (ex["detail"] or {}).get("items") or []
     if not isinstance(ratings, dict) or any(i not in ratings for i in pick):
         return C.fail("Rate every recall item before submitting.")
-    answer = C.text(answer, 8000, multiline=True)
+    answer = (ex["detail"] or {}).get("answer") or C.text(answer, 8000, multiline=True)   # what was handed in counts
     if len(answer) < 80:
         return C.fail("Write your answer to the scenario: at least a short paragraph (80 characters).")
     got = sum(1 for i in pick if ratings.get(i) is True)

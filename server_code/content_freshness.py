@@ -13,7 +13,7 @@ WRITTEN = "2026-11-08"
 WRITTEN_LATER = {"adt-data": "2026-11-28", "adt-synthetic": "2026-11-28", "adt-sft": "2026-11-28", "adt-pref": "2026-11-28",
                  "prd-ux": "2026-11-28", "prd-hitl": "2026-11-28", "prd-multimodal": "2026-11-28", "prd-voice": "2026-11-28"}
 FACTS = {"sec-owasp": "2026-12-26", "sec-govern": "2026-12-26", "agt-tools": "2026-12-26", "adt-pref": "2026-12-26",
-         "core-output": "2026-12-26", "ctx-cache": "2026-12-26"}
+         "core-output": "2026-12-26", "ctx-cache": "2026-12-26", "ops-serve": "2026-12-26", "ops-adapt": "2026-12-26"}
 UNREACHED = {
     "https://www.oreilly.com/library/view/ai-engineering/9781098166298/": "the site refuses automatic visits",
     "https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-in-information-retrieval-1.html": "the site did not answer",
@@ -39,6 +39,8 @@ AGES = {
     "prd-voice": "Typical delays of speech models.",
 }
 CHANGES = [
+    ("2026-12-26", "ops-serve", "Read again against the papers and the vLLM documentation; prefix caching and the measured gain of speculative decoding added."),
+    ("2026-12-26", "ops-adapt", "Read again against the three papers; the worked example now says its percentages are invented."),
     ("2026-12-26", "core-output", "Several newer models refuse the temperature setting. Structured output only holds for answers that finish: check for refusals and cut-off answers first."),
     ("2026-12-26", "ctx-cache", "Cache rates now differ per model and writing to the cache can cost extra, so the lesson no longer names one rate."),
     ("2026-12-26", "agt-state", "How LangGraph resumes after a pause: the node starts again from its first line, so side effects go after the pause."),

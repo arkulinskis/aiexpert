@@ -435,7 +435,7 @@ def answer(messages):
     "ops-adapt": {
         "title": "Running the prompt, RAG, fine-tune ladder on one task",
         "steps": [
-            "Task: answer staff questions about 400 internal procedures and write the answer in a fixed 4-part format.",
+            "Task: answer staff questions about 400 internal procedures and write the answer in a fixed 4-part format. (The percentages below are invented, to show how the rungs are compared.)",
             "Rung 1, prompting: clear instructions and 2 examples, no documents: format 88% correct, facts 41% (the model doesn't know the procedures).",
             "Rung 2, add RAG: retrieve the 4 best procedure passages: facts 86%, format still 88%.",
             "Rung 3, structured output for the 4 parts: format 99%.",

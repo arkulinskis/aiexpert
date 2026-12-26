@@ -33,7 +33,7 @@ print(daily_tokens(30_000, 2_350, 150))   # output drops to 4,500,000''',
         "steps": [
             "Define the shape as a schema (here with Pydantic): category from a fixed list, priority 1 to 4, a short reason.",
             "Call the model with the provider's structured-output feature using that schema, so malformed JSON can't come back.",
-            "Validate business rules in code: the category must exist in the routing table today; priority 1 needs the word 'outage' or a VIP customer.",
+            "Check why the model stopped: a refusal or an answer cut off at the output limit goes to the failure path, not to the parser. Then validate business rules in code: the category must exist in the routing table today; priority 1 needs the word 'outage' or a VIP customer.",
             "On a validation error, retry once with the error message appended ('priority 1 requires an outage or VIP').",
             "If it still fails, route the ticket to the human triage queue with the raw output attached, and log the failure reason.",
             "Every logged failure becomes an eval case next week.",
@@ -327,7 +327,7 @@ def test_prices_match_catalogue(case):
         "title": "Tracing an LLM call with OpenTelemetry GenAI attributes",
         "steps": [
             "Wrap each model call in a span, using the OpenTelemetry semantic conventions for generative AI so any backend understands it.",
-            "Record the model requested, tokens in and out, and the finish reason; record retrieval and tool calls as child spans.",
+            "Name the span after the operation and the model, and record the provider, the model requested, tokens in and out, and the finish reason; record retrieval and tool calls as child spans.",
             "Attach a user-safe request id and the prompt version, not raw personal data.",
             "Sample full inputs and outputs for a small share of traffic into a review queue.",
             "Dashboard: quality signals (flags, judge scores on samples), p95 latency and cost per request, side by side, broken down by prompt version.",
@@ -335,10 +335,12 @@ def test_prices_match_catalogue(case):
         "code": '''from opentelemetry import trace
 tracer = trace.get_tracer("assistant")
 
-with tracer.start_as_current_span("chat answer") as span:
+with tracer.start_as_current_span(f"chat {MODEL}", kind=trace.SpanKind.CLIENT) as span:
     span.set_attribute("gen_ai.operation.name", "chat")
+    span.set_attribute("gen_ai.provider.name", PROVIDER)
     span.set_attribute("gen_ai.request.model", MODEL)
-    span.set_attribute("app.prompt_version", PROMPT_VERSION)
+    span.set_attribute("gen_ai.prompt.name", PROMPT_NAME)
+    span.set_attribute("gen_ai.prompt.version", PROMPT_VERSION)
     resp = client.generate(model=MODEL, messages=messages)
     span.set_attribute("gen_ai.usage.input_tokens", resp.usage.input_tokens)
     span.set_attribute("gen_ai.usage.output_tokens", resp.usage.output_tokens)''',

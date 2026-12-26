@@ -24,3 +24,5 @@ class HonourCard(HonourCardTemplate):
             n["title"].textContent = h.get("title") or ""
             n["title"].hidden = not h.get("title")
             n["cred"].textContent = h.get("credential") or ""
+        if h.get("demo"):
+            n["name"].textContent += " (sample)"    # demo people are never shown as real graduates

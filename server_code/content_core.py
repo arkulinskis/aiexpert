@@ -68,9 +68,9 @@ MODULES = [
         "id": "core-output", "title": "Non-determinism and structured output", "minutes": 14, "fig": "tokens",
         "summary": "Models sample. The same input can give different outputs. Production code asks for a schema and validates every response.",
         "briefing": [
-            "At each step a model produces a probability for every token in its vocabulary, and the next token is sampled from that distribution. Temperature and top-p reshape it: lower values make the likely tokens more likely, higher values spread the choice. Even at temperature zero, outputs can vary between runs because of batching and floating-point effects on the provider's side, so never design as if a call were a pure function.",
+            "At each step a model produces a probability for every token in its vocabulary, and the next token is sampled from that distribution. Temperature and top-p reshape it: lower values make the likely tokens more likely, higher values spread the choice. Even at temperature zero, outputs can vary between runs because of batching and floating-point effects on the provider's side, so never design as if a call were a pure function. The setting itself is going away: several newer models from Anthropic and OpenAI refuse a request that sets temperature or top-p, so check the model's page and steer variety with the prompt and the schema instead.",
             "This is why a demo that worked five times can fail on the sixth. Treat model output as untrusted input from a creative, mostly reliable colleague: check its shape, check its values, and have a plan for when it is wrong.",
-            "The biggest single reliability upgrade is structured output. Instead of asking for JSON in prose and parsing hopefully, use the provider's structured output or tool-calling features with a JSON Schema. OpenAI reported in 2024 that strict schema mode followed complex schemas in every case on its evaluation, against well under half with prompting alone. Constrained decoding makes invalid shapes impossible, but it cannot make wrong values impossible: a schema guarantees a 'priority' field, not the right priority.",
+            "The biggest single reliability upgrade is structured output. Instead of asking for JSON in prose and parsing hopefully, use the provider's structured output or tool-calling features with a JSON Schema. OpenAI reported in 2024 that strict schema mode followed complex schemas in every case on its evaluation, against well under half with prompting alone. It constrains a finished answer, so check first that the answer did finish: a refusal or the output limit can still leave you with something that doesn't fit the schema, and some rules, such as text length, may not be enforced at all. It also can't make wrong values impossible: a schema guarantees a 'priority' field, not the right priority.",
             "So the pattern is layered: a schema for shape, code checks for business rules (dates in range, ids that exist), and evals for meaning. When a check fails, retry once with the error message, then fall back to a safe default or a human.",
         ],
         "do": ["Use the provider's structured output or tool-call schema features instead of 'reply in JSON' prompts.",
@@ -85,7 +85,7 @@ MODULES = [
         "cards": [
             ("What does temperature change?", "How the next-token distribution is sharpened or flattened before sampling: low temperature favours the most likely tokens, high temperature spreads choices.", ""),
             ("Why can outputs differ even at temperature 0?", "Provider-side effects such as batching and floating-point non-associativity can change the computation between runs.", "Design as if every call can vary."),
-            ("What does structured output (constrained decoding) guarantee, and what not?", "It guarantees the output matches the schema's shape; it does not guarantee the values are correct.", ""),
+            ("What does structured output (constrained decoding) guarantee, and what not?", "A finished answer matches the schema's shape. It does not promise correct values, and a refusal or an answer cut off at the output limit may not match at all.", "Read the stop reason before you parse."),
             ("What are the three layers of output checking?", "A schema for shape, code checks for business rules, and evals for meaning and quality.", ""),
             ("What should happen when a response fails validation?", "Retry once with the validation error in the prompt, then fall back to a safe default or a human.", ""),
             ("Why is one successful demo run weak evidence?", "Outputs are sampled; you need many runs over many inputs to see the failure rate.", ""),
@@ -93,7 +93,7 @@ MODULES = [
         "calls": [
             ("We ask the model to 'respond only in JSON' and parse it with a regex.", False, "Use schema-constrained output and a real validator; prompts alone break at scale."),
             ("Our ticket classifier returns a schema-valid object, and code checks the category exists before routing.", True, "Shape from the schema, correctness from code: the layered pattern."),
-            ("We set temperature to 0 so we don't need tests for variation.", False, "Temperature 0 reduces variation; it doesn't remove it, and different inputs still fail differently."),
+            ("We set temperature to 0 so we don't need tests for variation.", False, "Temperature 0 reduces variation; it doesn't remove it, different inputs still fail differently, and several newer models no longer accept the setting."),
         ],
         "challenge": {
             "id": "ch-core-output", "title": "The Invoice Extractor", "fig": "tokens",

@@ -153,9 +153,9 @@ PACK = {
             "id": "ctx-cache", "title": "Prompt caching and context budgets", "minutes": 12, "fig": "ops", "lab": "cost",
             "summary": "Put the stable part of your context first and cache it. Cheaper, faster, and it forces you to design your context's shape.",
             "briefing": [
-                "Most calls share a large, unchanging prefix: the system prompt, tool definitions, examples, sometimes a big reference document. Prompt caching lets the provider reuse the processed prefix on later calls. With Anthropic's API, cache reads are billed at a tenth of the normal input price and writing the cache costs a little more than normal input; other providers offer similar discounts, some automatically. Cached prefixes also cut time to first token.",
+                "Most calls share a large, unchanging prefix: the system prompt, tool definitions, examples, sometimes a big reference document. Prompt caching lets the provider reuse the processed prefix on later calls. Reading from the cache costs a small fraction of the normal input price. Writing to it can cost more than normal input: that is so with Anthropic's API, and with OpenAI's newer models. The exact rates differ per model, so look them up for yours. A prefix that is written and never read again makes the call dearer. Cached prefixes also cut time to first token.",
                 "Caching only works on an exact prefix match, so layout matters. Put stable content first (tools, system prompt, examples, static documents), then semi-stable content (user profile, session summary), then the changing part (retrieved chunks, the latest message). A timestamp or a random id near the top of the prompt silently destroys the cache for everything after it.",
-                "Caches expire after a short time without use (minutes by default, longer options exist), so caching pays off for repeated traffic: chat sessions, agents making many calls, batch jobs over one document.",
+                "Caches expire after a short time (minutes by default, longer options exist), and a prefix under the model's minimum length is simply not cached, with no error. So caching pays off for repeated traffic: chat sessions, agents making many calls, batch jobs over one document.",
                 "Treat the context as a budget with line items: how many tokens for instructions, tools, history, retrieval and output. When a part grows (more tools, longer history), something else must shrink. Monitoring tokens by section tells you where the budget goes.",
             ],
             "do": ["Order context from most stable to most variable.",
@@ -169,7 +169,7 @@ PACK = {
             "cases": [],
             "cards": [
                 ("What does prompt caching reuse?", "The provider's processing of an exact, unchanged prefix of the prompt from earlier calls.", ""),
-                ("With Anthropic's API, what do cache reads cost relative to normal input?", "About a tenth of the base input price (writes cost somewhat more than normal input).", "Anthropic docs, prompt caching."),
+                ("What do cache reads and cache writes cost compared with normal input?", "Reads cost a small fraction of it. Writes can cost more than normal input, so a prefix nobody reads again loses money. Rates differ per model.", "Anthropic and OpenAI docs, prompt caching."),
                 ("What order should context be in for good caching?", "Most stable first (tools, system prompt, examples, static docs), then semi-stable, then the changing parts last.", ""),
                 ("Why can a timestamp at the top of a prompt be expensive?", "It changes every call, so the prefix never matches and nothing after it can be cached.", ""),
                 ("Besides cost, what does caching improve?", "Latency: time to first token drops when the prefix is already processed.", ""),

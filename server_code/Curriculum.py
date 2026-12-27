@@ -120,7 +120,7 @@ def track_brief(t):
     mods = [MODULES[mid] for mid in t["modules"]]
     return {"id": t["id"], "code": t["code"], "title": t["title"], "role": t["role"], "credential": t["credential"],
             "fig": t["fig"], "blurb": t["blurb"], "outcomes": t["outcomes"],
-            "modules": [{"id": m["id"], "n": m["n"], "title": m["title"], "minutes": m["minutes"]} for m in mods],
+            "modules": [{"id": m["id"], "n": m["n"], "title": m["title"], "minutes": m["minutes"], "checked": FR.checked(m["id"])} for m in mods],
             "minutes": sum(m["minutes"] for m in mods) + 30,
             "items": sum(len(module_items(m["id"])) for m in mods), "challenges": len(mods) + 1}
 
@@ -137,6 +137,11 @@ def _lab_title(lab):
     return Labs.LAB_BY_ID[lab]["title"] if lab else ""
 
 
+def _papers(module_id):
+    from . import Practice
+    return Practice.of_module(module_id)
+
+
 def module_full(m):
     t = TRACK_BY_ID[m["track"]]
     idx = t["modules"].index(m["id"])
@@ -147,7 +152,7 @@ def module_full(m):
             "track": {"id": t["id"], "title": t["title"], "code": t["code"], "count": len(t["modules"])},
             "next": {"id": nxt, "title": MODULES[nxt]["title"]} if nxt else None,
             "items": len(module_items(m["id"])), "cards": len(m["cards"]), "advice": len(m["calls"]), "lab": m.get("lab"),
-            "example": _example(m.get("example")), "fresh": FR.of(m["id"], m["sources"]), "lab_title": _lab_title(m.get("lab")),
+            "example": _example(m.get("example")), "fresh": FR.of(m["id"], m["sources"]), "lab_title": _lab_title(m.get("lab")), "papers": _papers(m["id"]),
             "reading": [LIB.public(r) for r in LIB.RESOURCES if m["track"] in r[6]][:6],
             "challenge": {"id": m["challenge"]["id"], "title": m["challenge"]["title"]}}
 
@@ -303,5 +308,5 @@ def get_freshness():
             unreached += d["unreached"]
             rows.append({"id": mid, "title": m["title"], "facts": d["facts"], "reread": d["reread"], "unreached": d["unreached"], "ages": d["ages"]})
         tracks.append({"id": t["id"], "title": t["title"], "modules": rows})
-    return {"links": FR.LINKS_OPENED, "sources": len(urls), "opened": len(urls - set(FR.UNREACHED)), "tracks": tracks, "unreached": unreached,
+    return {"quarter": FR.quarter(C.now().date()), "links": FR.LINKS_OPENED, "sources": len(urls), "opened": len(urls - set(FR.UNREACHED)), "tracks": tracks, "unreached": unreached,
             "changes": [{"date": d, "module": m, "text": text} for d, m, text in FR.CHANGES]}

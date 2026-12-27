@@ -347,6 +347,48 @@ db_schema:
     indexes: []
     server: full
     title: Error log
+  eval_sets:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: name
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: data
+      type: simpleObject
+    - admin_ui:
+        order: 3
+        width: 200
+      name: rev
+      type: number
+    - admin_ui:
+        order: 4
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 5
+        width: 200
+      name: updated
+      type: datetime
+    - admin_ui:
+        order: 6
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Evaluation sets
   exams:
     client: none
     columns:
@@ -634,6 +676,105 @@ db_schema:
     indexes: []
     server: full
     title: Module progress
+  practice_runs:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: kind
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: ref
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: score
+      type: number
+    - admin_ui:
+        order: 4
+        width: 200
+      name: detail
+      type: simpleObject
+    - admin_ui:
+        order: 5
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 6
+        width: 200
+      name: updated
+      type: datetime
+    - admin_ui:
+        order: 7
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Practice runs
+  projects:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: title
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: data
+      type: simpleObject
+    - admin_ui:
+        order: 3
+        width: 200
+      name: public
+      type: bool
+    - admin_ui:
+        order: 4
+        width: 200
+      name: code
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: published
+      type: datetime
+    - admin_ui:
+        order: 6
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 7
+        width: 200
+      name: updated
+      type: datetime
+    - admin_ui:
+        order: 8
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Projects
   system_designs:
     client: none
     columns:
@@ -671,6 +812,124 @@ db_schema:
     indexes: []
     server: full
     title: Saved systems
+  team_members:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: team
+      target: teams
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 2
+        width: 200
+      name: joined
+      type: datetime
+    - admin_ui:
+        order: 3
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Team members
+  team_purchases:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: team
+      target: teams
+      type: link_single
+    - admin_ui:
+        order: 2
+        width: 200
+      name: status
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: amount
+      type: number
+    - admin_ui:
+        order: 4
+        width: 200
+      name: currency
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: session
+      type: string
+    - admin_ui:
+        order: 6
+        width: 200
+      name: payment_intent
+      type: string
+    - admin_ui:
+        order: 7
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 8
+        width: 200
+      name: updated
+      type: datetime
+    indexes: []
+    server: full
+    title: Team packs
+  teams:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: name
+      type: string
+    - admin_ui:
+        order: 1
+        width: 200
+      name: code
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: owner
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 3
+        width: 200
+      name: seats_checked
+      type: datetime
+    - admin_ui:
+        order: 4
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 5
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Teams
   users:
     client: none
     columns:
@@ -870,11 +1129,12 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="5kjceg8" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=2f48104c97">
-    <link rel="stylesheet" href="_/theme/app.css?v=81b4576820">
+    <link rel="stylesheet" href="_/theme/app.css?v=10457ec3ec">
     <script src="_/theme/app-kit.js?v=59b3051c04"></script>
     <script src="_/theme/ax-kit.js?v=c2dd4c8092"></script>
     <script src="_/theme/ax-labs.js?v=51f1ffe4b0"></script>
     <script defer src="_/theme/ax-nd.js?v=f4823f29d8"></script>
+    <script defer src="_/theme/ax-r2.js?v=9582ef6ae7"></script>
 package_name: AI_Expert
 runtime_options:
   client_version: '3'

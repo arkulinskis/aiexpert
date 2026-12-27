@@ -59,3 +59,21 @@ def of(module_id, sources):
     return {"facts": FACTS.get(module_id) or WRITTEN_LATER.get(module_id, WRITTEN), "reread": module_id in FACTS, "links": LINKS_OPENED,
             "unreached": [{"label": s[0], "reason": UNREACHED[s[1]]} for s in sources if s[1] in UNREACHED],
             "ages": AGES.get(module_id, ""), "changes": [{"date": d, "text": t} for d, m, t in CHANGES if m == module_id]}
+
+
+def checked(module_id):
+    """The day this module's facts were last read against their sources; for one never read again, the day it was written."""
+    return FACTS.get(module_id) or WRITTEN_LATER.get(module_id, WRITTEN)
+
+
+def quarter(today):
+    """What changed this quarter, from CHANGES alone. In a quarter without changes yet, the last one that had some, and it says so."""
+    def key(iso):
+        return int(iso[:4]), (int(iso[5:7]) - 1) // 3 + 1
+    now = (today.year, (today.month - 1) // 3 + 1)
+    have = [c for c in CHANGES if key(c[0]) <= now]
+    pick = now if any(key(c[0]) == now for c in have) else max((key(c[0]) for c in have), default=now)
+    rows = [c for c in have if key(c[0]) == pick]
+    return {"name": "%s to %s %d" % (("January", "April", "July", "October")[pick[1] - 1], ("March", "June", "September", "December")[pick[1] - 1], pick[0]),
+            "current": pick == now, "changes": len(rows), "modules": len({c[1] for c in rows}),
+            "read": sorted(m for m, d in FACTS.items() if key(d) == pick)}

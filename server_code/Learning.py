@@ -117,7 +117,12 @@ def get_dashboard(client_day=None):
             "credentials": [{"track": k, "title": K.track_title(k), "credential": K.credential_name(k), "code": v["code"], "issued": v["issued"]}
                             for k, v in sorted(creds.items(), key=lambda kv: kv[1]["issued"] or "")],
             "week": [{"day": d.isoformat(), "active": d in seen_days} for d in week],
-            "case": K.case_brief(case), "honour": _honour(6), "plan": _plan(me)}
+            "case": K.case_brief(case), "month": _month(client_day, me), "honour": _honour(6), "plan": _plan(me)}
+
+
+def _month(client_day, me):
+    from . import Practice
+    return Practice.month_brief(client_day, me)
 
 
 def _plan(me):

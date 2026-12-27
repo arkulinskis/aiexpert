@@ -8,17 +8,29 @@ import anvil.tables as tables
 from anvil.tables import app_tables
 
 from . import common as C
+from . import Bench
 from . import Curriculum as K
 from . import Learning as L
+from . import Practice
+from . import content_prices as PR
 
 LAB_XP = 15
 
 LABS = [
+    {"id": "broken", "title": "Broken systems", "module": "ops-reliability", "fig": "agents", "minutes": 15,
+     "blurb": "Five failing assistants, each with a complaint, logs and settings. Find what really causes it, repair it, and pass tests you haven't seen.",
+     "goal": "Repair one system: name its real causes and pass the hidden tests."},
+    {"id": "review", "title": "Code review", "module": "sec-injection", "fig": "security", "minutes": 3,
+     "blurb": "Short pull requests for AI features. Approve them, or point at the line and say what is wrong. Some are fine.",
+     "goal": "Judge five pull requests right, with the line and the reason."},
+    {"id": "bench", "title": "Evaluation workbench", "module": "evl-judge", "fig": "evals", "minutes": 15,
+     "blurb": "Write your own test set, label the answers by eye, and see how far a simple automatic judge agrees with you.",
+     "goal": "Label at least eight answers and read where the judge and you differ."},
     {"id": "system", "title": "Build it, break it", "module": "ops-reliability", "fig": "architect", "minutes": 12,
      "blurb": "One question travels through search, ranking, the model, a lookup and a check. Switch parts off, raise the failure rates and see where wrong answers start.",
      "goal": "At most 2 wrong and at least 85 right in 100, without making the model better than 6% wrong."},
-    {"id": "cost", "title": "Token and cost calculator", "module": "core-tokens", "fig": "tokens", "minutes": 8,
-     "blurb": "Model a feature's tokens per call, calls per day and model mix, then use caching, batching, shorter outputs and routing to hit a budget.",
+    {"id": "cost", "title": "Cost and speed sandbox", "module": "core-tokens", "fig": "tokens", "minutes": 8,
+     "blurb": "Bring a sample feature under its budget with caching, batching, shorter answers and routing. Then work out your own feature with dated list prices or your own.",
      "goal": "Bring the sample feature under its monthly budget without cutting traffic."},
     {"id": "chunk", "title": "Chunking workbench", "module": "rag-chunk", "fig": "rag", "minutes": 8,
      "blurb": "Split a real-looking policy document by size or by structure, add context headers, and see which chunks still make sense alone.",
@@ -75,7 +87,8 @@ def get_lab(lab_id):
         scores = [int(r["score"] or 0) for r in app_tables.lab_runs.search(user=me, lab=lab_id)]
         d["best"] = max(scores) if scores else None
     others = [lab_public(y) for y in LABS if y["id"] != lab_id]
-    return C.ok(lab=d, others=others, signed_in=me is not None)
+    data = Bench.page_data(me) if lab_id == "bench" else {"prices": PR.public()} if lab_id == "cost" else Practice.lab_data(lab_id, me)
+    return C.ok(lab=d, others=others, signed_in=me is not None, data=data)
 
 
 @anvil.server.callable(require_user=True)

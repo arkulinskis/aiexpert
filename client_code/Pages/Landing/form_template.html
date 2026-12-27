@@ -85,9 +85,23 @@
 
       <section class="lp-section alt" id="labs">
         <div class="ui-wrap">
-          <h2 class="lp-h">Labs you can play with right now</h2>
-          <p class="lp-sub">No account, nothing to install. Every number is worked out from what you set.</p>
+          <div class="lp-fix">
+            <div>
+              <h2 class="lp-h">One customer saw another&rsquo;s invoice. Why?</h2>
+              <p class="lp-sub">Five invented assistants fail in ways that real ones do. Read the logs, find every cause, change the settings, and pass tests you haven&rsquo;t seen.</p>
+              <a class="ui-btn primary" href="#labs/broken/invoices">Repair this one</a>
+            </div>
+            <div class="r2-log" tabindex="0" role="region" aria-label="Log of the failing assistant"><table>
+              <tr><th scope="row">café</th><td>&ldquo;What was my last invoice?&rdquo;</td></tr>
+              <tr><th scope="row">search</th><td>invoice 7101 (café), invoice 7118 (bakery)</td></tr>
+              <tr><th scope="row">assistant</th><td>shows invoice 7101</td></tr>
+              <tr><th scope="row">bakery</th><td>&ldquo;What was my last invoice?&rdquo;</td></tr>
+              <tr><th scope="row">cache</th><td>hit for &ldquo;last invoice&rdquo;, 0.3 s</td></tr>
+              <tr class="bad"><th scope="row">assistant</th><td>shows invoice 7101</td></tr>
+            </table></div>
+          </div>
           <anvil-component type="RepeatingPanel" name="labs_panel" prop:item_template="AI_Expert.Items.LabCard" prop:role='["lb-grid"]'></anvil-component>
+          <a class="ui-btn lp-alllabs" href="#labs">All 11 labs</a>
         </div>
       </section>
 
@@ -144,11 +158,12 @@
       <section class="lp-section alt" id="faq">
         <div class="ui-wrap ui-narrow">
           <h2 class="lp-h">Questions</h2>
-          <details class="lp-faq"><summary>What is free?</summary><p>All nine programs with their drills, challenges, exams and certificates, every lab, the Library and two interview rooms. No ads, and we don&rsquo;t sell your data. <span anvil:dom-node="paid_line"></span></p></details>
+          <details class="lp-faq"><summary>What is free?</summary><p>All nine programs with their drills, challenges, exams and certificates, every lab, the Library, two interview rooms, one project with a public page and a team of up to three. No ads, and we don&rsquo;t sell your data. <span anvil:dom-node="paid_line"></span></p></details>
           <details class="lp-faq"><summary>Who is it for?</summary><p>Software engineers moving into AI work, data scientists and ML engineers moving to LLM products, and tech leads who review AI designs. You should be comfortable reading code; the programs teach systems thinking, not one framework.</p></details>
           <details class="lp-faq"><summary>Will this get me a job?</summary><p>No course can promise a job or a salary, and this one doesn&rsquo;t. It lets you practise what design interviews ask about: search quality, agent control, evaluation, security and cost.</p></details>
           <details class="lp-faq"><summary>How long does it take?</summary><p>Each module is about an hour with drills and the challenge; each program is a few evenings. With five hours a week, all nine programs take roughly four months. Make a plan after you sign up and it&rsquo;ll give you dates.</p></details>
           <details class="lp-faq"><summary>Where does the content come from?</summary><p>From primary sources: research papers, engineering write-ups from the teams that built these systems, official docs, standards like the OWASP Top 10 for LLM applications, and court and news records for the incidents. Every module lists its sources and the day they were last checked. <a href="#fresh">See how fresh each module is</a>.</p></details>
+          <details class="lp-faq"><summary>Can my team use it together?</summary><p>Yes. Start a team after you sign up and send the link around. Whoever agrees shares how far they are in each of the nine topics, sees exactly what you see, and can leave at any time. What people write is never shared.</p></details>
           <details class="lp-faq"><summary>Is the certificate accredited?</summary><p>No. It&rsquo;s issued by AI Expert on its own authority, the exam is self-assessed, and anyone with the link can check that it is real. Treat it as a record of work, not a licence.</p></details>
           <details class="lp-faq"><summary>Which models and frameworks do you teach?</summary><p>The ideas that outlast them. Examples mention real tools (BM25, rerankers, LangGraph, MCP, vLLM, OpenTelemetry), but the drills and challenges test the engineering judgement that transfers between providers.</p></details>
         </div>

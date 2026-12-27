@@ -8,7 +8,7 @@ can run tests without any AI service. What stays here until the learner hands in
 All companies, people, documents and logs are invented.
 """
 
-LABS = [
+LABS: list = [
     {
         "id": "refunds", "title": "It quotes last year's rules", "minutes": 12, "module": "rag-chunk", "track": "rag",
         "company": "Northlight, an outdoor shop with a help assistant that searches its own policy pages",
@@ -241,9 +241,9 @@ LABS = [
         "lesson": "More servers would have sent more requests to the same limit. Send less, wait longer between tries, and have another door.",
     },
 ]
-LAB_BY_ID = {x["id"]: x for x in LABS}
+LAB_BY_ID: dict = {x["id"]: x for x in LABS}
 
-GOOD = {
+GOOD: dict = {
     "refunds": lambda c: c["versions"] == "current" and c["unknown"] == "say" and (c["top_k"] == 3 or (c["top_k"] == 5 and c["model"] == "small")),
     "bookings": lambda c: c["timeout"] == 5 and c["retries"] == 2 and c["key"] == "on" and c["errors"] == "shown" and c["max_steps"] == 8,
     "intake": lambda c: c["max_out"] == 4000 and c["on_cut"] in ("retry", "person") and c["schema"] == "nullable" and c["missing"] == "person",

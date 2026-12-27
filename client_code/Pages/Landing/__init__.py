@@ -9,6 +9,7 @@ SAMPLE = {"holder": "Priya Raman", "credential": "Certificate in Production RAG"
           "track": "rag", "demo": True,
           "modules": ["Chunking and indexing", "Hybrid search", "Query rewriting and reranking", "Measuring retrieval and grounding"]}
 SHOWN_CASES = ["replit", "echoleak", "aircanada"]
+SHOWN_LABS = ["review", "bench", "cost"]     # next to the broken system, which has its own place
 
 
 # The app's video on the Addanapp YouTube channel (APP_MAKER/youtube/manifest.json), shown in the Watch section.
@@ -20,7 +21,7 @@ YT_HOWTO = "yl3Bhk1vunY"
 class Landing(LandingTemplate):
     """#landing (Persuade): the front door. The hero is The Line (Components/Line): a working example system that
     visitors can break. Then the demo-vs-production pipeline (Components/Pipeline) with the contrasts as a table, how learning works, the programs (get_catalog),
-    the labs (get_labs), three incident files, the sample certificate with a credential lookup, the Honour Roll
+    one broken system and three labs (get_labs), three incident files, the sample certificate with a credential lookup, the Honour Roll
     (get_honour_roll) and questions. Static copy lives in the template."""
 
     def __init__(self, args=(), **properties):
@@ -40,8 +41,8 @@ class Landing(LandingTemplate):
             n["n_cases"].textContent = str(cat["cases"])
             n["n_items"].textContent = str(cat["totals"]["items"])
         if lifetime.gate_on():
-            self.dom_nodes["paid_line"].textContent = "Six more interview rooms and saving many systems of your own cost $%g once." % float(lifetime.status().get("price") or 0)
-        self.labs_panel.items = anvil.server.call_s("get_labs")["labs"]
+            self.dom_nodes["paid_line"].textContent = "Six more interview rooms and saving many systems, projects and test sets of your own cost $%g once." % float(lifetime.status().get("price") or 0)
+        self.labs_panel.items = [x for x in anvil.server.call_s("get_labs")["labs"] if x["id"] in SHOWN_LABS]
         cases = anvil.server.call_s("get_cases")
         self.cases_panel.items = [c for c in cases["cases"] if c["id"] in SHOWN_CASES]
         honour = anvil.server.call_s("get_honour_roll")["items"][:6]

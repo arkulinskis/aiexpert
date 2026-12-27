@@ -1,0 +1,46 @@
+<anvil-form layout="AI_Expert.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="pj">
+      <anvil-component type="AI_Expert.Components.Hero" name="hero"></anvil-component>
+      <div class="ui-wrap">
+        <div class="pj-start" anvil:name="start_part">
+          <h2>What do you want to build?</h2>
+          <p class="muted">Pick something small and real, from work or for a friend. You go through seven stages: idea, scope, design, test set, measuring, the release decision and a write-up. You build it wherever you like; here you make the decisions and keep the proof.</p>
+          <div class="ui-row pj-new"><anvil-component type="TextBox" name="title_box" prop:placeholder="Working title, e.g. Library desk assistant"></anvil-component>
+            <anvil-component type="Button" name="start_button" prop:text="Start" prop:role='["btn", "btn-primary"]'></anvil-component></div>
+          <p><a href="#work/sample-library-desk">Read a finished example</a></p>
+        </div>
+        <div class="pj-grid" anvil:name="work_part">
+          <aside>
+            <p class="pj-name" anvil:dom-node="p_title"></p>
+            <anvil-component type="RepeatingPanel" name="rail_panel" prop:item_template="AI_Expert.Items.StageRow" prop:role='["pj-rail"]'></anvil-component>
+          </aside>
+          <section class="pj-main">
+            <h2 anvil:dom-node="s_title" tabindex="-1"></h2>
+            <p class="muted"><span anvil:dom-node="s_lead"></span> Read first: <a anvil:dom-node="s_mod"></a></p>
+            <anvil-component type="RepeatingPanel" name="fields_panel" prop:item_template="AI_Expert.Items.ProjectField" prop:role='["pj-fields"]'></anvil-component>
+            <anvil-component type="Label" name="numbers_label" prop:role='["fine-print"]'></anvil-component>
+            <div><anvil-component type="Button" name="save_button" prop:text="Save" prop:role='["btn", "btn-primary"]'></anvil-component></div>
+            <div class="pj-pub">
+              <h2>Your public page</h2>
+              <p anvil:dom-node="pub_text"></p>
+              <anvil-component type="Label" name="closed_label" prop:text="An administrator closed your page. Use “Submit feedback” if you think that was a mistake." prop:role='["msg-note"]'></anvil-component>
+              <div class="ui-row" anvil:name="public_box">
+                <a class="ui-btn primary" anvil:dom-node="pub_link">Open the page</a>
+                <anvil-component type="Button" name="copy_button" prop:text="Copy link" prop:role='["btn", "ic-link"]'></anvil-component>
+                <anvil-component type="Button" name="close_button" prop:text="Close the page" prop:role='["btn", "btn-ghost"]'></anvil-component>
+              </div>
+              <anvil-component type="Button" name="publish_button" prop:text="Publish my write-up" prop:role='["btn", "btn-primary"]'></anvil-component>
+            </div>
+          </section>
+        </div>
+        <div class="pj-other" anvil:name="other_box">
+          <anvil-component type="RepeatingPanel" name="items_panel" prop:item_template="AI_Expert.Items.TextRow" prop:role='["tx-list"]'></anvil-component>
+          <div class="ui-row"><anvil-component type="Button" name="new_button" prop:text="Start another project" prop:role='["btn", "btn-sm"]'></anvil-component>
+            <anvil-component type="Button" name="delete_button" prop:text="Delete this project" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+            <a class="small" href="#work/sample-library-desk">A finished example</a></div>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

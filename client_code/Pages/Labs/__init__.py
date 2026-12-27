@@ -11,11 +11,17 @@ from ... import ax, lifetime, state
 class Labs(LabsTemplate):
     """#labs: the list of labs (get_labs). #labs/<id>: one lab (get_lab) in the LabStage engine; when the learner
     reaches the goal, members' runs are saved (save_lab_run) with XP the first time. Visitors can play every lab.
-    #labs/system also keeps the member's own systems (Systems.py) so they can be compared."""
+    #labs/system also keeps the member's own systems (Systems.py) so they can be compared.
+    #labs/broken/<system> and #labs/review/<pull request> open one exercise; ASK is the list of server functions an engine may use."""
+
+    ASK = {"broken_hand_in": True, "broken_answer": True, "review_answer": True,      # True: gets the member's day as the last argument
+           "my_eval_sets": False, "get_eval_set": False, "save_eval_set": False, "delete_eval_set": False}
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
         self.lab_id = args[0] if args else ""
+        self.part = args[1] if len(args) > 1 else ""
+        self.sets = {"n": 0, "limit": 3}
         self._saved = False
         self.kept: list = []
         self.limit = 1
@@ -26,8 +32,8 @@ class Labs(LabsTemplate):
 
     def _all(self):
         self.lab_box.visible, self.missing_box.visible = False, False
-        self.hero.set(fig="rag", title="Labs: feel the numbers",
-                      lead="Small simulators for the ideas that are easier to understand with your hands: token budgets, chunking, hybrid retrieval, judges, error analysis, agents, permissions, and a whole system you can break.",
+        self.hero.set(fig="rag", title="Labs: break it, fix it, prove it",
+                      lead="Repair assistants that fail, review code with traps in it, and turn the knobs of search, cost, agents and permissions until the numbers make sense.",
                       crumbs=[["#tracks", "Programs"], [None, "Labs"]])
         d = anvil.server.call("get_labs")
         self.labs_panel.items = d["labs"]
@@ -52,6 +58,7 @@ class Labs(LabsTemplate):
         n = self.dom_nodes
         n["module_link"].setAttribute("href", "#module/" + x["module"])
         ax.set_text(n["module_text"], "Read: " + x["module_title"])
+        self.stage.data = dict(r.get("data") or {}, open=self.part)
         self.stage.lab = x["id"]
         self.keep_box.visible = x["id"] == "system"
         if self.keep_box.visible:
@@ -94,6 +101,21 @@ class Labs(LabsTemplate):
     def _delete_system(self, row, **event_args):
         if state.call("delete_system", row["id"]):
             self._systems()
+
+    @handle("stage", "lab_ask")
+    def stage_lab_ask(self, name, args, **event_args):
+        """The engine asks the server through the page, so sign-in, messages and the spinner work as everywhere else."""
+        if name not in self.ASK:
+            return
+        if name == "save_eval_set" and not args[2] and self.sets["n"] >= self.sets["limit"] and self.sets["limit"] < 4 and not lifetime.gate("More than three test sets", was_free=True):
+            self.stage.reply(name, None)
+            return
+        r = state.call(name, *(args + [ax.today()] if self.ASK[name] else args))
+        if r and name == "my_eval_sets":
+            self.sets = {"n": len(r["sets"]), "limit": r["limit"]}
+        if r and name == "save_eval_set":
+            state.toast("Saved", "ok")
+        self.stage.reply(name, r)
 
     @handle("stage", "lab_done")
     def stage_lab_done(self, score, detail, **event_args):

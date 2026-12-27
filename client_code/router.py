@@ -33,6 +33,11 @@ PAGES = {
     "fresh": (None, "How fresh is this?"),
     "daily": (None, "Daily 5: demo or production?"),
     "plan": ("user", "Your study plan"),
+    "month": (None, "Incident of the month"),
+    "papers": (None, "Paper to practice"),
+    "project": ("user", "Your project"),
+    "work": (None, "A project write-up"),
+    "team": ("user", "Your team"),
     "profile": ("user", "Your profile"),
     "admin": ("admin", "Admin"),
 }
@@ -101,6 +106,21 @@ def _form(name):
     if name == "plan":
         from .Pages.Plan import Plan
         return Plan
+    if name == "month":
+        from .Pages.Month import Month
+        return Month
+    if name == "papers":
+        from .Pages.Papers import Papers
+        return Papers
+    if name == "project":
+        from .Pages.Project import Project
+        return Project
+    if name == "work":
+        from .Pages.Work import Work
+        return Work
+    if name == "team":
+        from .Pages.Team import Team
+        return Team
     if name == "profile":
         from .Pages.Profile import Profile
         return Profile

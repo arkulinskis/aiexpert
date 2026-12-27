@@ -1,0 +1,28 @@
+<anvil-form layout="AI_Expert.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="mo">
+      <anvil-component type="AI_Expert.Components.Hero" name="hero"></anvil-component>
+      <div class="ui-wrap mo-in" anvil:name="body">
+        <article>
+          <p class="mo-story" anvil:dom-node="story"></p>
+          <p class="small muted" anvil:dom-node="company"></p>
+          <h2>What you find</h2>
+          <anvil-component type="RepeatingPanel" name="clues_panel" prop:item_template="AI_Expert.Items.Para" prop:role='["mo-clues"]'></anvil-component>
+          <h2>Your three decisions</h2>
+          <anvil-component type="RepeatingPanel" name="steps_panel" prop:item_template="AI_Expert.Items.Choice" prop:role='["ch-list"]'></anvil-component>
+          <div class="ui-row mo-go">
+            <anvil-component type="Button" name="check_button" prop:text="Check my answers" prop:role='["btn", "btn-primary"]'></anvil-component>
+            <anvil-component type="Button" name="again_button" prop:text="Try again" prop:role='["btn"]'></anvil-component>
+            <anvil-component type="Label" name="result_label" prop:role='["mo-res"]'></anvil-component>
+          </div>
+          <div class="mo-after" anvil:name="after_box">
+            <h2>It has happened for real</h2>
+            <p><a anvil:dom-node="case_link"><span anvil:dom-node="case_text"></span></a> is a reported case with sources and the same lesson. The module that teaches it: <a anvil:dom-node="mod_link"></a>.</p>
+          </div>
+        </article>
+        <aside><h2>The other eleven</h2>
+          <anvil-component type="RepeatingPanel" name="others_panel" prop:item_template="AI_Expert.Items.TextRow" prop:role='["tx-list"]'></anvil-component></aside>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

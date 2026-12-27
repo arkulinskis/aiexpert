@@ -34,7 +34,7 @@ class Module(ModuleTemplate):
         self.hero.set(fig=m["fig"], title=m["title"], lead=m["summary"],
                       crumbs=[["#tracks", "Programs"], ["#tracks/" + t["id"], t["title"]], [None, "Module %d" % m["n"]]],
                       meta=[["clock", "%d min" % m["minutes"]], ["cards", "%d recall · %d demo-or-production calls" % (m["cards"], m["advice"])],
-                            ["target", "Challenge: " + m["challenge"]["title"]]])
+                            ["check", ("Facts read again on %s" if m["fresh"]["reread"] else "Facts checked in %s") % ax.date(m["fresh"]["facts"], "short" if m["fresh"]["reread"] else "month")]])
         self.brief_panel.items = m["briefing"]
         ex = m.get("example")
         self.example_sec.visible = bool(ex)
@@ -49,6 +49,7 @@ class Module(ModuleTemplate):
         self.cases_panel.items = m["cases"]
         self.sources_panel.items = m["sources"]
         self.reading_panel.items = m.get("reading") or []
+        self.papers_panel.items = [{"title": p["title"], "sub": "On one page, with when not to use it", "href": "#papers/" + p["id"]} for p in m.get("papers") or []]
         self.reading_sec.visible = bool(m.get("reading"))
         self.dom_nodes["library_link"].setAttribute("href", "#library/" + t["id"])
         lab = m.get("lab")

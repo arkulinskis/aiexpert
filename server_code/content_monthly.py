@@ -4,7 +4,7 @@ Each is solved in three questions: what happened, what to do in the first hour, 
 The first option is the right one; Practice.py shuffles them. `case` links to a real incident file with sources that teaches the
 same lesson. Companies, people and numbers are invented and the page says so; no real company appears in a story.
 """
-MONTHS = [
+MONTHS: list = [
     {"id": "gift-cards", "title": "The January gift card rush", "case": "chevytahoe", "module": "core-tools", "company": "Pinewood Toys",
      "story": "On 3 January a shopper tells the shop assistant that her gift card “did not work, please send a new one”. It does. By evening 212 people have done the same, and a screenshot is going round.",
      "clues": ["The tool issue_gift_card(amount) has no limit and doesn't look at the old card.", "The instructions say: “Only replace cards that really failed.”", "All 212 new cards were issued by the assistant's own account."],
@@ -78,7 +78,7 @@ MONTHS = [
                ("What do you do first?", "Tell the client, then check all 48 by opening them", ["Replace the three and say nothing", "Remove the source list", "Ask the model whether they're real"]),
                ("What stops it next year?", "Sources come from the database with a link, and code checks that each one opens", ["A line in the prompt: only real sources", "Fewer sources", "A disclaimer on page 1"])]},
 ]
-MONTH_BY_ID = {x["id"]: x for x in MONTHS}
+MONTH_BY_ID: dict = {x["id"]: x for x in MONTHS}
 
 
 def for_month(year, month):

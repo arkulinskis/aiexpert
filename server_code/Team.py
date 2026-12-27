@@ -24,7 +24,7 @@ from . import content_reviews as R
 FREE_SEATS, PACK_SEATS, PACK_PRICE, GROUP = 3, 30, 299, 5
 LEVELS = [(80, "Strong"), (40, "Building"), (1, "Gap"), (0, "Not started")]
 # exercises with an answer key, per topic: they count as practice
-EXERCISES = {}
+EXERCISES: dict = {}
 for _x in B.LABS:
     EXERCISES.setdefault(_x["track"], []).append(("broken", _x["id"]))
 for _x in R.REVIEWS:

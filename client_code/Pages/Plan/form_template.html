@@ -6,7 +6,7 @@
         <div class="pl-grid">
           <aside class="ui-card ui-stack pl-form">
             <h2 class="ax-ph">Your situation</h2>
-            <label class="ui-field"><span>Your background</span>
+            <label class="ui-field"><span>Your job now</span>
               <anvil-component type="DropDown" name="bg_box"></anvil-component>
             </label>
             <label class="ui-field"><span>Your goal</span>
@@ -32,6 +32,18 @@
                 <div><span class="k">Progress</span><anvil-component type="Label" name="done_label" prop:role='["pl-v"]'></anvil-component></div>
               </div>
               <anvil-component type="Label" name="behind_label" prop:role='["msg-note"]'></anvil-component>
+              <p class="pl-why" anvil:dom-node="why"></p>
+              <section class="pl-checks" anvil:name="checks_box">
+                <h2>Know this already?</h2>
+                <p class="muted">Five questions for each, one try a day. With four right the module leaves your plan. You can still open it, and you need it for that program&rsquo;s certificate.</p>
+                <anvil-component type="RepeatingPanel" name="checks_panel" prop:item_template="AI_Expert.Items.AdminLine" prop:role='["tx-list"]'></anvil-component>
+                <div class="pl-quiz" anvil:name="quiz_box">
+                  <h3 anvil:dom-node="quiz_h" tabindex="-1"></h3>
+                  <anvil-component type="RepeatingPanel" name="quiz_panel" prop:item_template="AI_Expert.Items.Choice" prop:role='["ch-list"]'></anvil-component>
+                  <div class="ui-row"><anvil-component type="Button" name="quiz_button" prop:text="Check my answers" prop:role='["btn", "btn-primary"]'></anvil-component>
+                    <anvil-component type="Button" name="quiz_close" prop:text="Not now" prop:role='["btn", "btn-ghost"]'></anvil-component></div>
+                </div>
+              </section>
               <section class="ax-panel pl-warm" anvil:name="warm_box">
                 <header><h2>Before you start</h2><a class="small" href="#library">The Library</a></header>
                 <div class="body">

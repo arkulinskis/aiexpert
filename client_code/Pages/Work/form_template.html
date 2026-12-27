@@ -1,0 +1,23 @@
+<anvil-form layout="AI_Expert.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap wk">
+      <article anvil:name="page_part">
+        <header class="wk-top">
+          <h1 anvil:dom-node="title"></h1>
+          <p class="muted" anvil:dom-node="by"></p>
+          <anvil-component type="Label" name="sample_label" prop:text="An invented example: this person, library and project don't exist." prop:role='["msg-note"]'></anvil-component>
+          <p class="wk-sum" anvil:dom-node="summary"></p>
+          <div class="ui-row no-print">
+            <a class="ui-btn primary" target="_blank" rel="noopener nofollow ugc" anvil:dom-node="link"><i class="ic ic-external"></i>Code or demo</a>
+            <anvil-component type="Button" name="print_button" prop:text="Print or save PDF" prop:role='["btn", "ic-print"]'></anvil-component>
+            <anvil-component type="Button" name="copy_button" prop:text="Copy as text" prop:role='["btn", "ic-copy"]'></anvil-component>
+            <a class="ui-btn ghost" href="#project" anvil:dom-node="mine">Edit my project</a>
+          </div>
+        </header>
+        <anvil-component type="RepeatingPanel" name="stages_panel" prop:item_template="AI_Expert.Items.WorkStage"></anvil-component>
+        <p class="small muted wk-foot">Written by its author in AI Expert. We didn&rsquo;t check the project, its claims or its link. <a class="no-print" href="https://prepsto.com/#f/5kjceg8" target="_blank" rel="noopener" data-prepsto-open>Report this page</a></p>
+      </article>
+      <div class="ui-empty" anvil:name="missing_part"><i class="ic ic-lock"></i><h1 class="ce-missing">This page isn&rsquo;t public</h1><p>Its owner may have closed it, or the address is wrong.</p><a class="ui-btn primary" href="#work/sample-library-desk">Read an example</a></div>
+    </div>
+  </anvil-block>
+</anvil-form>

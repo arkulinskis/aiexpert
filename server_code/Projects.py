@@ -22,7 +22,7 @@ from . import Lifetime
 FREE_KEEP, KEEP, LONG = 1, 10, 1500
 XP_RELEASE = 40
 # id, title, what it is for, module to read, [(field, question, "long"|"short"|"choice"|"set", options or placeholder, must be filled)]
-STAGES = [
+STAGES: list = [
     ("idea", "Idea", "One job, for people you can name.", "prd-ux", [
         ("problem", "What goes wrong today, and for whom?", "long", "Volunteers at the library answer the same 30 questions every Saturday.", True),
         ("better", "How will you notice that it got better?", "long", "Fewer than 10 of those questions reach a volunteer.", True)]),
@@ -58,7 +58,7 @@ EMAIL = re.compile(r"[^\s@<>\"']+@[^\s@<>\"']+\.[a-z]{2,}", re.I)
 
 # ------------------------------------------------------------------------------------------- the finished example (invented, always there)
 DEMO_CODE = "sample-library-desk"
-DEMO = {"author": "Tomás Herrera", "day": "2026-07-04", "text": {
+DEMO: dict = {"author": "Tomás Herrera", "day": "2026-07-04", "text": {
     "idea": {"problem": "On Saturdays two volunteers answer the same thirty questions: opening hours, lost cards, fines. People with real problems wait behind them.",
              "better": "Fewer than ten of those questions reach a volunteer on a normal Saturday, counted by hand for four weeks."},
     "scope": {"does": "Answers questions about opening hours, cards, rooms and how fines work, from the library's own 40 pages, with a link to the page.",
@@ -76,7 +76,7 @@ DEMO = {"author": "Tomás Herrera", "day": "2026-07-04", "text": {
     "story": {"title": "A library assistant that knows when to stop",
               "summary": "We built a small assistant that answers the thirty questions our desk hears most. It reads our own pages and sends everything personal to a human. The hardest part was not the model but an old price list.",
               "learned": "Clean the pages before building anything. And ask the volunteers for the questions, not the project group.", "link": ""}}}
-DEMO_NUMBERS = {"items": 30, "labelled": 30, "good": 28, "judge": Bench.rates(2, 26, 2, 0), "name": "Saturday questions", "at": "2026-06-20"}
+DEMO_NUMBERS: dict = {"items": 30, "labelled": 30, "good": 28, "judge": Bench.rates(2, 26, 2, 0), "name": "Saturday questions", "at": "2026-06-20"}
 
 
 def _stages_public():

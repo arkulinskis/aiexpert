@@ -42,7 +42,7 @@ class Shell(ShellTemplate):
         self.tab_panel.items = [{"page": p, "label": label, "icon": icon, "on": p == page}
                                 for p, label, icon in router.NAV] if me else []
         self.tab_profile.classes["on"] = page == "profile"
-        self.ft_mine.visible = bool(me)
+        self.ft_mine.visible = self.ft_team.visible = bool(me)
         self.ft_how.visible = not me
         if me:
             self.avatar_button.text = state.initials(me.get("name") or me.get("email"))

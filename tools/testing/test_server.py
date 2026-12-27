@@ -320,7 +320,7 @@ assert call("get_library")["saved"] == [], "reading lists are per person"
 
 as_user(None)
 labs = call("get_labs")
-assert len(labs["labs"]) == 8 and all(x["best"] is None and x["module_title"] for x in labs["labs"])
+assert len(labs["labs"]) == 11 and all(x["best"] is None and x["module_title"] for x in labs["labs"])
 assert ok(call("get_lab", "retrieval"))["lab"]["track"] == "rag"
 bad(call("get_lab", "nope"))
 as_user(ana)
@@ -336,7 +336,7 @@ assert ok(call("get_lab", "retrieval"))["lab"]["best"] == 100
 
 as_user(bob)
 pl = call("get_plan")
-assert pl["plan"] is None and pl["schedule"] is None and len(pl["options"]["backgrounds"]) == 4
+assert pl["plan"] is None and pl["schedule"] is None and len(pl["options"]["backgrounds"]) == 5
 bad(call("save_plan", "astronaut", 5, "job"))
 bad(call("save_plan", "software", 7, "job"))
 bad(call("save_plan", "software", 5, "fame"))
@@ -373,7 +373,7 @@ if "legal_server" in M:
 PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
           "get_case", "get_honour_roll", "get_credential", "get_library", "get_labs", "get_lab",
           "get_daily", "submit_daily", "lifetime_status", "lifetime_confirm",
-          "get_interviews", "get_freshness"}
+          "get_interviews", "get_freshness", "get_month", "answer_month", "get_papers", "get_paper", "get_work"}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue
@@ -546,7 +546,7 @@ finally:
     Lt.gate_on = keep_gate
 
 # ---------------------------------------------------------------------------------- labs and the freshness ledger
-assert len(call("get_labs")["labs"]) == 8 and all(x["module"] in K.MODULES for x in M["Labs"].LABS)
+assert len(call("get_labs")["labs"]) == 11 and all(x["module"] in K.MODULES for x in M["Labs"].LABS)
 assert ok(call("get_module", "ops-reliability"))["module"]["lab_title"] == "Build it, break it"
 fr = call("get_freshness")
 FR = M["content_freshness"]
@@ -555,5 +555,257 @@ assert set(FR.UNREACHED) <= urls and set(FR.FACTS) | set(FR.AGES) | {c[1] for c 
 assert sum(len(t["modules"]) for t in fr["tracks"]) == 36 and fr["sources"] == len(urls) and fr["opened"] == len(urls) - len(FR.UNREACHED)
 for d in [FR.LINKS_OPENED] + list(FR.FACTS.values()) + [c[0] for c in FR.CHANGES]:
     assert dt.date.fromisoformat(d) <= dt.date.today()
+
+# ---------------------------------------------------------------------------------- round 2: broken systems, reviews, workbench
+import subprocess  # noqa: E402
+import shutil as _sh  # noqa: E402
+B, R, BN, PR = M["content_broken"], M["content_reviews"], M["Bench"], M["content_prices"]
+eve = person("eve@example.com", "Eve Example")
+as_user(None)
+seen = json.dumps(ok(call("get_lab", "broken"))["data"])
+assert not any(h["name"] in seen for x in B.LABS for h in x["hidden"]) and not any(c[3] in seen for x in B.LABS for c in x["causes"]), "hidden tests and answers stay here"
+seen = json.dumps(ok(call("get_lab", "review"))["data"])
+assert R.MARK.strip() not in seen and sum(x["why"][:40] in seen for x in R.REVIEWS) == 1, "only the open example carries its answer"
+assert sum(bool(x.get("ok")) for x in R.REVIEWS) == 4 and all(R.lines(x)[1] or x.get("ok") for x in R.REVIEWS)
+for fn, args in [("broken_hand_in", ("refunds", [], {})), ("broken_answer", ("refunds",)), ("review_answer", ("agent-loop", True)), ("my_eval_sets", ()), ("save_eval_set", ("x", {})),
+                 ("my_projects", ()), ("start_project", ("Mine",)), ("save_project_stage", ("x", "idea", {}, 0)), ("publish_project", ("x", True)), ("my_team", ()), ("create_team", ("T",)),
+                 ("join_team", ("x", True)), ("team_checkout", ()), ("get_check", ("evl-sets",)), ("answer_check", ("evl-sets", []))]:
+    assert denied(fn, *args), fn + ": strangers are refused"
+as_user(eve)
+for lab in B.LABS:
+    real = [c[0] for c in lab["causes"] if c[2]]
+    r = ok(call("broken_hand_in", lab["id"], real[:1], lab["broken"], today))
+    assert not r["solved"] and "debrief" not in r and r["found"] == 1 and r["hidden"], lab["id"]
+    r = ok(call("broken_hand_in", lab["id"], real, M["Practice"].good_config(lab), today))
+    assert r["solved"] and r["xp"] == 25 and r["debrief"]["lesson"], lab["id"]
+    assert ok(call("broken_hand_in", lab["id"], real, M["Practice"].good_config(lab), today))["xp"] == 0, "XP once"
+bad(call("broken_hand_in", "nope", ["x"], {}))
+bad(call("broken_hand_in", "refunds", ["made up", 7, None], "junk"))
+assert B.clean(B.LABS[0], {"top_k": True, "model": ["x"]}) == B.LABS[0]["broken"], "only listed values count"
+as_user(ana)
+assert ok(call("broken_answer", "refunds"))["config"]["versions"] == "current"
+assert ok(call("broken_hand_in", "refunds", ["old", "one", "guess"], M["Practice"].good_config(B.LABS[0])))["xp"] == 0, "no XP after seeing the answer"
+r = ok(call("review_answer", "agent-loop", False, 4, "limit", today))
+assert r["grade"]["score"] == 100 and r["xp"] == 5 and r["first"] == 100
+assert ok(call("review_answer", "retry-backoff", False, 2, "limit"))["grade"]["score"] == 0 and ok(call("review_answer", "retry-backoff", True))["grade"]["score"] == 100
+assert ok(call("review_answer", "agent-loop", False, 5, "limit"))["grade"]["score"] == 70
+bad(call("review_answer", "agent-loop", "yes"))
+bad(call("review_answer", "agent-loop", False, 10 ** 6, "nope"))
+assert len(T.practice_runs.search(user=ana, kind="review", ref="agent-loop")) == 1, "one row for each exercise"
+
+# kappa against examples worked out by hand
+k = BN.rates(20, 15, 10, 5)     # 50 answers: agreement 0.70, chance (30*25 + 20*25) / 2500 = 0.50 -> 0.40
+assert (k["agree"], k["kappa"], k["tpr"], k["tnr"]) == (0.7, 0.4, 0.8, 0.6), k
+k = BN.rates(45, 25, 15, 15)    # 100 answers: agreement 0.70, chance (60*60 + 40*40) / 10000 = 0.52 -> 0.18 / 0.48
+assert k["kappa"] == 0.375, k
+assert BN.rates(0, 10, 0, 0)["kappa"] is None and BN.rates(3, 3, 0, 0)["kappa"] == 1 and BN.score([], BN.RULES)["kappa"] is None
+sample = BN.score(BN.SAMPLE["items"], BN.SAMPLE["rules"])
+assert (sample["tp"], sample["tn"], sample["fp"], sample["fn"]) == (1, 4, 1, 2)
+junk = BN.clean({"rules": {"words": 501, "must": "x"}, "items": [{"q": "q" * 400, "a": "a" * 2000, "must": "m" * 300, "ok": "yes"}] * 61})
+assert len(junk["items"]) == 60 and junk["rules"]["words"] == 500 and len(junk["items"][0]["a"]) == 1500 and junk["items"][0]["ok"] is None
+sid = ok(call("save_eval_set", "First", BN.SAMPLE))["set"]["id"]
+assert ok(call("save_eval_set", "First again", BN.SAMPLE, sid, 1))["set"]["rev"] == 2
+assert bad(call("save_eval_set", "Old window", BN.SAMPLE, sid, 1))["conflict"] and ok(call("get_eval_set", sid))["set"]["name"] == "First again"
+ok(call("save_eval_set", "Second", BN.SAMPLE))
+ok(call("save_eval_set", "Third", BN.SAMPLE))
+bad(call("save_eval_set", "", BN.SAMPLE))
+bad(call("save_eval_set", "Empty", {"items": []}))
+as_user(bob)
+for fn, args in [("get_eval_set", (sid,)), ("save_eval_set", ("Mine now", BN.SAMPLE, sid, 2)), ("delete_eval_set", (sid,))]:
+    bad(call(fn, *args), fn + ": someone else's set")
+
+# the browser and the server work the same numbers out
+if _sh.which("node"):
+    flash = {"inp": 2, "read": 0.1, "write": 2.5, "out": 10, "batch": 0.5, "long": {"over": 1000, "inp": 4, "read": 0.2, "write": 5, "out": 15}}
+    use = {"calls": 1000, "fixed": 600, "fresh": 400, "out": 100, "cache": True, "hit": 50, "batch": 50, "start": 0.5, "readTps": 1000, "writeTps": 50}
+    given = {"labs": [dict(B.public(x), hidden=x["hidden"]) for x in B.LABS], "bench": [{"items": BN.SAMPLE["items"], "rules": dict(BN.RULES, words=w, source=s)} for w in (0, 12) for s in (False, True)],
+             "cost": [{"model": flash, "use": use}, {"model": flash, "use": dict(use, fresh=401, cache=False, batch=0)}]}
+    twin = json.loads(subprocess.run(["node", str(HERE / "twin.js")], input=json.dumps(given).encode(), capture_output=True, check=True).stdout)
+    for lab in B.LABS:
+        rows = twin[lab["id"]]
+        assert rows and all(all(res) == bool(B.GOOD[lab["id"]](c)) for c, res in rows), lab["id"] + ": the page's simulation and GOOD disagree"
+        broken = next(res for c, res in rows if c == lab["broken"])
+        assert broken.count(False) >= 3 and any(broken), lab["id"]
+        assert any(all(res[:len(lab["visible"])]) and not all(res) for _c, res in rows), lab["id"] + ": the hidden tests must catch something"
+    for given_b, got in zip(given["bench"], twin["bench"]):
+        mine = BN.score(given_b["items"], given_b["rules"])
+        assert all(got[f] == mine[f] if mine[f] is None or f in ("n", "tp", "tn", "fp", "fn") else abs(got[f] - mine[f]) < 1e-5 for f in mine), (got, mine)
+    # by hand: fixed 600 * (0.5 * 0.1 + 0.5 * 2.5) = 780, fresh 400 * 2 = 800, out 100 * 10 = 1000 -> 2580 / 1e6, * 0.75 for the batch half
+    a, b = twin["cost"]
+    assert abs(a["per"] - 0.001935) < 1e-9 and abs(a["month"] - 58.05) < 1e-6 and abs(a["wait"] - (0.5 + 0.7 + 2)) < 1e-9, a
+    assert b["long"] and abs(b["per"] - (1001 * 4 + 100 * 15) / 1e6) < 1e-9, "one token over the line and the long prices count"
+fresh_prices = PR.public(dt.date(2026, 12, 28))
+assert not fresh_prices["stale"] and next(m for m in fresh_prices["models"] if m["id"] == "gemini-3-8-flash")["inp"] == 0.75
+late = PR.public(dt.date(2027, 2, 12))
+assert late["stale"] and late["age"] == 47 and next(m for m in late["models"] if m["id"] == "gemini-3-8-flash")["inp"] == 1.5, "announced prices start on their day"
+assert all(m["url"].startswith("https://") and 0 < m["read"] < m["inp"] < m["out"] for m in PR.MODELS)
+
+# ---------------------------------------------------------------------------------- the incident of the month, papers, freshness
+MO = M["content_monthly"]
+assert len(MO.MONTHS) == 12 and len({MO.for_month(2027, m)["id"] for m in range(1, 13)}) == 12
+as_user(None)
+mo = ok(call("get_month", None, today))
+assert mo["item"]["current"] and len(mo["others"]) == 12 and "right" not in json.dumps(mo["item"]["steps"])
+right = ok(call("answer_month", mo["item"]["id"], [0, 0, 0]))["right"]
+assert ok(call("answer_month", mo["item"]["id"], right))["n"] == 3 and not T.practice_runs.search(kind="month"), "visitors leave nothing behind"
+for junk in ([0, 0], [0, 0, 4], [0, 0, True], "abc", None):
+    bad(call("answer_month", mo["item"]["id"], junk))
+as_user(ana)
+assert ok(call("answer_month", mo["item"]["id"], right, today))["xp"] == 10 and ok(call("get_month"))["mine"]["score"] == 100
+assert call("get_dashboard", today)["month"]["score"] == 100
+assert len(call("get_papers")["papers"]) == 9 and all(ok(call("get_paper", p["id"]))["paper"]["avoid"] for p in call("get_papers")["papers"])
+bad(call("get_paper", ["x"]))
+FR = M["content_freshness"]
+q = FR.quarter(dt.date(2026, 12, 30))
+assert q["current"] and q["changes"] == 12 and q["name"] == "October to December 2026"
+q = FR.quarter(dt.date(2027, 2, 1))
+assert not q["current"] and q["changes"] == 12, "an empty quarter shows the last one and says so"
+
+# ---------------------------------------------------------------------------------- the plan follows the job, checks take modules off
+PL = M["Plan"]
+assert PL.order_of("software", "job")[:2] == ["core", "ops"] or PL.order_of("software", "job")[0] == "core"
+assert PL.order_of("qa", "ship").index("evl") == 1 and PL.order_of("data", "job").index("adt") < PL.order_of("software", "job").index("adt")
+assert all(sorted(PL.order_of(b, g)) == sorted(PL.ORDER[g]) for b in PL.BACKGROUNDS for g in PL.GOALS), "every program stays in every plan"
+as_user(eve)
+bad(call("answer_check", "evl-sets", [0] * 5), "a plan first")
+ok(call("save_plan", "qa", 5, "job", today))
+assert [c["id"] for c in call("get_plan")["checks"]] == PL.JOB_CHECKS["qa"]
+quiz = ok(call("get_check", "evl-sets"))
+assert len(quiz["questions"]) == 5 and all(len(x["options"]) == 4 for x in quiz["questions"])
+key = PL._mixed("evl-sets")[1]
+bad(call("answer_check", "evl-sets", key[:4]))
+bad(call("answer_check", "nope", key))
+two_right = [key[0], key[1]] + [(x + 1) % 4 for x in key[2:]]
+r = ok(call("answer_check", "evl-sets", two_right))
+assert not r["passed"] and r["n"] == 2 and r["schedule"]["total_steps"] == 45
+bad(call("answer_check", "evl-sets", key), "one try a day")
+r = ok(call("answer_check", "evl-errors", key and PL._mixed("evl-errors")[1]))
+assert r["passed"] and r["schedule"]["total_steps"] == 43 and [x["id"] for x in r["schedule"]["skipped"]] == ["evl-errors"], "the module and that program's exam leave the plan"
+assert ok(call("save_plan", "software", 8, "ship", today))["schedule"]["skipped"], "another job keeps what was shown"
+assert ok(call("unskip_module", "evl-errors"))["schedule"]["total_steps"] == 45
+bad(call("unskip_module", "evl-errors"))
+for mid, qs in M["content_checks"].CHECKS.items():
+    assert len(qs) == 5 and all(len({x[1]} | set(x[2])) == 4 for x in qs), mid
+
+# ---------------------------------------------------------------------------------- projects
+P2 = M["Projects"]
+as_user(ana)
+bad(call("start_project", "x"))
+pid = ok(call("start_project", "Desk helper"))["id"]
+bad(call("start_project", "Another"), "one is free") if M["Lifetime"].gate_on() else None
+full = {s[0]: {f[0]: (f[3][0] if f[2] == "choice" else sid if f[2] == "set" else "" if f[0] == "link" else "A real answer.") for f in s[4]} for s in P2.STAGES}
+bad(call("publish_project", pid, True), "nothing to publish yet")
+assert ok(call("save_project_stage", pid, "idea", full["idea"], 0))["project"]["stages"]["idea"]["rev"] == 1
+assert bad(call("save_project_stage", pid, "idea", {"problem": "An old window"}, 0))["conflict"], "the newer text stays"
+for s in P2.NEEDED[1:]:
+    r = ok(call("save_project_stage", pid, s, full[s], 0, today))
+    assert r["xp"] == (P2.XP_RELEASE if s == "release" else 0)
+assert r["project"]["numbers"]["judge"]["kappa"] == sample["kappa"] and r["project"]["next"] is None
+bad(call("save_project_stage", pid, "release", {"decision": "Maybe"}, 1))
+bad(call("save_project_stage", pid, "story", dict(full["story"], link="javascript:alert(1)"), 1))
+bad(call("save_project_stage", pid, "nope", {}, 0))
+r = ok(call("save_project_stage", pid, "idea", dict(full["idea"], problem="x" * 1501), 1))
+assert len(r["project"]["stages"]["idea"]["text"]["problem"]) == 1500
+ok(call("save_project_stage", pid, "scope", dict(full["scope"], does="Write to me: ana@example.com"), 1))
+assert "email" in bad(call("publish_project", pid, True))["error"]
+ok(call("save_project_stage", pid, "scope", full["scope"], 2))
+code = ok(call("publish_project", pid, True))["project"]["code"]
+bad(call("save_project_stage", pid, "idea", {}, 2), "a public page keeps its answers")
+as_user(None)
+page = ok(call("get_work", code))
+assert page["author"] == "Ana Lima" and "@" not in json.dumps(page) and len(page["stages"]) == 7 and not page["mine"] and page["numbers"]["labelled"] == 8
+assert ok(call("get_work", P2.DEMO_CODE))["sample"] and not P2._email_in({"a": json.dumps(P2.DEMO)})
+for junk in ("nope", None, code + "0", ["x"]):
+    bad(call("get_work", junk))
+as_user(bob)
+for fn, args in [("save_project_stage", (pid, "idea", {}, 2)), ("publish_project", (pid, False)), ("delete_project", (pid,))]:
+    bad(call(fn, *args), fn + ": someone else's project")
+assert denied("admin_close_project", pid, True) and denied("admin_projects") and denied("admin_team_packs") and denied("admin_team_pack_refunded", pid, True)
+as_user(admin)
+assert len(call("admin_projects")["items"]) == 1
+ok(call("admin_close_project", pid, True))
+as_user(ana)
+bad(call("get_work", code))
+bad(call("publish_project", pid, True), "closed by an admin")
+as_user(admin)
+ok(call("admin_close_project", pid, False))
+as_user(ana)
+assert ok(call("publish_project", pid, True))["project"]["code"] == code
+ok(call("publish_project", pid, False))
+bad(call("get_work", code))
+
+# ---------------------------------------------------------------------------------- teams
+TM = M["Team"]
+as_user(ana)
+ok(call("create_team", "Blue"))
+bad(call("create_team", "Green"), "one team to manage")
+tcode = ok(call("my_team"))["managed"]["code"]
+bad(call("join_team", tcode, True), "your own team")
+as_user(eve)
+inv = ok(call("team_invite", tcode))
+assert inv["manager"] == "Ana Lima" and inv["mine"] == ok(call("my_team"))["mine"]
+bad(call("join_team", tcode, False), "nothing without agreeing")
+bad(call("join_team", "0" * 16, True))
+ok(call("join_team", tcode, True))
+assert ok(call("my_team"))["joined"]["name"] == "Blue"
+mine = ok(call("my_team"))["mine"]
+as_user(ana)
+team = ok(call("my_team"))["managed"]
+assert team["people"][0]["topics"] == mine and team["averages"] is None, "the manager gets exactly what the person sees; no average of one"
+flat = json.dumps(team)
+assert "eve@" not in flat and "A real answer" not in flat and set(team["people"][0]) == {"id", "name", "topics"}
+crowd = [person("m%d@example.com" % i) for i in range(4)]
+for n, u in enumerate(crowd):
+    as_user(u)
+    (ok if n < 2 else bad)(call("join_team", tcode, True))
+as_user(ana)
+team = ok(call("my_team"))["managed"]
+assert len(team["people"]) == 3 and team["people"][1]["name"] == "AI Expert member", "no name is made from an email address"
+assert team["averages"] is None and TM.averages([mine] * 4) is None and len(TM.averages([mine] * 5)) == 9
+bad(call("team_checkout"), "not on sale without a key")
+assert [TM.level(p) for p in (0, 1, 39, 40, 79, 80, 100)] == ["Not started", "Gap", "Gap", "Building", "Building", "Strong", "Strong"]
+as_user(bob)
+bad(call("remove_from_team", team["people"][0]["id"]), "not your team")
+bad(call("renew_team_link"))
+as_user(ana)
+ok(call("remove_from_team", team["people"][1]["id"]))
+assert ok(call("renew_team_link"))["code"] != tcode
+as_user(crowd[3])
+bad(call("team_invite", tcode), "the old link is dead")
+as_user(eve)
+ok(call("leave_team"))
+as_user(ana)
+assert len(ok(call("my_team"))["managed"]["people"]) == 1
+
+# the team pack: only a paid session for this team counts, and only once
+anvil.secrets.SECRETS["stripe_secret_key"] = "sk_test_x"
+tref = M["Lifetime"].user_ref(T.teams.get(owner=ana))
+keep = M["Lifetime"]._stripe
+answer = {"status": "complete", "payment_status": "paid", "currency": "usd", "amount_total": 29900, "payment_intent": "pi_1", "metadata": {"team_pack": tref}}
+sent = {}
+
+
+def fake(path, fields=None, method="POST"):
+    sent[path] = dict(fields or [])
+    return dict(answer, url="https://checkout.example/x")
+
+
+M["Lifetime"]._stripe = fake
+assert ok(call("team_checkout"))["url"].startswith("https://") and sent["checkout/sessions"]["line_items[0][price_data][unit_amount]"] == "29900"
+for wrong in ({"payment_status": "unpaid"}, {"amount_total": 3900}, {"metadata": {"team_pack": "1_2"}}, {"metadata": {"lifetime": "1"}}, {"status": "open"}):
+    keep_answer, answer = answer, dict(answer, **wrong)
+    bad(call("team_confirm", "cs_test_1"), str(wrong))
+    answer = keep_answer
+bad(call("team_confirm", "../secret"))
+ok(call("team_confirm", "cs_test_1"))
+ok(call("team_confirm", "cs_test_1"))
+assert len(T.team_purchases.search()) == 1 and ok(call("my_team"))["managed"]["seats"] == 30
+as_user(admin)
+ok(call("admin_team_pack_refunded", call("admin_team_packs")["items"][0]["id"], True))
+as_user(ana)
+assert ok(call("my_team"))["managed"]["seats"] == 3
+M["Lifetime"]._stripe = keep
+del anvil.secrets.SECRETS["stripe_secret_key"]
+assert ok(call("close_team"))["kept"] is False and not T.team_members.search()
 
 print("ALL OK (%d server functions)" % len(anvil.server.CALLABLES))

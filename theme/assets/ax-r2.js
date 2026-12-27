@@ -458,6 +458,14 @@
     return function () { el.removeEventListener('input', on); };
   }
 
+  /* ================================================================ the team table (Pages/Team): one row for each person, one column for each topic */
+  AX.skills = function (el, json, pick) {
+    var people = JSON.parse(json), heads = people.length ? people[0].topics : [];
+    el.innerHTML = '<table class="tm-table"><thead><tr><th scope="col">Name</th>' + heads.map(function (t) { return '<th scope="col">' + esc(t.title) + '</th>'; }).join('') + '</tr></thead><tbody>' + people.map(function (p) {
+      return '<tr><th scope="row"><button type="button" class="r2-link" data-p="' + esc(p.id) + '">' + esc(p.name) + '</button></th>' + p.topics.map(function (t) { return '<td><span class="lv lv-' + t.level.split(' ')[0].toLowerCase() + '">' + esc(t.level) + '</span><small>' + t.pct + '%</small></td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+    el.onclick = function (e) { var b = e.target.closest('[data-p]'); if (b) pick(b.getAttribute('data-p')); };
+  };
+
   /* ================================================================ mounting */
   var R2 = { broken: labBroken, review: labReview, bench: labBench }, before = AX.lab;
   AX.lab = function (el, name, onDone, data, ask) {

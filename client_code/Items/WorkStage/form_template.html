@@ -1,0 +1,10 @@
+<section class="wk-stage">
+  <h2 anvil:dom-node="title"></h2>
+  <div>
+    <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="AI_Expert.Items.WorkRow"></anvil-component>
+    <div anvil:name="numbers_box">
+      <dl class="wk-nums"><div><dt>Answers labelled by the author</dt><dd anvil:dom-node="n_all"></dd></div><div><dt>Labelled good</dt><dd anvil:dom-node="n_good"></dd></div><div><dt>Automatic judge agrees</dt><dd anvil:dom-node="n_judge"></dd></div><div><dt>Kappa</dt><dd anvil:dom-node="n_kappa"></dd></div></dl>
+      <p class="small muted">Counted by AI Expert from the author&rsquo;s test set. The labels are the author&rsquo;s own; the judge is a simple one that only compares words.</p>
+    </div>
+  </div>
+</section>

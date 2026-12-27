@@ -13,7 +13,7 @@ def _greeting():
 class Home(HomeTemplate):
     """#home (Operate): the member's dashboard from get_dashboard. One next step first (_lead), then the programs as towers
     (Components/Stack, the member's own progress) with the same facts as a list, this week's plan or an invitation to
-    make one, the incident of the day, credentials and who was certified lately."""
+    make one, the incident of the month (with a real incident file for today), credentials and who was certified lately."""
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
@@ -52,12 +52,15 @@ class Home(HomeTemplate):
         self.creds_panel.items = d["credentials"]
         self.no_creds.visible = not d["credentials"]
         self.creds_panel.visible = bool(d["credentials"])
-        c = d["case"]
-        self.case_tone.text, self.case_tone.role = ax.tone_badge(c["tone"])
-        ax.set_text(n["case_where"], "%s · %s" % (c["company"], c["year"]))
-        ax.set_text(n["case_title"], c["title"])
-        ax.set_text(n["case_summary"], c["summary"])
-        n["case_link"].setAttribute("href", "#cases/" + c["id"])
+        c, m = d["case"], d["month"]
+        ax.set_text(n["case_where"], "%s, an invented company · %s" % (m["company"], m["month"]))
+        ax.set_text(n["case_title"], m["title"])
+        ax.set_text(n["case_summary"], m["story"])
+        n["mo_done"].hidden = m["score"] is None
+        ax.set_text(n["mo_done"], "" if m["score"] is None else "%d of 3 right" % round(m["score"] * 3 / 100.0))
+        n["case_link"].setAttribute("href", "#month")
+        n["day_link"].setAttribute("href", "#cases/" + c["id"])
+        ax.set_text(n["day_link"], "%s, %s" % (c["title"], c["company"]))
         self.honour_panel.items = [dict(h, compact=True) for h in d["honour"]]
         self.no_honour.visible = not d["honour"]
         self.honour_panel.visible = bool(d["honour"])

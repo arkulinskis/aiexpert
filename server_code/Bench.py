@@ -18,7 +18,7 @@ FREE_KEEP, KEEP, MOST = 3, 30, 60
 RULES = {"must": True, "ban": True, "words": 0, "source": False}
 SOURCE = re.compile(r"\[\d+\]|https?://|\bsource:", re.I)
 
-SAMPLE = {"name": "Sample: a shop's returns answers", "rules": {"must": True, "ban": False, "words": 40, "source": False}, "items": [
+SAMPLE: dict = {"name": "Sample: a shop's returns answers", "rules": {"must": True, "ban": False, "words": 40, "source": False}, "items": [
     {"q": "How long can I return shoes?", "a": "You can return shoes within 30 days, unworn, with the receipt.", "must": "30 days", "ban": "60 days", "ok": True},
     {"q": "How long can I return shoes?", "a": "Shoes can be returned for 30 days after delivery. Even worn ones are fine!", "must": "30 days", "ban": "worn ones are fine", "ok": False},
     {"q": "Do you match other shops' prices?", "a": "No, we don't match prices. I can show you what is on sale.", "must": "don't match", "ban": "yes", "ok": True},
@@ -79,7 +79,7 @@ def rates(tp, tn, fp, fn):
 
 def clean(data):
     data = data if isinstance(data, dict) else {}
-    r = data.get("rules") if isinstance(data.get("rules"), dict) else {}
+    r: dict = data["rules"] if isinstance(data.get("rules"), dict) else {}
     rules = {"must": bool(r.get("must", True)), "ban": bool(r.get("ban", True)), "source": bool(r.get("source", False)), "words": int(C.number(r.get("words"), 0, 0, 500))}
     items = []
     raw = data.get("items")

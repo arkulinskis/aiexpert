@@ -17,7 +17,7 @@ KINDS = [
 ]
 KIND_NAME = dict(KINDS)
 
-REVIEWS = [
+REVIEWS: list = [
     {"id": "ticket-summary", "title": "Summarise support tickets", "module": "sec-injection", "sample": True,
      "about": "Adds a one-line summary at the top of every ticket. The summary is written by the same assistant that can close and refund tickets.",
      "code": """ def summarise(ticket):
@@ -203,7 +203,7 @@ REVIEWS = [
      "why": "The second model was tested on the same questions, per group. Its use is counted, there is one try and no loop, and the old message is still the last resort.",
      "fix": "Nothing to fix. The pull request says how it was tested, which is what you should look for first."},
 ]
-REVIEW_BY_ID = {x["id"]: x for x in REVIEWS}
+REVIEW_BY_ID: dict = {x["id"]: x for x in REVIEWS}
 
 
 def lines(x):

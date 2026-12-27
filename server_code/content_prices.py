@@ -14,7 +14,7 @@ ANTHROPIC = "https://platform.claude.com/docs/en/about-claude/pricing"
 OPENAI = "https://developers.openai.com/api/docs/pricing"
 GOOGLE = "https://aistudio.google.com/docs/pricing"
 
-MODELS = [
+MODELS: list = [
     {"id": "opus-5-6", "by": "Anthropic", "name": "Claude Opus 5.6", "inp": 4, "read": 0.2, "write": 5, "out": 20, "batch": 0.5, "url": ANTHROPIC},
     {"id": "sonnet-5-6", "by": "Anthropic", "name": "Claude Sonnet 5.6", "inp": 2, "read": 0.1, "write": 2.5, "out": 10, "batch": 0.5, "url": ANTHROPIC},
     {"id": "haiku-5-5", "by": "Anthropic", "name": "Claude Haiku 5.5", "inp": 0.1, "read": 0.01, "write": 0.125, "out": 0.5, "batch": 0.5, "url": ANTHROPIC,

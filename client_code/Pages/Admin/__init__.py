@@ -25,6 +25,8 @@ class Admin(AdminTemplate):
             state.set_attr(tabs[name], "aria-current", "page" if name == self.tab else None)
         state.set_control_attr(self.search_box, "aria-label", "Search people")
         state.set_control_attr(self.cred_search_box, "aria-label", "Search credentials")
+        self.works_panel.add_event_handler("x-act", self._work_act)
+        self.packs_panel.add_event_handler("x-act", self._pack_act)
         self.feedback_panel.add_event_handler("x-changed", self._feedback_changed)
         getattr(self, "_" + self.tab)()
 
@@ -40,6 +42,23 @@ class Admin(AdminTemplate):
         self.s_exams.text, self.s_creds.text = str(d["exams"]), str(d["credentials"])
         self.demo_line.text = "Demo data is %s (%d demo people). Manage it in the Demo data tab." % (
             d["demo"]["state"], d["demo"]["counts"].get("users", 0))
+        self._works()
+
+    def _works(self):
+        w, p = state.call("admin_projects")["items"], state.call("admin_team_packs")["items"]
+        self.works_panel.items = [{"id": x["id"], "title": x["title"], "sub": "%s, %s" % (x["who"], "closed by an admin" if x["closed"] else "public"), "href": "#work/" + x["code"],
+                                   "closed": x["closed"], "button": "Allow again" if x["closed"] else "Close the page"} for x in w]
+        self.no_works.visible, self.packs_box.visible = not w, bool(p)
+        self.packs_panel.items = [{"id": x["id"], "title": x["team"], "sub": "%s, $%.2f, %s, %s" % (x["who"], x["amount"], x["status"], x["payment_intent"]), "paid": x["status"] == "paid",
+                                   "button": "Mark as refunded" if x["status"] == "paid" else "Mark as paid"} for x in p]
+
+    def _work_act(self, row, **event_args):
+        if state.call("admin_close_project", row["id"], not row["closed"]):
+            self._works()
+
+    def _pack_act(self, row, **event_args):
+        if confirm("Refund first in Stripe: this only changes what the team may use here. Go on?") and state.call("admin_team_pack_refunded", row["id"], row["paid"]):
+            self._works()
 
     # ---- credentials register
     def _credentials(self, query=None):

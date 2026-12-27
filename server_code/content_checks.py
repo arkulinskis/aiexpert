@@ -2,7 +2,7 @@
 5 questions (4 right). The first option is the right one here; Plan.py shuffles them and keeps the answers on the server.
 Skipping changes the plan only: a certificate still needs every module."""
 
-CHECKS = {
+CHECKS: dict = {
     "ops-reliability": [
         ("A call to the model times out. Before you send it again, what must be true?", "Doing it twice does no harm", ["The model is a newer version", "The prompt is shorter", "The first call was free"]),
         ("Why do retries wait a random extra moment?", "So that many callers don't all return at the same second", ["To save tokens", "To give the model time to think", "Because providers require it"]),

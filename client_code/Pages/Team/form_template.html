@@ -1,0 +1,49 @@
+<anvil-form layout="AI_Expert.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="tm">
+      <anvil-component type="AI_Expert.Components.Hero" name="hero"></anvil-component>
+      <div class="ui-wrap tm-in" anvil:name="invite_part">
+        <h2 anvil:dom-node="i_title"></h2>
+        <p anvil:dom-node="i_name"></p>
+        <anvil-component type="RepeatingPanel" name="i_panel" prop:item_template="AI_Expert.Items.TopicRow" prop:role='["tm-topics"]'></anvil-component>
+        <p class="muted">Not shared: what you write, single results, dates, your email address. You can leave at any time, and then nothing is shared.</p>
+        <anvil-component type="Label" name="i_problem" prop:role='["msg-note"]'></anvil-component>
+        <anvil-component type="CheckBox" name="agree_box" prop:text="I agree to share this list with the manager, now and as it changes" prop:role='["ax-check"]'></anvil-component>
+        <div class="ui-row"><anvil-component type="Button" name="join_button" prop:text="Join the team" prop:role='["btn", "btn-primary"]'></anvil-component><a class="ui-btn ghost" href="#home">Not now</a></div>
+      </div>
+      <div class="ui-wrap tm-in" anvil:name="team_part">
+        <section anvil:name="managed_box">
+          <div class="r2-head"><h2 anvil:dom-node="t_name"></h2><span class="muted" anvil:dom-node="t_seats"></span></div>
+          <div class="tm-link"><p><b>Invitation link</b> <span anvil:dom-node="t_link"></span></p>
+            <div class="ui-row"><anvil-component type="Button" name="copy_button" prop:text="Copy link" prop:role='["btn", "btn-primary", "btn-sm", "ic-link"]'></anvil-component>
+              <anvil-component type="Button" name="renew_button" prop:text="Make a new link" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component></div></div>
+          <p class="muted" anvil:name="none_label">Nobody has joined yet. Send the link to the people in your team; they see what is shared before they agree.</p>
+          <anvil-component type="Label" name="full_label" prop:text="Your team is full. Bigger teams aren&#39;t available yet." prop:role='["msg-note"]'></anvil-component>
+          <div class="tm-pack" anvil:name="pack_box"><p anvil:dom-node="pack_text"></p><anvil-component type="Button" name="pack_button" prop:text="Get the team pack" prop:role='["btn", "btn-sm"]'></anvil-component></div>
+          <div anvil:name="table_box">
+            <div class="r2-scroll" anvil:dom-node="table" tabindex="0" role="region" aria-label="Topics for each person"></div>
+            <p class="small muted">Strong: 80% or more. Building: 40 to 79%. Gap: under 40%. The percentage is the average of drills learned, modules completed and exercises solved. It says what somebody did here, not how good they are at their job.</p>
+          </div>
+          <div class="tm-person" anvil:name="person_box">
+            <div class="r2-head"><h3 anvil:dom-node="p_name" tabindex="-1"></h3><anvil-component type="Button" name="remove_button" prop:text="Take out of the team" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component></div>
+            <anvil-component type="RepeatingPanel" name="p_panel" prop:item_template="AI_Expert.Items.TopicRow" prop:role='["tm-topics"]'></anvil-component>
+          </div>
+          <h3>Where the team stands</h3>
+          <p class="muted" anvil:dom-node="avg_p"></p>
+          <anvil-component type="RepeatingPanel" name="avg_panel" prop:item_template="AI_Expert.Items.TopicRow" prop:role='["tm-topics"]'></anvil-component>
+          <div><anvil-component type="Button" name="end_button" prop:text="Close the team" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component></div>
+        </section>
+        <section anvil:name="make_box">
+          <h2>Start a team</h2>
+          <p class="muted">You get a link to send around. Up to 3 people are free.</p>
+          <div class="ui-row pj-new"><anvil-component type="TextBox" name="name_box" prop:placeholder="Team name"></anvil-component><anvil-component type="Button" name="create_button" prop:text="Create the team" prop:role='["btn", "btn-primary"]'></anvil-component></div>
+        </section>
+        <section>
+          <div class="r2-head"><h2 anvil:dom-node="mine_h"></h2><span anvil:name="joined_box"><anvil-component type="Button" name="leave_button" prop:text="Leave the team" prop:role='["btn", "btn-sm"]'></anvil-component></span></div>
+          <p class="muted" anvil:dom-node="mine_p"></p>
+          <anvil-component type="RepeatingPanel" name="mine_panel" prop:item_template="AI_Expert.Items.TopicRow" prop:role='["tm-topics"]'></anvil-component>
+        </section>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

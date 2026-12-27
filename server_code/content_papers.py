@@ -4,7 +4,7 @@
 Add a paper only after opening it. Numbers are the authors' own and only hold for their tests.
 """
 READ_ON = "2026-12-27"
-PAPERS = [
+PAPERS: list = [
     {"id": "design-patterns", "title": "Design Patterns for Securing LLM Agents against Prompt Injections", "authors": "Beurer-Kellner and others", "when": "June 2025", "url": "https://arxiv.org/abs/2506.08837", "read": "full", "modules": ["sec-trifecta", "sec-injection"],
      "one": "Give up some freedom for the agent, and a hidden instruction has nothing left to use.",
      "found": ["Six ways to build an agent so that text from strangers can't steer what it does: choose from fixed actions only, plan before reading, handle each document apart, split into a trusted and an untrusted model, write code first and run it later, and drop what is no longer needed.", "The authors go through ten example systems and show which pattern fits, and what is lost each time.", "They say plainly that a general agent that reads anything and may do anything can't be made safe this way."],
@@ -51,7 +51,7 @@ PAPERS = [
      "monday": ["Try it on the ten questions your search gets wrong.", "Search with the question and with the invention, and merge the two lists.", "Compare recall, and add the time and cost of the extra model call."],
      "not": "People search for exact numbers, names or error codes: an invention adds wrong ones. It is also a poor fit when the topic is so new that the model can only guess."},
 ]
-PAPER_BY_ID = {x["id"]: x for x in PAPERS}
+PAPER_BY_ID: dict = {x["id"]: x for x in PAPERS}
 
 
 def brief(p):

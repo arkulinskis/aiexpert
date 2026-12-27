@@ -1,0 +1,27 @@
+<anvil-form layout="AI_Expert.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="pp">
+      <anvil-component type="AI_Expert.Components.Hero" name="hero"></anvil-component>
+      <div class="ui-wrap" anvil:name="list_part">
+        <anvil-component type="RepeatingPanel" name="papers_panel" prop:item_template="AI_Expert.Items.TextRow" prop:role='["tx-list"]'></anvil-component>
+        <p class="small muted pp-note">Summaries are in our own words. Numbers are the authors&rsquo; and hold for their tests, not for your system.</p>
+      </div>
+      <div class="ui-wrap pp-one" anvil:name="one_part">
+        <article>
+          <h2>What they found</h2>
+          <anvil-component type="RepeatingPanel" name="found_panel" prop:item_template="AI_Expert.Items.Para"></anvil-component>
+          <h2>What to do on Monday</h2>
+          <anvil-component type="RepeatingPanel" name="monday_panel" prop:item_template="AI_Expert.Items.Para" prop:role='["mo-clues"]'></anvil-component>
+          <div class="pp-not"><h2>When not to use it</h2><p anvil:dom-node="avoid"></p></div>
+          <p><a class="ui-btn" target="_blank" rel="noopener" anvil:dom-node="link"><i class="ic ic-external"></i>Open the paper</a></p>
+          <p class="small muted" anvil:dom-node="read"></p>
+        </article>
+        <aside>
+          <h2>Belongs to</h2>
+          <anvil-component type="RepeatingPanel" name="mods_panel" prop:item_template="AI_Expert.Items.ModuleLink" prop:role='["ui-list-panel"]'></anvil-component>
+          <a class="hm-caselink" anvil:dom-node="next"><span anvil:dom-node="next_t"></span></a>
+        </aside>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

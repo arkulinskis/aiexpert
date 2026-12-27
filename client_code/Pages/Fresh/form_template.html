@@ -4,7 +4,8 @@
       <anvil-component type="AI_Expert.Components.Hero" name="hero"></anvil-component>
       <div class="ui-wrap">
         <section>
-          <h2>What changed lately</h2>
+          <h2 anvil:dom-node="q_h"></h2>
+          <p class="muted fr-lead" anvil:dom-node="q_p"></p>
           <anvil-component type="RepeatingPanel" name="changes_panel" prop:item_template="AI_Expert.Items.Para" prop:role='["fr-changes"]'></anvil-component>
         </section>
         <section>

@@ -23,6 +23,11 @@
         </div>
         <anvil-component type="Label" name="demo_line" prop:role='["fine-print", "ad-demo-line"]'></anvil-component>
         <anvil-component type="Button" name="lifetime_button" prop:text="Lifetime sales" prop:role='["btn"]'></anvil-component>
+        <h2>Public write-ups</h2>
+        <anvil-component type="RepeatingPanel" name="works_panel" prop:item_template="AI_Expert.Items.AdminLine" prop:role='["tx-list"]'></anvil-component>
+        <p class="muted" anvil:name="no_works">Nobody has published a project yet.</p>
+        <div anvil:name="packs_box"><h2>Team packs</h2>
+          <anvil-component type="RepeatingPanel" name="packs_panel" prop:item_template="AI_Expert.Items.AdminLine" prop:role='["tx-list"]'></anvil-component></div>
       </div>
 
       <div anvil:name="credentials_part">

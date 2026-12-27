@@ -263,7 +263,7 @@ def clean(lab, config):
 
 
 def brief(lab):
-    return {k: lab[k] for k in ("id", "title", "minutes", "company", "complaint", "module", "track")}
+    return {k: lab[k] for k in ("id", "title", "minutes", "company", "complaint")}
 
 
 def public(lab):

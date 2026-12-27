@@ -222,7 +222,7 @@ def answer(x):
 
 
 def public(x):
-    out = {"id": x["id"], "title": x["title"], "about": x["about"], "module": x["module"], "code": lines(x)[0], "sample": bool(x.get("sample"))}
+    out = {"id": x["id"], "title": x["title"], "about": x["about"], "code": lines(x)[0], "sample": bool(x.get("sample"))}
     if out["sample"]:
         out["answer"] = answer(x)
     return out

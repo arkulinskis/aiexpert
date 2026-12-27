@@ -58,6 +58,7 @@ class Labs(LabsTemplate):
         n = self.dom_nodes
         n["module_link"].setAttribute("href", "#module/" + x["module"])
         ax.set_text(n["module_text"], "Read: " + x["module_title"])
+        n["module_link"].hidden = x["id"] in ("broken", "review")     # each exercise names its own lesson, after the answer
         self.stage.data = dict(r.get("data") or {}, open=self.part)
         self.stage.lab = x["id"]
         self.keep_box.visible = x["id"] == "system"

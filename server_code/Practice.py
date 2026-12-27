@@ -56,13 +56,18 @@ def _keep(me, kind, ref, score, change, day):
 
 
 # ------------------------------------------------------------------------------------------- broken systems
+def _read(x):
+    """The lesson behind an exercise. Its name is a hint, so it goes out only with the answer."""
+    return {"id": x["module"], "title": K.MODULES[x["module"]]["title"]}
+
+
 def lab_data(lab_id, me):
     """What the lab page needs besides its description (Labs.get_lab)."""
     got = mine(me)
     if lab_id == "broken":
         return {"labs": [dict(B.public(x), mine=got.get(("broken", x["id"]))) for x in B.LABS], "signed_in": me is not None}
     if lab_id == "review":
-        return {"reviews": [dict(R.public(x), mine=got.get(("review", x["id"]))) for x in R.REVIEWS],
+        return {"reviews": [dict(R.public(x), mine=got.get(("review", x["id"])), **({"read": _read(x)} if x.get("sample") else {})) for x in R.REVIEWS],
                 "kinds": [{"id": k, "text": v} for k, v in R.KINDS], "signed_in": me is not None}
     return {}
 
@@ -97,7 +102,7 @@ def broken_hand_in(lab_id, causes, config, client_day=None):
     gained = _keep(me, "broken", lab_id, score, {"solved": True} if solved else {}, L.today(client_day))
     out = {"hidden": lab["hidden"], "solved": solved, "works": works, "found": found, "real": len(real), "wrong": wrong, "xp": gained}
     if solved:
-        out["debrief"] = B.debrief(lab)
+        out["debrief"] = dict(B.debrief(lab), read=_read(lab))
     return C.ok(**out)
 
 
@@ -112,7 +117,7 @@ def broken_answer(lab_id, client_day=None):
     solved = (mine(me).get(("broken", lab_id)) or {}).get("solved")
     if not solved:
         _keep(me, "broken", lab_id, 0, {"gave_up": True}, L.today(client_day))
-    return C.ok(debrief=B.debrief(lab), config=good_config(lab), hidden=lab["hidden"])
+    return C.ok(debrief=dict(B.debrief(lab), read=_read(lab)), config=good_config(lab), hidden=lab["hidden"])
 
 
 # ------------------------------------------------------------------------------------------- code reviews
@@ -132,7 +137,7 @@ def review_answer(review_id, approve, line=None, kind=None, client_day=None):
         return C.fail("That's a lot of reviews in one hour. Take a short break.")
     g = R.grade(x, approve, line, kind)
     gained = _keep(me, "review", review_id, g["score"], {}, L.today(client_day))
-    return C.ok(grade=g, answer=R.answer(x), xp=gained, first=(mine(me).get(("review", review_id)) or {}).get("first"))
+    return C.ok(grade=g, answer=R.answer(x), read=_read(x), xp=gained, first=(mine(me).get(("review", review_id)) or {}).get("first"))
 
 
 # ------------------------------------------------------------------------------------------- the incident of the month

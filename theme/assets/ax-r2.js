@@ -261,7 +261,7 @@
         '<fieldset class="r2-causes"><legend>What really causes the complaint?</legend><small>Tick every real cause. Some of these sound right and aren’t.</small>' + lab.causes.map(function (c) {
           var x = d && d.causes.filter(function (y) { return y.id === c.id; })[0];
           return '<label class="' + (x ? x.real ? 'real' : 'not' : '') + '"><input type="checkbox" data-f="c-' + c.id + '" data-cause="' + c.id + '"' + (causes[c.id] ? ' checked' : '') + (d ? ' disabled' : '') + '><span>' + esc(c.text) + (x ? '<small><b>' + (x.real ? 'A real cause. ' : 'Not a cause. ') + '</b>' + esc(x.why) + '</small>' : '') + '</span></label>'; }).join('') + '</fieldset>' +
-        '<div class="r2-hand" data-r="hand">' + (result ? '<p class="lab-verdict' + (result.solved || result.gave ? ' ok' : '') + '" role="status">' + verdict() + '</p>' : '') + (d ? '<p class="r2-lesson">' + esc(d.lesson) + '</p>' : '') +
+        '<div class="r2-hand" data-r="hand">' + (result ? '<p class="lab-verdict' + (result.solved || result.gave ? ' ok' : '') + '" role="status">' + verdict() + '</p>' : '') + (d ? '<p class="r2-lesson">' + esc(d.lesson) + '</p>' + lesson(d.read) : '') +
         (!data.signed_in ? SIGNUP + 'to hand in your repair and see the hidden tests. Everything above works without one.</p>' : d ? '' :
           '<div class="ui-row"><button type="button" class="ui-btn primary" data-f="hand" data-hand' + (busy ? ' disabled' : '') + '>Hand in the repair</button><button type="button" class="ui-btn ghost" data-f="give" data-give>' + (armed ? 'Yes, show it. No XP for this one' : 'Show me the answer') + '</button></div>') + '</div></div>';
     }
@@ -294,6 +294,8 @@
     return function () { stop(); el.removeEventListener('toggle', rules, true); };
   }
 
+  function lesson(r) { return r ? '<a class="ui-btn sm" href="#module/' + esc(r.id) + '">' + icon('book') + 'Read: ' + esc(r.title) + '</a>' : ''; }
+
   /* ================================================================ code review */
   function labReview(el, done, data, ask) {
     var x = null, line = 0, approve = null, kind = '', got = null, busy = false, warn = '';
@@ -318,11 +320,11 @@
     }
     function feedback(a) {
       var g = got.grade, h = g.score === 100 ? a.ok ? 'Right, this one is fine.' : 'Right: the decision, the line and the reason.' : a.ok ? 'This one can go in.' : !g.verdict ? 'This one needed a change.' : 'Right to stop it. ' + (g.line ? 'The line is right, the reason is another one.' : g.kind ? 'The reason is right, the line is another one.' : 'The line and the reason are others.');
-      return '<div class="r2-hand" data-r="hand"><p class="lab-verdict' + (g.score === 100 ? ' ok' : '') + '" role="status"><b>' + h + '</b>' + (got.xp ? ' +' + got.xp + ' XP.' : '') + '</p>' + (a.ok ? '' : '<p><b>' + esc(a.kind_name) + ', line ' + a.lines.join(' and ') + '.</b></p>') + '<p>' + esc(a.why) + '</p><p>' + esc(a.fix) + '</p></div>';
+      return '<div class="r2-hand" data-r="hand"><p class="lab-verdict' + (g.score === 100 ? ' ok' : '') + '" role="status"><b>' + h + '</b>' + (got.xp ? ' +' + got.xp + ' XP.' : '') + '</p>' + (a.ok ? '' : '<p><b>' + esc(a.kind_name) + ', line ' + a.lines.join(' and ') + '.</b></p>') + '<p>' + esc(a.why) + '</p><p>' + esc(a.fix) + '</p>' + lesson(got.read) + '</div>';
     }
     function local() {   // a guest on the open example: the answer is already on the page
       var a = x.answer, v = approve === a.ok, l = v && (a.ok || a.lines.indexOf(line) >= 0), k = v && (a.ok || kind === a.kind);
-      return { grade: { verdict: v, line: l, kind: k, score: a.ok ? v ? 100 : 0 : (v ? 40 : 0) + (l ? 30 : 0) + (k ? 30 : 0) }, answer: a };
+      return { grade: { verdict: v, line: l, kind: k, score: a.ok ? v ? 100 : 0 : (v ? 40 : 0) + (l ? 30 : 0) + (k ? 30 : 0) }, answer: a, read: x.read };
     }
     el.__reply = function (name, r) {
       busy = false;

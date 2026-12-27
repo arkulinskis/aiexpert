@@ -1134,7 +1134,7 @@ native_deps:
     <script src="_/theme/ax-kit.js?v=c2dd4c8092"></script>
     <script src="_/theme/ax-labs.js?v=f7e59ab43a"></script>
     <script defer src="_/theme/ax-nd.js?v=f4823f29d8"></script>
-    <script defer src="_/theme/ax-r2.js?v=0a59df5bd6"></script>
+    <script defer src="_/theme/ax-r2.js?v=1e4d7bfd4c"></script>
 package_name: AI_Expert
 runtime_options:
   client_version: '3'

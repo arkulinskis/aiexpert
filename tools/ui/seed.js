@@ -57,13 +57,13 @@
     await until(() => $$('.r2-tests .ok').length === 4, 'visible tests pass');
     ['cache', 'filter', 'send'].forEach((c) => $('[data-cause="' + c + '"]').click());
     await press('Hand in the repair');
-    await until(() => $$('.r2-tests li').length === 9 && $$('.r2-tests .ok').length === 9 && /Repaired/.test($('.r2-hand').textContent), 'repaired');
+    await until(() => $$('.r2-tests li').length === 9 && $$('.r2-tests .ok').length === 9 && /Repaired/.test($('.r2-hand').textContent) && $('.r2-hand a[href="#module/sec-trifecta"]'), 'repaired, with its lesson');
 
     await go('#labs/review/average-score', () => $$('.r2-code button').length > 8);
     $('.r2-code [data-line="5"]').click();
     $$('[data-kind=test]')[0].click();
     await press('Send my review');
-    await until(() => /Right: the decision/.test($('.r2-hand').textContent), 'review checked');
+    await until(() => /Right: the decision/.test($('.r2-hand').textContent) && $('.r2-hand a[href^="#module/"]'), 'review checked, with its lesson');
 
     await go('#labs/bench', () => $$('.bw-items li').length === 8);
     [1, 0, 1, 0, 1, 0, 1, 1].forEach((v, i) => $('[data-v="' + v + '"][data-n="' + i + '"]').click());

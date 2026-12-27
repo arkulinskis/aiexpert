@@ -564,7 +564,9 @@ eve = person("eve@example.com", "Eve Example")
 as_user(None)
 seen = json.dumps(ok(call("get_lab", "broken"))["data"])
 assert not any(h["name"] in seen for x in B.LABS for h in x["hidden"]) and not any(c[3] in seen for x in B.LABS for c in x["causes"]), "hidden tests and answers stay here"
+assert "rag-chunk" not in seen and "sec-trifecta" not in seen, "the lesson behind a broken system is a hint: only with the answer"
 seen = json.dumps(ok(call("get_lab", "review"))["data"])
+assert "agt-workflows" not in seen and "sec-injection" in seen, "only the open example names its lesson"
 assert R.MARK.strip() not in seen and sum(x["why"][:40] in seen for x in R.REVIEWS) == 1, "only the open example carries its answer"
 assert sum(bool(x.get("ok")) for x in R.REVIEWS) == 4 and all(R.lines(x)[1] or x.get("ok") for x in R.REVIEWS)
 for fn, args in [("broken_hand_in", ("refunds", [], {})), ("broken_answer", ("refunds",)), ("review_answer", ("agent-loop", True)), ("my_eval_sets", ()), ("save_eval_set", ("x", {})),
@@ -586,6 +588,7 @@ as_user(ana)
 assert ok(call("broken_answer", "refunds"))["config"]["versions"] == "current"
 assert ok(call("broken_hand_in", "refunds", ["old", "one", "guess"], M["Practice"].good_config(B.LABS[0])))["xp"] == 0, "no XP after seeing the answer"
 r = ok(call("review_answer", "agent-loop", False, 4, "limit", today))
+assert r["read"]["id"] == "agt-workflows" and r["read"]["title"]
 assert r["grade"]["score"] == 100 and r["xp"] == 5 and r["first"] == 100
 assert ok(call("review_answer", "retry-backoff", False, 2, "limit"))["grade"]["score"] == 0 and ok(call("review_answer", "retry-backoff", True))["grade"]["score"] == 100
 assert ok(call("review_answer", "agent-loop", False, 5, "limit"))["grade"]["score"] == 70

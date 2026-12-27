@@ -62,6 +62,7 @@ class Team(TeamTemplate):
         m, j, n = d["managed"], d["joined"], self.dom_nodes
         self.make_box.visible, self.managed_box.visible = not m, bool(m)
         self.joined_box.visible = bool(j)
+        n["mine_part"].style.order = "-1" if j and not m else ""     # in somebody's team: first what is shared, then a team of one's own
         self.mine_panel.items = d["mine"]
         ax.set_text(n["mine_h"], "What %s sees about you" % j["manager"] if j else "Your own report")
         ax.set_text(n["mine_p"], "In %s since %s. This is all of it: no answers, no dates, no email address." % (j["name"], ax.date(j["since"], "long")) if j else

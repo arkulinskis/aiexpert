@@ -2,7 +2,7 @@
   <anvil-block slot="content">
     <div class="tm">
       <anvil-component type="AI_Expert.Components.Hero" name="hero"></anvil-component>
-      <div class="ui-wrap tm-in" anvil:name="invite_part">
+      <div class="ui-wrap tm-in tm-join" anvil:name="invite_part">
         <h2 anvil:dom-node="i_title"></h2>
         <p anvil:dom-node="i_name"></p>
         <anvil-component type="RepeatingPanel" name="i_panel" prop:item_template="AI_Expert.Items.TopicRow" prop:role='["tm-topics"]'></anvil-component>
@@ -38,7 +38,7 @@
           <p class="muted">You get a link to send around. Up to 3 people are free.</p>
           <div class="ui-row pj-new"><anvil-component type="TextBox" name="name_box" prop:placeholder="Team name"></anvil-component><anvil-component type="Button" name="create_button" prop:text="Create the team" prop:role='["btn", "btn-primary"]'></anvil-component></div>
         </section>
-        <section>
+        <section anvil:dom-node="mine_part">
           <div class="r2-head"><h2 anvil:dom-node="mine_h"></h2><span anvil:name="joined_box"><anvil-component type="Button" name="leave_button" prop:text="Leave the team" prop:role='["btn", "btn-sm"]'></anvil-component></span></div>
           <p class="muted" anvil:dom-node="mine_p"></p>
           <anvil-component type="RepeatingPanel" name="mine_panel" prop:item_template="AI_Expert.Items.TopicRow" prop:role='["tm-topics"]'></anvil-component>

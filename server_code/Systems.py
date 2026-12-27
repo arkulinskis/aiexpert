@@ -69,7 +69,12 @@ def save_system(name, spec, row_id=None):
         return C.fail("Give this system a name.")
     if not isinstance(spec, dict):
         return C.fail("There is nothing to save yet.")
-    s = clean(spec)
+    return _save(name, clean(spec), row_id, Lifetime.unlocked(me, was_free=True))
+
+
+@tables.in_transaction
+def _save(name, s, row_id, full):
+    me = C.lock(C.require_user())
     if row_id is not None:
         r = C.row_by_id(app_tables.system_designs, row_id)
         if r is None or r["user"] != me:
@@ -77,7 +82,6 @@ def save_system(name, spec, row_id=None):
         r.update(name=name, spec=s, updated=C.now())
         return C.ok(item=_public(r))
     have = len(app_tables.system_designs.search(user=me))
-    full = Lifetime.unlocked(me, was_free=True)
     if have >= (KEEP if full else FREE_KEEP):
         return C.fail("You have %d saved systems. Delete one first." % KEEP if full else
                       "One saved system is free. Update it, or keep up to %d with lifetime access." % KEEP)

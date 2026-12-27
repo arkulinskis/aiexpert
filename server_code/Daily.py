@@ -10,6 +10,7 @@ plays (without crowd figures) before the user accepts the new tables in Anvil.
 import datetime as dt
 
 import anvil.server
+import anvil.tables as tables
 from anvil.tables import app_tables
 
 from . import common as C
@@ -100,6 +101,28 @@ def get_daily(client_day=None):
     return out
 
 
+@tables.in_transaction
+def _count(d, ids, marks):
+    """How many people got each call right today; two players finishing together are both counted."""
+    for i, ok in zip(ids, marks):
+        row = app_tables.daily_stats.get(day=d, item=i)
+        if row is None:
+            app_tables.daily_stats.add_row(day=d, item=i, right=1 if ok else 0, total=1)
+        else:
+            row.update(right=(row["right"] or 0) + (1 if ok else 0), total=(row["total"] or 0) + 1)
+
+
+@tables.in_transaction
+def _keep_run(d, score, picks):
+    """The member's result and its XP, once a day even from two open windows."""
+    me = C.lock(C.require_user())
+    if len(app_tables.daily_runs.search(user=me, day=d)):
+        return False
+    app_tables.daily_runs.add_row(user=me, day=d, score=score, picks=picks, created=C.now(), is_demo=False)
+    L.add_xp(me, DAILY_XP, d)
+    return True
+
+
 @anvil.server.callable
 def submit_daily(day, picks):
     """Record today's five answers. picks = {item_id: True (production practice) / False (demo trap)}."""
@@ -129,26 +152,17 @@ def submit_daily(day, picks):
         count_it = False
     if count_it:
         try:
-            for i, ok in zip(ids, marks):
-                row = app_tables.daily_stats.get(day=d, item=i)
-                if row is None:
-                    app_tables.daily_stats.add_row(day=d, item=i, right=1 if ok else 0, total=1)
-                else:
-                    row.update(right=(row["right"] or 0) + (1 if ok else 0), total=(row["total"] or 0) + 1)
+            _count(d, ids, marks)
             session["daily_counted"] = (seen + [d.isoformat()])[-7:]
         except Exception as e:
             from . import AppStatus
             AppStatus.log_server_error("submit_daily stats", e)
     if me is not None and _run(me, d) is None:
         try:
-            app_tables.daily_runs.add_row(user=me, day=d, score=score, picks={k: bool(v) for k, v in picks.items()},
-                                          created=C.now(), is_demo=False)
-            first_for_member = True
+            first_for_member = _keep_run(d, score, {k: bool(v) for k, v in picks.items()})
         except Exception as e:
             from . import AppStatus
             AppStatus.log_server_error("submit_daily run", e)
-        if first_for_member:
-            L.add_xp(me, DAILY_XP, d)
     crowd = _crowd(d, ids)
     return C.ok(score=score, marks=marks, number=number(d), crowd={i: crowd.get(i) for i in ids},
                 xp_gained=DAILY_XP if first_for_member else 0, streak=_streak(me, d) if me is not None else 0,

@@ -201,8 +201,9 @@ def get_study(scope, client_day=None):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def rate_item(item_id, knew, client_day=None):
-    me = C.require_user()
+    me = C.lock(C.require_user())
     if item_id not in K.ITEMS:
         return C.fail("Unknown card.")
     day = today(client_day)
@@ -227,8 +228,9 @@ def rate_item(item_id, knew, client_day=None):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def mark_read(module_id, client_day=None):
-    me = C.require_user()
+    me = C.lock(C.require_user())
     if module_id not in K.MODULES:
         return C.fail("Unknown module.")
     day = today(client_day)
@@ -281,8 +283,9 @@ def score_points(points, n):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def submit_challenge(challenge_id, answer, points, client_day=None):
-    me = C.require_user()
+    me = C.lock(C.require_user())
     ch = K.CHALLENGES.get(challenge_id)
     if ch is None or not ch.get("module"):
         return C.fail("That challenge doesn't exist.")

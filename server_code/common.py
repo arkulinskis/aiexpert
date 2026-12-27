@@ -11,7 +11,7 @@ import re
 
 import anvil.server
 import anvil.users
-from anvil.tables import app_tables
+from anvil.tables import app_tables, TransactionConflict
 
 
 def now():
@@ -93,6 +93,8 @@ def live_user(user):
     try:
         user["email"]
         return user
+    except TransactionConflict:
+        raise    # inside a transaction: Anvil runs it again
     except Exception:
         return None
 
@@ -103,8 +105,26 @@ def row_by_id(table, row_id):
         return None
     try:
         return table.get_by_id(row_id)
+    except TransactionConflict:
+        raise
     except Exception:
         return None
+
+
+def lock(user):
+    """First line of a transaction that changes one person's things: two at once then touch the same row, and Anvil runs the
+    second one again on what the first one saved. The user row always exists, so this also covers the very first save."""
+    user["last_seen"] = now()
+    return user
+
+
+def number(v, default, lo, hi):
+    """A number from the browser, inside its limits (default when it is not a number)."""
+    try:
+        x = float(v)
+    except (TypeError, ValueError, OverflowError):
+        return default
+    return max(lo, min(hi, x)) if x == x else default
 
 
 def rate_limited(key, limit, seconds):

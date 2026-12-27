@@ -55,9 +55,10 @@ def _open_exam(user, track_id):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def get_exam(track_id):
     """Eligibility, past attempts, and (if allowed) a fresh examination paper."""
-    me = C.require_user()
+    me = C.lock(C.require_user())
     t = K.TRACK_BY_ID.get(track_id)
     if t is None:
         return C.fail("That program doesn't exist.")
@@ -91,6 +92,7 @@ def get_exam(track_id):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def reveal_exam(exam_id, answer):
     """Hand in the capstone answer. Only then come the sample answer and the criteria; this answer is the one that counts."""
     me = C.require_user()
@@ -110,8 +112,9 @@ def reveal_exam(exam_id, answer):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def submit_exam(exam_id, ratings, answer, points, honour, client_day=None):
-    me = C.require_user()
+    me = C.lock(C.require_user())
     ex = C.row_by_id(app_tables.exams, exam_id)
     if ex is None or ex["user"] != me:
         return C.fail("That examination isn't yours.")

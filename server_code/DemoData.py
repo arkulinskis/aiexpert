@@ -8,7 +8,8 @@ is flagged is_demo=True, so remove() deletes exactly what load() added.
 """
 import datetime as dt
 
-from anvil.tables import app_tables
+import anvil.tables as tables
+from anvil.tables import app_tables, TransactionConflict
 
 from . import common as C
 
@@ -58,6 +59,13 @@ def state():
 def ensure_loaded():
     """Call from the app's main data callables: loads the demo once, unless an admin removed it."""
     if state() == "never":
+        _first_load()
+
+
+@tables.in_transaction
+def _first_load():
+    """Two people can open the app for the first time at the same moment: only one of them may load the examples."""
+    if state() == "never":
         load()
 
 
@@ -98,6 +106,8 @@ def load():
             try:
                 app_tables.cert_evidence.add_row(credential=arc, user=u, show_capstone=True, attempts=[], project_url="",
                                                  project_note="", updated=now, is_demo=True)
+            except TransactionConflict:
+                raise
             except Exception:
                 pass  # the table arrives with the Schema Mismatch step; the demo works without it
     C.set_setting("demo", "loaded")
@@ -113,6 +123,8 @@ def _demo_evidence(u, cred, now):
     try:
         app_tables.cert_evidence.add_row(credential=cred, user=u, show_capstone=True, attempts=[a.get_id()],
                                          project_url=EVIDENCE_PROJECT[0], project_note=EVIDENCE_PROJECT[1], updated=now, is_demo=True)
+    except TransactionConflict:
+        raise
     except Exception:
         pass  # the table arrives with the Schema Mismatch step
 
@@ -121,6 +133,8 @@ def remove(remember=True):
     for name in DEMO_TABLES:
         try:
             rows = list(getattr(app_tables, name).search(is_demo=True))
+        except TransactionConflict:
+            raise
         except Exception:
             continue  # a table not accepted in Anvil yet
         for r in rows:
@@ -137,6 +151,8 @@ def counts():
     for name in DEMO_TABLES:
         try:
             out[name] = len(getattr(app_tables, name).search(is_demo=True))
+        except TransactionConflict:
+            raise
         except Exception:
             out[name] = 0
     return out

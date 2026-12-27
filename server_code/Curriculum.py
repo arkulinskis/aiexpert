@@ -9,6 +9,7 @@ Ids: track "rag"; module "rag-hybrid"; drill item "rag-hybrid:c3" (recall card) 
 call, kind "advice" internally); challenge "ch-rag-hybrid"; capstone "cap-rag".
 """
 import anvil.server
+import anvil.tables as tables
 from anvil.tables import app_tables
 
 from . import common as C
@@ -273,8 +274,9 @@ def get_library():
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def toggle_bookmark(ref):
-    me = C.require_user()
+    me = C.lock(C.require_user())
     if ref not in LIB.RES_BY_ID:
         return C.fail("Unknown resource.")
     row = app_tables.bookmarks.get(user=me, ref=ref)

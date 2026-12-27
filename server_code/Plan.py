@@ -6,6 +6,7 @@ minutes + MODULE_EXTRA minutes (drills and the challenge); each program's final 
 import datetime as dt
 
 import anvil.server
+import anvil.tables as tables
 
 from . import common as C
 from . import Curriculum as K
@@ -121,8 +122,9 @@ def get_plan():
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def save_plan(background, hours, goal, client_day=None):
-    me = C.require_user()
+    me = C.lock(C.require_user())
     plan, err = _clean(background, hours, goal)
     if plan is None:
         return C.fail(err or "Check your choices.")
@@ -133,9 +135,10 @@ def save_plan(background, hours, goal, client_day=None):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def restart_plan(client_day=None):
     """Start the schedule again from this week (keeps the choices and the progress already made)."""
-    me = C.require_user()
+    me = C.lock(C.require_user())
     plan = dict(me["plan"]) if isinstance(me["plan"], dict) else None
     if not plan:
         return C.fail("Make a plan first.")

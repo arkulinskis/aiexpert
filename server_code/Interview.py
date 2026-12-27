@@ -140,6 +140,12 @@ def start_interview(room_id):
         return C.fail("That interview room doesn't exist.")
     if not _open(room, me):
         return C.fail("This room is part of lifetime access. Two rooms are free.")
+    return _start(room_id)
+
+
+@tables.in_transaction
+def _start(room_id):
+    me = C.lock(C.require_user())
     mine = list(app_tables.interviews.search(user=me))
     for r in mine:
         if r["room"] == room_id and r["stage"] != "done":
@@ -162,6 +168,7 @@ def get_interview(row_id):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def ask_interviewer(row_id, question, topic=None):
     """One question. If no topic matches, the reply is {unclear, topics} and nothing is counted."""
     _me, r, room = _row(row_id)
@@ -191,6 +198,7 @@ def ask_interviewer(row_id, question, topic=None):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def end_questions(row_id):
     _me, r, _room = _row(row_id)
     if r is None:
@@ -201,6 +209,7 @@ def end_questions(row_id):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def submit_design(row_id, text):
     _me, r, room = _row(row_id)
     if r is None:
@@ -215,6 +224,7 @@ def submit_design(row_id, text):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def submit_reply(row_id, text):
     _me, r, _room = _row(row_id)
     if r is None:
@@ -229,6 +239,7 @@ def submit_reply(row_id, text):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def rate_interview(row_id, points, client_day=None):
     """The learner's own rating against the six criteria closes the interview."""
     me, r, room = _row(row_id)

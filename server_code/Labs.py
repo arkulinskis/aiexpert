@@ -4,6 +4,7 @@ A lab run is saved when the learner reaches the lab's goal (the engine decides; 
 of each lab gives LAB_XP. Labs work for visitors too; only members' runs are saved.
 """
 import anvil.server
+import anvil.tables as tables
 from anvil.tables import app_tables
 
 from . import common as C
@@ -78,8 +79,9 @@ def get_lab(lab_id):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def save_lab_run(lab_id, score, detail=None, client_day=None):
-    me = C.require_user()
+    me = C.lock(C.require_user())
     if lab_id not in LAB_BY_ID:
         return C.fail("That lab doesn't exist.")
     try:

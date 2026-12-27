@@ -118,19 +118,19 @@ class Team(TeamTemplate):
 
     @handle("renew_button", "click")
     def renew_button_click(self, **event_args):
-        if confirm("Make a new link? The old one stops working. People already in the team stay."):
+        if confirm("Make a new link? The old one stops working. People already in the team stay.", buttons=[("Cancel", False), ("Make a new link", True)], role="app-dialog"):
             if state.call("renew_team_link"):
                 self._load()
 
     @handle("remove_button", "click")
     def remove_button_click(self, **event_args):
-        if confirm("Take %s out of the team? You will no longer see their report." % self.person["name"]):
+        if confirm("Take %s out of the team? You will no longer see their report." % self.person["name"], buttons=[("Cancel", False), ("Take out", True)], role="app-dialog"):
             if state.call("remove_from_team", self.person["id"]):
                 self._load()
 
     @handle("end_button", "click")
     def end_button_click(self, **event_args):
-        if confirm("Close the team? Everybody leaves it and nothing is shared any more."):
+        if confirm("Close the team? Everybody leaves it and nothing is shared any more.", buttons=[("Cancel", False), ("Close the team", True)], role="app-dialog"):
             r = state.call("close_team")
             if r:
                 state.toast("Everybody has left. Your team pack stays with the team." if r["kept"] else "Team closed", "ok")
@@ -138,7 +138,7 @@ class Team(TeamTemplate):
 
     @handle("leave_button", "click")
     def leave_button_click(self, **event_args):
-        if confirm("Leave %s? Its manager stops seeing your report at once." % self.d["joined"]["name"]):
+        if confirm("Leave %s? Its manager stops seeing your report at once." % self.d["joined"]["name"], buttons=[("Stay", False), ("Leave", True)], role="app-dialog"):
             if state.call("leave_team"):
                 state.toast("You left the team. Nothing is shared any more.", "ok")
                 self._load()

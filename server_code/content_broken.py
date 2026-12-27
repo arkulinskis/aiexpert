@@ -198,7 +198,7 @@ LABS: list = [
     {
         "id": "monday", "title": "It goes down every Monday at nine", "minutes": 15, "module": "ops-reliability", "track": "ops",
         "company": "Civic Desk, a town's question line, answered by an assistant",
-        "complaint": "Every Monday at nine half the people get “Something went wrong”. The provider says it is healthy. We already asked for more servers.",
+        "complaint": "Every Monday at nine half the people get ‘Something went wrong’. The provider says it is healthy. We already asked for more servers.",
         "rules": [
             "The provider accepts 30 requests and 60,000 tokens a second from us. A refused try still counts as a request. (Real limits are usually counted by the minute.)",
             "Every request sends 1,500 tokens of instructions, plus 400 for each earlier message that goes along. A summary is 600 tokens and keeps names, dates and promises.",
@@ -210,7 +210,7 @@ LABS: list = [
         ],
         "world": None,
         "settings": [
-            ("history", "What goes along of the conversation", "", [("all", "Every earlier message"), ("last6", "The last 6 messages"), ("summary", "A summary and the last 4 messages")]),
+            ("history", "What it sends of the conversation", "", [("all", "Every earlier message"), ("last6", "The last 6 messages"), ("summary", "A summary and the last 4 messages")]),
             ("retry", "After a refusal", "", [("none", "Show the error"), ("now", "Try again at once"), ("backoff", "Try later and later")]),
             ("fallback", "When all tries fail", "", [("none", "Show the error"), ("second", "Ask a second provider")]),
             ("model", "Model", "", [("small", "Small and fast"), ("large", "Large and slower")]),

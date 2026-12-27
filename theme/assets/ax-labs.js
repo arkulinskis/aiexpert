@@ -60,7 +60,7 @@
       var i = id(p[0]);
       h += '<label for="' + i + '">' + p[1] + '<input type="number" id="' + i + '" min="0" step="0.05" value="' + s[p[0]] + '" data-k="' + p[0] + '"></label>';
     });
-    h += '</div><p class="small muted">Cached input is billed at about 10% and batch at about 50% off, as many providers do. Check your provider’s current prices.</p></details></div>' +
+    h += '</div><p class="small muted">Here cached input costs 10% and a batch half. Providers differ: the table below has their own numbers.</p></details></div>' +
       '<div class="lab-out"><div class="lab-big"><span>Monthly cost</span><b data-r="total"></b><small data-r="vs"></small></div>' +
       '<div class="lab-bar" aria-hidden="true"><i data-r="bin"></i><i data-r="bout"></i><s data-r="bud"></s></div>' +
       '<dl class="lab-dl"><div><dt>Input tokens / month</dt><dd data-r="intok"></dd></div><div><dt>Output tokens / month</dt><dd data-r="outtok"></dd></div>' +

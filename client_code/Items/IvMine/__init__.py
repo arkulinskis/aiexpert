@@ -21,5 +21,5 @@ class IvMine(IvMineTemplate):
 
     @handle("delete_button", "click")
     def delete_button_click(self, **event_args):
-        if confirm("Delete this interview and what you wrote in it?") and self.parent is not None:
+        if confirm("Delete this interview and what you wrote in it?", buttons=[("Keep it", False), ("Delete", True)], role="app-dialog") and self.parent is not None:
             self.parent.raise_event("x-delete", ref=self.item["id"])

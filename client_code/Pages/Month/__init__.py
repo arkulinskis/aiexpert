@@ -17,7 +17,7 @@ class Month(MonthTemplate):
             return
         x = self.x = r["item"]
         ax.title(x["title"])
-        self.hero.set(fig="security", title=x["title"], lead="", crumbs=[["#cases", "Incident files"], [None, "This month" if x["current"] else x["month"]]],
+        self.hero.set(fig=ax.TRACK_FIG.get(x["module"]["id"].split("-")[0]), title=x["title"], lead="", crumbs=[["#cases", "Incident files"], [None, "This month" if x["current"] else x["month"]]],
                       meta=[["calendar", "Incident of the month, " + x["month"]], ["clock", "4 min"]])
         n = self.dom_nodes
         ax.set_text(n["story"], x["story"])

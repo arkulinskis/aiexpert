@@ -23,7 +23,7 @@ class Papers(PapersTemplate):
         p, n = r["paper"], self.dom_nodes
         ax.title(p["title"])
         self.one_part.visible = True
-        self.hero.set(fig="rag", title=p["title"], lead=p["one"], crumbs=[["#papers", "Papers"], [None, p["authors"]]], meta=[["pen", p["authors"]], ["calendar", p["when"]]])
+        self.hero.set(fig=ax.TRACK_FIG.get(p["modules"][0]["id"].split("-")[0]), title=p["title"], lead=p["one"], crumbs=[["#papers", "Papers"], [None, p["authors"]]], meta=[["pen", p["authors"]], ["calendar", p["when"]]])
         self.found_panel.items, self.monday_panel.items = p["found"], p["monday"]
         ax.set_text(n["avoid"], p["avoid"])
         n["link"].setAttribute("href", p["url"])

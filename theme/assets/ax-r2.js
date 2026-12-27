@@ -223,8 +223,16 @@
       var r = AX.sim.run(lab, t, cfg);
       return '<li><button type="button" class="' + (r.pass ? 'ok' : 'no') + '" data-f="t-' + t.id + '" data-test="' + t.id + '" aria-expanded="' + (sel === t.id) + '"><span class="st">' + icon(r.pass ? 'check' : 'x') + (r.pass ? 'Pass' : 'Fail') + '</span><span><b>' + esc(t.name) + (secret ? ' <em>hidden test</em>' : '') + '</b><small>' + esc(r.got) + '</small></span></button>' + (sel === t.id ? logView(r, t) : '') + '</li>';
     }
+    function fold(log) {   // seconds that went exactly the same become one row
+      return log.reduce(function (a, l) {
+        var p = a[a.length - 1];
+        if (p && /^second \d+$/.test(l[1]) && p.from && p[2] === l[2] && p[3] === l[3] && l[0] === p.to + 1) { p.to = l[0]; p[1] = 'seconds ' + (p.from) + ' to ' + (l[0] + 1); return a; }
+        var c = l.slice(); if (/^second \d+$/.test(l[1])) { c.from = l[0] + 1; c.to = l[0]; }
+        a.push(c); return a;
+      }, []);
+    }
     function logView(r, t) {
-      return '<div class="r2-log" tabindex="0" role="region" aria-label="Log: ' + esc(t.name) + '"><table>' + r.log.map(function (l) {
+      return '<div class="r2-log" tabindex="0" role="region" aria-label="Log: ' + esc(t.name) + '"><table>' + fold(r.log).map(function (l) {
         return '<tr class="' + (l[3] || '') + '"><td>' + (l[0] == null || l[0] === '' ? '' : l[0] + ' s') + '</td><th scope="row">' + esc(l[1]) + '</th><td>' + esc(l[2]) + '</td></tr>'; }).join('') + '</table></div>';
     }
     function world() {
@@ -437,7 +445,7 @@
     function draw() {
       var rows = models.map(function (m) { return { m: m, c: cost(m, u) }; }), top = Math.max.apply(null, rows.map(function (r) { return r.c.month; })) || 1, f = document.activeElement && document.activeElement.getAttribute('data-model');
       q('[data-r=rows]').innerHTML = rows.map(function (r) { var p = r.c.prices;
-        return '<tr class="' + (r.m.id === pick ? 'on' : '') + '"><th scope="row"><label><input type="radio" name="sx-m" data-model="' + r.m.id + '"' + (r.m.id === pick ? ' checked' : '') + '><span>' + esc(r.m.name) + '<small>' + esc(r.m.by) + '</small></span></label></th><td>' + p.inp + ' / ' + p.out + '</td><td>' + usd(r.c.per * 1000) + '</td><td><b>' + usd(r.c.month) + '</b><i style="width:' + Math.max(1, r.c.month / top * 100).toFixed(1) + '%"></i></td></tr>'; }).join('');
+        return '<tr class="' + (r.m.id === pick ? 'on' : '') + '"><th scope="row"><label><input type="radio" name="sx-m" data-model="' + r.m.id + '"' + (r.m.id === pick ? ' checked' : '') + '><span>' + esc(r.m.name) + '<small>' + esc(r.m.by) + '</small></span></label></th><td data-l="In / out, $ per million">' + p.inp + ' / ' + p.out + '</td><td data-l="1,000 calls">' + usd(r.c.per * 1000) + '</td><td data-l="A month"><b>' + usd(r.c.month) + '</b><i style="width:' + Math.max(1, r.c.month / top * 100).toFixed(1) + '%"></i></td></tr>'; }).join('');
       if (f) { var n = q('[data-model="' + f + '"]'); if (n) n.focus(); }
       var x = rows.filter(function (r) { return r.m.id === pick; })[0], c = x.c, p = c.prices, h = u.cache ? u.hit / 100 : 0;
       q('[data-o=hit]').textContent = u.hit + '%'; q('[data-o=batch]').textContent = u.batch + '%'; q('[data-use=hit]').disabled = !u.cache;

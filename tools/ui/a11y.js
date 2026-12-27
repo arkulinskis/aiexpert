@@ -10,9 +10,10 @@
 (async function () {
   /*AXE*/
   const PUBLIC = ['#landing', '#auth', '#auth/signup', '#tracks', '#tracks/rag', '#module/rag-hybrid', '#cases', '#cases/replit',
-                  '#verify/AIX-RAG-2026-T4WX9N', '#certificate/AIX-ARC-2026-D9RV3C', '#library', '#labs', '#labs/cost', '#labs/chunk', '#labs/retrieval', '#labs/judge', '#labs/system', '#labs/agent', '#labs/perms', '#interview', '#fresh'];
+                  '#verify/AIX-RAG-2026-T4WX9N', '#certificate/AIX-ARC-2026-D9RV3C', '#library', '#labs', '#labs/cost', '#labs/chunk', '#labs/retrieval', '#labs/judge', '#labs/system', '#labs/agent', '#labs/perms', '#interview', '#fresh',
+                  '#labs/broken', '#labs/broken/refunds', '#labs/review/ticket-summary', '#labs/bench', '#month', '#papers', '#papers/design-patterns', '#work/sample-library-desk'];
   const MEMBER = ['#home', '#tracks/core', '#module/core-tools', '#study/core-models', '#challenge/ch-rag-hybrid', '#exam/core',
-                  '#credentials', '#profile', '#plan'];
+                  '#credentials', '#profile', '#plan', '#project', '#team'];
   const log = [], bad = [];
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   async function until(fn, what, ms) {

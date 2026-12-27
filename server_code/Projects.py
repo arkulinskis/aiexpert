@@ -49,7 +49,7 @@ STAGES: list = [
         ("title", "Title", "short", "A library assistant that knows when to stop", True),
         ("summary", "The project in three sentences", "long", "", True),
         ("learned", "What would you do differently?", "long", "", True),
-        ("link", "Link to code or a demo (https, optional)", "short", "https://", False)]),
+        ("link", "Link to code or a demo, starting with https", "short", "https://", False)]),
 ]
 STAGE = {s[0]: s for s in STAGES}
 NEEDED = [s[0] for s in STAGES]

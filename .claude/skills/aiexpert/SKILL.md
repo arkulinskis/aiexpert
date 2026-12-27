@@ -10,7 +10,7 @@ liked: the gap between a *demo* (chunk-embed-vector DB RAG, "LLM in a loop" agen
 (hybrid search + rerank + retrieval evals, scoped tools + explicit state, context + data + evaluation). Core loop per
 module: read a sourced briefing -> drill (recall cards + "Demo or production?" calls, Leitner boxes) -> production
 challenge with a rubric -> module complete; a program's final exam issues an `AIX-...` certificate; Foundations + 3
-specialist certificates = AI Architect. Around it: Daily 5 (#daily, public), 8 in-browser labs, interview rooms (#interview), a freshness ledger (#fresh), the Library (93 resources), 21 incident files,
+specialist certificates = AI Architect. Around it: Daily 5 (#daily, public), 11 in-browser labs, interview rooms (#interview), projects (#project, public #work/<code>), teams (#team), incident of the month (#month), papers (#papers), a freshness ledger (#fresh), the Library (93 resources), 21 incident files,
 week-by-week study plans. The engine (Learning/Exams/Credentials, Drill/Rubric components) was ported from C-Suite Coach
 (csuitecoach-forms); the content, look, labs, Library and plans are new.
 
@@ -136,9 +136,20 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   and PACK list in Curriculum.py, Plan.ORDER, a fig in ax-kit.js FIGS + ax.TRACK_FIG, counts in tests/flow.js/landing/SEO.
 - **Incident files**: content_cases.py (role = engineering area tag; tone exemplary/cautionary/mixed). Keep claims modest.
 - **Library**: content_library.py tuples (id, title, by, kind, cost, url, tracks incl. "start", why). Link originals only.
-- **Labs** (8: system, cost, chunk, retrieval, judge, traces, agent, perms): Labs.LABS (server list) + theme/assets/ax-labs.js
-  and ax-nd.js (system, agent, perms) (`AX.lab(el, id, onDone)`); test the maths in Node with
+- **Labs** (11: broken, review, bench, system, cost, chunk, retrieval, judge, traces, agent, perms): Labs.LABS (server list) + theme/assets/ax-labs.js,
+  ax-nd.js (system, agent, perms) and ax-r2.js (broken, review, bench, second part of cost) (`AX.lab(el, id, onDone)`); test the maths in Node with
   `AX.labTest` (see the retrieval numbers in README). A new lab: add both, a module `lab` field, and flow/a11y entries.
+- **Labs that need the server** (broken, review, bench): `AX.lab(el, name, onDone, dataJson, ask)`. The engine calls `ask(name, args)` -> LabStage raises
+  `lab_ask` -> Pages/Labs calls the server (allowlist `ASK`) -> `stage.reply(name, value)`. First data comes with get_lab (`data`).
+- **Broken systems**: content_broken.py (causes, settings, visible + hidden tests, `GOOD` = the settings that pass everything) and `AX.sim` in ax-r2.js. After a
+  change compare every combination with tools/testing/twin.js (JSON {labs} on stdin). Hidden tests, causes and debrief leave the server only after a
+  hand-in; the browser runs the simulation, the server decides by `GOOD`, so nothing from a learner is executed.
+- **Code reviews**: content_reviews.py, `grade` on the server; the sample is `ticket-summary`. Keep some that are fine.
+- **Prices** (content_prices.py): the only vendor prices in the app. Read each provider's page again, then move CHECKED.
+- **Papers** (content_papers.py): open the paper first; `read` is "full" or "abstract" and the page says which.
+- **Team report**: Team.report is the one function behind preview, own view and manager view. Add nothing to it that a person can't see first.
+- **Transactions**: every writing call is `@tables.in_transaction` and starts with `C.lock(C.require_user())`, so two tabs of one person queue up; no nested
+  transactions, Stripe calls outside. A project stage carries `rev`: a stale save is refused, never merged.
 - **The Line / system formula** exists twice: `AX.sys` in ax-nd.js and its twin in Systems.py. Change both; test_server.py compares
   them on 200 random designs through Node. Choosing a ready-made preset never counts as reaching the goal.
 - **Interview rooms**: content_interviews.py (topics with words to match, `critical` ones carry why/twist/look). Broad words
@@ -161,7 +172,7 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   project URL https only, <= 300; note <= 140). Client: Dialogs/EvidencePicker, Items/EvidenceCard, Pages/Certificate
   (`#certificate/<code>/evidence` opens the picker). Demo: Tomás's AIX-EVL-2026-B6YV4M + AIX-ARC-2026-D9RV3C (Admin ->
   Demo data -> reload to see it on an app whose demo was loaded before 2026-11-20).
-- **Plans**: Plan.py (ORDER per goal, MODULE_EXTRA minutes, WARMUP per background); stored on users.plan.
+- **Plans**: Plan.py (ORDER per goal, JOB_ORDER per job, skip checks from content_checks.py, MODULE_EXTRA minutes, WARMUP per background); stored on users.plan.
 - **Architect rule**: Curriculum.FELLOW_NEED (3) + Exams.maybe_fellow.
 
 ## Recipes
@@ -180,6 +191,7 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
 - The local App Server (1.18) lags hosted Anvil: no `HtmlComponent.attrs` (use state.set_attr), `Notification(role=)`
   raises (state.toast falls back), notifications are `.anvil-alert[data-notify]`, components are wrapped in
   `<anvil-dropzone>` (app.css: `display: contents`). app.css styles both. Test on hosted Anvil too for big changes.
+- A container with `anvil:name` sits in an `<anvil-dropzone>`, so a CSS child selector (`.box > section`) misses it: add `.box > anvil-dropzone > section`.
 - Anvil's alert() without `large=True` is a 300 px modal: our role `app-dialog` widens it.
 - Headless Chrome: Anvil's service worker breaks reused profiles (drive.mjs bypasses it); phone width needs device
   emulation (`MOBILE=390,844`), windows can't go below ~500 px.

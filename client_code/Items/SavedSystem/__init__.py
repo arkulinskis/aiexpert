@@ -42,5 +42,5 @@ class SavedSystem(SavedSystemTemplate):
 
     @handle("delete_button", "click")
     def delete_button_click(self, **event_args):
-        if confirm("Delete \u201c%s\u201d?" % self.item["name"]):
+        if confirm("Delete \u201c%s\u201d?" % self.item["name"], buttons=[("Keep it", False), ("Delete", True)], role="app-dialog"):
             self._tell("x-delete")

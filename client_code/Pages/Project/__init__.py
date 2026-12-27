@@ -60,7 +60,7 @@ class Project(ProjectTemplate):
             n["pub_link"].setAttribute("href", "#work/" + p["code"])
 
     def _open(self, stage, **event_args):
-        if self._changed() and not confirm("Leave this stage without saving your changes?"):
+        if self._changed() and not confirm("Leave this stage without saving your changes?", buttons=[("Stay", False), ("Leave", True)], role="app-dialog"):
             return
         self.stage = stage
         self._draw()
@@ -117,7 +117,7 @@ class Project(ProjectTemplate):
         if self._changed():
             state.toast("Save your changes first.", "error")
             return
-        if confirm("Publish this as a page anyone can read? It shows your name (%s) and everything you wrote in the seven stages. You can close it again at any time." % (self.d["name"] or "not set yet")):
+        if confirm("Publish this as a page anyone can read? It shows your name (%s) and everything you wrote in the seven stages. You can close it again at any time." % (self.d["name"] or "not set yet"), buttons=[("Not now", False), ("Publish", True)], role="app-dialog"):
             self._publish(True)
 
     @handle("close_button", "click")
@@ -138,6 +138,6 @@ class Project(ProjectTemplate):
 
     @handle("delete_button", "click")
     def delete_button_click(self, **event_args):
-        if confirm("Delete this project and everything you wrote in it? A public page closes too."):
+        if confirm("Delete this project and everything you wrote in it? A public page closes too.", buttons=[("Keep it", False), ("Delete", True)], role="app-dialog"):
             if state.call("delete_project", self.p["id"]):
                 self._load()

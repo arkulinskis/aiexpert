@@ -18,5 +18,5 @@ class TopicRow(TopicRowTemplate):
         else:
             parts = ["%d%% of drills" % x["learned"], "%d of %d modules" % (x["done"], x["of"])]
             if x["exercises"]:
-                parts.append("%d of %d exercises" % (x["solved"], x["exercises"]))
+                parts.append("%d of %d exercise%s" % (x["solved"], x["exercises"], "" if x["exercises"] == 1 else "s"))
             n["sub"].textContent = ", ".join(parts)

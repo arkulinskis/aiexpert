@@ -1771,3 +1771,4 @@ a.tx-row:hover b { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 520px) { .sx-table tr { padding: 10px 8px; } .sx-table tbody th { border: 0; padding: 0; } .sx-table td { display: grid; grid-template-columns: 1fr auto; white-space: nowrap; font-size: .92rem; } .sx-table td::before { content: attr(data-l); color: var(--c-muted); font-size: .84rem; } .sx-table td i { grid-column: 1 / -1; } }
 @media (min-width: 901px) { .lab-out > .lab-dl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .tm-in.tm-join { gap: 18px; } .tm-in .anvil-role-ax-check label > input + * { margin-left: 8px; } .tm-in .r2-scroll + p { margin-top: 12px; }
+.tx-row .anvil-role-btn, .tx-row .anvil-role-btn > button { flex: none; white-space: nowrap; } .pl-checks { margin-top: 20px; }

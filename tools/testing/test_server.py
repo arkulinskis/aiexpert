@@ -373,7 +373,7 @@ if "legal_server" in M:
 PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
           "get_case", "get_honour_roll", "get_credential", "get_library", "get_labs", "get_lab",
           "get_daily", "submit_daily", "lifetime_status", "lifetime_confirm",
-          "get_interviews", "get_freshness", "get_month", "answer_month", "get_papers", "get_paper", "get_work"}
+          "get_interviews", "get_freshness", "get_month", "answer_month", "get_papers", "get_paper", "get_work", "recordings_page", "recordings_all", "recording_link",}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue

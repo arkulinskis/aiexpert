@@ -17,7 +17,7 @@ FREE = [
     "A team of up to 3 people",
 ]
 PAID = [
-    "147 recordings: the course read aloud, 7 hours",
+    "193 recordings: the course read aloud, 7 hours",
     "Six more interview rooms, with curveballs and debriefs",
     "Up to 30 saved systems, compared side by side",
     "Up to 10 projects and 30 test sets of your own",

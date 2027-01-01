@@ -65,7 +65,7 @@ PACK = {
                 "Simon Willison's 'lethal trifecta' (June 2025) is the most useful mental model in agent security. A system is exploitable when it combines three things: access to private data, exposure to untrusted content, and the ability to communicate externally. With all three, an attacker plants instructions in content the agent reads and the agent sends your data to them.",
                 "Real incidents fit the pattern. In Invariant Labs' 2025 GitHub MCP demonstration, an agent with a token for public and private repositories read a malicious public issue and leaked private repository data into a public pull request. Slack AI (PromptArmor, 2024) could be steered by a message in a public channel into revealing data from private channels through a link.",
                 "The fix is structural: break at least one leg for any single agent. Separate the agent that reads untrusted content from the one with private data; remove or restrict outbound channels (no arbitrary HTTP, email only to verified addresses, no link rendering); or require a human to approve any outbound action that includes private data. Per-session scoping helps: a token that can only see this one repository can only leak this one repository.",
-                "General principles still apply: least privilege, short-lived scoped credentials, sandboxed execution for code (containers or VMs with no network by default), allow-lists for domains and commands, rate limits, and audit logs of every tool call. Excessive agency (OWASP LLM06) is the name for giving an AI system more functionality, permissions or autonomy than it needs.",
+                "General principles still apply: least privilege, short-lived scoped credentials, sandboxed execution for code (containers or VMs with no network by default), allow-lists for domains and commands, rate limits, and audit logs of every tool call. Excessive agency (LLM03 in the OWASP list of 2026, LLM06 in the 2025 one) is the name for giving an AI system more functionality, permissions or autonomy than it needs.",
             ],
             "do": ["Check every agent for the three legs: private data, untrusted content, external communication.",
                    "Break at least one leg per agent by design.",
@@ -79,7 +79,7 @@ PACK = {
             "cards": [
                 ("What are the three legs of the lethal trifecta?", "Access to private data, exposure to untrusted content, and the ability to communicate externally.", "Simon Willison, June 2025."),
                 ("How do you defend against the lethal trifecta?", "Remove at least one leg for any agent: separate readers from data, cut outbound channels, or require human approval for outbound actions.", ""),
-                ("Which OWASP LLM risk covers giving AI too many permissions?", "LLM06: Excessive Agency.", "OWASP Top 10 for LLM Applications 2025."),
+                ("Which OWASP LLM risk covers giving AI too many permissions?", "LLM03: Excessive Agency.", "OWASP Top 10 for LLM Applications 2026 (it was LLM06 in 2025)."),
                 ("What did the GitHub MCP demonstration show (Invariant Labs, 2025)?", "A malicious public issue led an agent with a broad token to leak private repository data into a public pull request.", ""),
                 ("Why do scoped, per-session credentials help?", "A compromised agent can only reach what that token can reach.", ""),
                 ("How should agent-generated code be executed?", "In a sandbox (container or VM) with no network access by default and limited resources.", ""),
@@ -102,7 +102,7 @@ PACK = {
             },
             "sources": [("Simon Willison: The lethal trifecta for AI agents (2025)", "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"),
                         ("Invariant Labs: GitHub MCP exploited (2025)", "https://invariantlabs.ai/blog/mcp-github-vulnerability"),
-                        ("OWASP: LLM06 Excessive Agency", "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/")],
+                        ("OWASP: Excessive Agency (LLM06 in the 2025 list)", "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/")],
         },
         {
             "id": "sec-owasp", "title": "The OWASP Top 10 for LLM applications", "minutes": 14, "fig": "security",
